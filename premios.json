@@ -1,8 +1,45 @@
 {
-  "actualizado": "13 de diciembre de 2026",
+  "actualizado": "14 de diciembre de 2026",
   "fuente": "Loterías y Apuestas del Estado (escrutinios oficiales) y Eduardo Losilla (recaudación)",
-  "nota": "Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. El Elige 8 reparte el 55 % de su recaudación propia entre los máximos acertantes; esa recaudación propia no consta en el escrutinio consultado. La jornada 29 estaba en juego al comprobar estos datos, por eso la última completada es la 28.",
+  "nota": "Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. El Elige 8 reparte el 55 % de su recaudación propia entre los máximos acertantes; esa recaudación propia no consta en el escrutinio consultado.",
   "jornadas": [
+    {
+      "jornada": 29,
+      "fechas": "12–13 dic 2026",
+      "recaudacion": 3595319.25,
+      "categorias": {
+        "pleno": {
+          "acertantes": 15,
+          "premio": 139622.0
+        },
+        "14": {
+          "acertantes": 53,
+          "premio": 10853.79
+        },
+        "13": {
+          "acertantes": 1294,
+          "premio": 208.38
+        },
+        "12": {
+          "acertantes": 14926,
+          "premio": 18.07
+        },
+        "11": {
+          "acertantes": 86815,
+          "premio": 3.11
+        },
+        "10": {
+          "acertantes": 303875,
+          "premio": 0
+        }
+      },
+      "elige8": {
+        "aciertos": 8,
+        "acertantes": 566,
+        "premio": 94.59,
+        "recaudacion": null
+      }
+    },
     {
       "jornada": 28,
       "fechas": "8–10 dic 2026",
@@ -142,37 +179,6 @@
         "10": {
           "acertantes": 157850,
           "premio": 1.85
-        }
-      }
-    },
-    {
-      "jornada": 24,
-      "fechas": "24–26 nov 2026",
-      "recaudacion": 1052406.0,
-      "categorias": {
-        "pleno": {
-          "acertantes": 1,
-          "premio": 78930.45
-        },
-        "14": {
-          "acertantes": 11,
-          "premio": 15307.72
-        },
-        "13": {
-          "acertantes": 147,
-          "premio": 536.94
-        },
-        "12": {
-          "acertantes": 1438,
-          "premio": 54.89
-        },
-        "11": {
-          "acertantes": 10111,
-          "premio": 7.81
-        },
-        "10": {
-          "acertantes": 51851,
-          "premio": 1.83
         }
       }
     }

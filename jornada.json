@@ -4,9 +4,9 @@
   "cierre": "mar 15 dic · 21:00",
   "cierreLargo": "martes 15 dic · 21:00",
   "cierreISO": "2026-12-15T21:00:00+01:00",
-  "actualizado": "13 de diciembre de 2026",
-  "bote": null,
-  "boteNota": "La jornada 29 tenía un bote de 1.824.681,10 € y el escrutinio aún no ha salido: si nadie acertó el pleno al 15, ese bote pasa a esta jornada 30. Se confirmará en la revisión del lunes con el escrutinio oficial.",
+  "actualizado": "14 de diciembre de 2026",
+  "bote": 0,
+  "boteNota": "Sin bote: el de la jornada 29 se repartió entre 15 acertantes del pleno",
   "precioColumna": 0.75,
   "partidos": [
     {
