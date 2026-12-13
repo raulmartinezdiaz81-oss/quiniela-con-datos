@@ -450,6 +450,12 @@ document.getElementById("histImport").addEventListener("change", function(ev){
 .cal-box b{display:block;font-size:1.25rem}
 .cal-box span{font-size:.8rem;color:var(--muted);font-weight:700;line-height:1.35;display:block}
 .file-btn{display:inline-flex;align-items:center;min-height:44px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
+table.premios{border-collapse:collapse;width:100%;min-width:720px;font-size:.9rem}
+table.premios th,table.premios td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.premios th{background:var(--pitch);color:var(--lime);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+table.premios th:first-child,table.premios td:first-child{text-align:left;font-weight:800}
+table.premios td small{display:block;color:var(--muted);font-weight:700}
 
 /* ---------- Sources / footer ---------- */
 .sources{display:grid;gap:10px}
@@ -469,7 +475,7 @@ document.getElementById("histImport").addEventListener("change", function(ev){
   background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);
   padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.bottom-nav .inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bottom-nav .inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .bottom-nav a{text-align:center;text-decoration:none;font-weight:900;font-size:.86rem;
   padding:11px 4px;border-radius:11px;background:var(--chip);min-height:44px}
 .bottom-nav a.cta{background:var(--yellow);color:#241a00}
@@ -479,7 +485,7 @@ document.getElementById("histImport").addEventListener("change", function(ev){
 @media print{
   html,body{background:#fff !important;color:#000 !important}
   body{padding:0 !important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .hero,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#historial,#fuentes,
+  .hero,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#historial,#premios,#fuentes,
   #boleto>h2,#boleto>.lead,.ticket-actions{display:none !important}
   main.wrap{max-width:none;margin:0;padding:0}
   #boleto{padding:0 !important}
@@ -620,6 +626,14 @@ document.getElementById("histImport").addEventListener("change", function(ev){
     <div class="hist-grid" id="histList" style="margin-top:14px"></div>
   </section>
 
+
+  <section id="premios">
+    <h2>Premios de semanas anteriores</h2>
+    <p class="lead">Para ver qué ganancias rondan de verdad: escrutinios reales de las últimas jornadas completadas. El premio no es fijo: depende de la <b>recaudación</b>, del <b>bote</b> acumulado y de <b>cuánta gente acierte</b> lo mismo que tú. En semanas fáciles, 10 u 11 aciertos pueden pagar muy poco o nada.</p>
+    <div id="premiosBox"></div>
+    <p class="note" id="premiosNota" style="margin-top:12px"></p>
+  </section>
+
   <section id="fuentes">
     <h2>De dónde salen los datos</h2>
     <p class="lead">Todo real y comprobable. Lo que no se pudo verificar se marca como no disponible, no se rellena.</p>
@@ -643,6 +657,7 @@ document.getElementById("histImport").addEventListener("change", function(ev){
     <a href="#generador" class="cta">Generar</a>
     <a href="#comprobar">Comprobar</a>
     <a href="#historial">Historial</a>
+    <a href="#premios">Premios</a>
   </div>
 </nav>
 
@@ -1289,6 +1304,226 @@ if(restaurarDesdeHistorial()){
 renderGenerated(state.generated);
 renderHits();
 guardarHistorial(true);
+
+
+/* ---------- Premios de semanas anteriores (datos reales) ---------- */
+var PREMIOS = {
+  "actualizado": "13 de diciembre de 2026",
+  "fuente": "Loterías y Apuestas del Estado (escrutinios oficiales) y Eduardo Losilla (recaudación)",
+  "nota": "Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. La jornada 29 estaba en juego al comprobar estos datos, por eso la última completada es la 28.",
+  "jornadas": [
+    {
+      "jornada": 28,
+      "fechas": "8–10 dic 2026",
+      "recaudacion": 842426.25,
+      "categorias": {
+        "pleno": {
+          "acertantes": 0,
+          "premio": 0
+        },
+        "14": {
+          "acertantes": 0,
+          "premio": 0
+        },
+        "13": {
+          "acertantes": 7,
+          "premio": 9026.0
+        },
+        "12": {
+          "acertantes": 99,
+          "premio": 638.2
+        },
+        "11": {
+          "acertantes": 951,
+          "premio": 66.44
+        },
+        "10": {
+          "acertantes": 6260,
+          "premio": 12.11
+        }
+      }
+    },
+    {
+      "jornada": 27,
+      "fechas": "5–7 dic 2026",
+      "recaudacion": 3162557.25,
+      "categorias": {
+        "pleno": {
+          "acertantes": 0,
+          "premio": 0
+        },
+        "14": {
+          "acertantes": 0,
+          "premio": 0
+        },
+        "13": {
+          "acertantes": 77,
+          "premio": 3080.41
+        },
+        "12": {
+          "acertantes": 1280,
+          "premio": 185.31
+        },
+        "11": {
+          "acertantes": 11639,
+          "premio": 20.38
+        },
+        "10": {
+          "acertantes": 64580,
+          "premio": 4.41
+        }
+      }
+    },
+    {
+      "jornada": 26,
+      "fechas": "1–3 dic 2026",
+      "recaudacion": 708608.25,
+      "categorias": {
+        "pleno": {
+          "acertantes": 4,
+          "premio": 13286.41
+        },
+        "14": {
+          "acertantes": 31,
+          "premio": 3657.33
+        },
+        "13": {
+          "acertantes": 1167,
+          "premio": 45.54
+        },
+        "12": {
+          "acertantes": 12143,
+          "premio": 8.75
+        },
+        "11": {
+          "acertantes": 55696,
+          "premio": 0
+        },
+        "10": {
+          "acertantes": 145706,
+          "premio": 0
+        }
+      }
+    },
+    {
+      "jornada": 25,
+      "fechas": "28–30 nov 2026",
+      "recaudacion": 3237793.5,
+      "categorias": {
+        "pleno": {
+          "acertantes": 0,
+          "premio": 0
+        },
+        "14": {
+          "acertantes": 0,
+          "premio": 0
+        },
+        "13": {
+          "acertantes": 87,
+          "premio": 2791.2
+        },
+        "12": {
+          "acertantes": 2580,
+          "premio": 94.12
+        },
+        "11": {
+          "acertantes": 28845,
+          "premio": 8.42
+        },
+        "10": {
+          "acertantes": 157850,
+          "premio": 1.85
+        }
+      }
+    },
+    {
+      "jornada": 24,
+      "fechas": "24–26 nov 2026",
+      "recaudacion": 1052406.0,
+      "categorias": {
+        "pleno": {
+          "acertantes": 1,
+          "premio": 78930.45
+        },
+        "14": {
+          "acertantes": 11,
+          "premio": 15307.72
+        },
+        "13": {
+          "acertantes": 147,
+          "premio": 536.94
+        },
+        "12": {
+          "acertantes": 1438,
+          "premio": 54.89
+        },
+        "11": {
+          "acertantes": 10111,
+          "premio": 7.81
+        },
+        "10": {
+          "acertantes": 51851,
+          "premio": 1.83
+        }
+      }
+    }
+  ]
+};
+function eurosLargo(v){
+  return Number(v).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
+}
+function mediana(arr){
+  var a = arr.slice().sort(function(x,y){return x-y;}), m = Math.floor(a.length/2);
+  return a.length % 2 ? a[m] : (a[m-1]+a[m])/2;
+}
+function renderPremios(){
+  var box = document.getElementById("premiosBox");
+  if(!box || !PREMIOS || !PREMIOS.jornadas) return;
+  var cats = [["pleno","Pleno al 15"],["14","14"],["13","13"],["12","12"],["11","11"],["10","10"]];
+  var rows = PREMIOS.jornadas.map(function(j){
+    return "<tr><td>Jornada " + j.jornada + "<small>" + esc(j.fechas) + " · recaudación " + eurosLargo(j.recaudacion) + "</small></td>" +
+      cats.map(function(c){
+        var d = j.categorias[c[0]];
+        if(!d || !d.acertantes) return "<td>Desierta<small>0 acertantes</small></td>";
+        return "<td><b>" + eurosLargo(d.premio) + "</b><small>" + d.acertantes.toLocaleString("es-ES") + " acertante" + (d.acertantes===1?"":"s") + "</small></td>";
+      }).join("") + "</tr>";
+  }).join("");
+  function resumen(cat, etiqueta){
+    var vals = PREMIOS.jornadas.map(function(j){ return j.categorias[cat].premio; });
+    var pagados = vals.filter(function(v){ return v > 0; });
+    if(cat === "pleno" || cat === "14"){
+      return "<b>" + etiqueta + ":</b> desierta en " + (vals.length-pagados.length) + " de " + vals.length +
+        " semanas; cuando pagó, entre " + eurosLargo(Math.min.apply(null,pagados)) + " y " + eurosLargo(Math.max.apply(null,pagados)) + " por acertante.";
+    }
+    return "<b>" + etiqueta + " aciertos:</b> mediana " + eurosLargo(mediana(vals)) +
+      " · rango " + eurosLargo(Math.min.apply(null,vals)) + " – " + eurosLargo(Math.max.apply(null,vals)) + ".";
+  }
+  box.innerHTML =
+    '<div class="cal-grid">' +
+    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["13"].premio;}))) + '</b><span>Mediana con 13 aciertos, últimas ' + PREMIOS.jornadas.length + ' jornadas</span></div>' +
+    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["12"].premio;}))) + '</b><span>Mediana con 12 aciertos</span></div>' +
+    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["11"].premio;}))) + '</b><span>Mediana con 11 aciertos</span></div>' +
+    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["10"].premio;}))) + '</b><span>Mediana con 10 aciertos</span></div>' +
+    '</div>' +
+    '<div class="table-wrap"><table class="premios"><thead><tr><th>Jornada</th>' +
+    cats.map(function(c){ return "<th>" + c[1] + "</th>"; }).join("") +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="method" style="margin-top:14px"><p>' +
+    [resumen("pleno","Pleno al 15"), resumen("14","14 aciertos"), resumen("13","13"),
+     resumen("12","12"), resumen("11","11"), resumen("10","10")].join("<br>") +
+    '</p><p>Traducción práctica: con 10-11 aciertos lo normal es recuperar poco más que lo jugado, y a veces ni eso; con 12 ya se nota; con 13 el salto es grande; y 14/pleno muchas semanas quedan desiertos y generan bote.</p></div>';
+  var nota = document.getElementById("premiosNota");
+  if(nota) nota.innerHTML = "<b>Fuente:</b> " + esc(PREMIOS.fuente) + ". Comprobado el " +
+    esc(PREMIOS.actualizado) + ". " + esc(PREMIOS.nota);
+}
+renderPremios();
+(function(){
+  if(!window.fetch) return;
+  fetch("https://raulmartinezdiaz81-oss.github.io/quiniela-con-datos/premios.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){ if(d && d.jornadas && d.jornadas.length){ PREMIOS = d; renderPremios(); } })
+    .catch(function(){});
+})();
 
 /* ---------- Sources ---------- */
 document.getElementById("sources").innerHTML = JORNADA.fuentes.map(function(f){

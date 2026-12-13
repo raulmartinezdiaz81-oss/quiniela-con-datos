@@ -17,6 +17,9 @@ combinaciones por presupuesto, pleno al 15 e historial guardado.
 - `index.html` — la aplicación web completa (boleto/justificante, partidos,
   generador y comprobador). Lleva la jornada incrustada como respaldo y
   también descarga `jornada.json` al abrirse.
+- `premios.json` — escrutinios reales de las últimas jornadas completadas
+  (premio por acertante y acertantes por categoría), para la sección
+  «Premios de semanas anteriores»; se añade una jornada cada semana.
 - `jornada.json` — datos de la jornada actual en el formato exacto que
   espera la APK (mismo formato que el objeto `JORNADA` de `index.html`).
 - `docs/modelo.md` — descripción del modelo por capas.
@@ -38,7 +41,8 @@ jornadas entre semana), Kira:
    `index.html`, y sube los cambios a este repositorio.
 5. Comprueba que la web y `jornada.json` responden en GitHub Pages, para
    que la APK instalada descargue la jornada nueva al abrirse.
-6. Compara la jornada anterior con lo que predijo el modelo, para ir
+6. Añade el escrutinio real de la jornada anterior a `premios.json`.
+7. Compara la jornada anterior con lo que predijo el modelo, para ir
    ajustando los pesos.
 
 La aplicación es ayuda estadística: no garantiza premios. Juega con
