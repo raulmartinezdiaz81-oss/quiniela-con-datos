@@ -714,6 +714,7 @@ var JORNADA = {
   cierre: "mar 15 dic · 21:00",
   cierreLargo: "martes 15 dic · 21:00",
   actualizado: "13 de diciembre de 2026",
+  resultadosActualizado: "",
   precioColumna: 0.75,
   // market = casas de apuestas (QuiniWin vía La Rana, 12/12/2026 18:04)
   // model  = 70% mercado + 30% modelo de fuerza Q15 (Quiniela15), suma 100
@@ -1515,6 +1516,21 @@ function publicarWidget(){
     var detalle = (dobles.length ? "Dobles en "+dobles.join(", ")+". " : "") +
       (triples.length ? "Triples en "+triples.join(", ")+". " : "") +
       "Toca para abrir tu quiniela marcada.";
+    if(typeof AndroidWidget.guardarPartidos === "function"){
+      var corto=function(s){return s.replace(/^(Real |FC |CD |CF |UE |CA |RC |KAA |SK )/,"").replace(/ (CF|SC|Balompié)$/,"");};
+      var lista=JORNADA.partidos.map(function(p,i){
+        var r=p.resultado||{};
+        return {n:p.n, partido:corto(p.local)+"–"+corto(p.visitante), cuando:p.cuando,
+          signos:state.ticket[i].signs.join(""),
+          e8:(state.elige8Activo!==false && (state.elige8||[]).indexOf(p.n)!==-1)?1:0,
+          estado:r.estado||"pendiente", marcador:r.marcador||"", signo:r.signo||"", minuto:r.minuto||""};
+      });
+      var rp=(JORNADA.pleno&&JORNADA.pleno.resultado)||{};
+      lista.push({n:15, partido:"Pleno "+corto(JORNADA.pleno.local)+"–"+corto(JORNADA.pleno.visitante),
+        cuando:JORNADA.pleno.cuando, signos:state.plenoLocal+"-"+state.plenoVisitante, e8:0,
+        estado:rp.estado||"pendiente", marcador:rp.marcador||"", signo:"", minuto:rp.minuto||""});
+      AndroidWidget.guardarPartidos(JSON.stringify(lista), JORNADA.resultadosActualizado||"");
+    }
     AndroidWidget.guardarResumen(
       "Jornada "+JORNADA.numero+" · "+JORNADA.fechas,
       "Cierre: "+JORNADA.cierre,

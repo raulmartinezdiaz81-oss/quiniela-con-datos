@@ -41,7 +41,13 @@ jornadas entre semana), Kira:
    `index.html`, y sube los cambios a este repositorio.
 5. Comprueba que la web y `jornada.json` responden en GitHub Pages, para
    que la APK instalada descargue la jornada nueva al abrirse.
-6. Añade el escrutinio real de la jornada anterior a `premios.json`, incluido el Elige 8 (`elige8`), de forma que la sección Premios muestre siempre las 3 últimas jornadas completadas y los premios Elige 8 de esas mismas jornadas.
+6. Resultados para app y widget: cada partido de `jornada.json` lleva
+   `resultado` (`estado`: pendiente/en_juego/final, `marcador`, `signo`,
+   `minuto`) y el pleno igual; actualiza `resultadosActualizado` con la
+   fecha/hora al publicar resultados. El widget Android descarga
+   `jornada.json` cada 30 min y muestra hora, signo marcado, E8 y
+   resultado/estado. No inventar resultados.
+7. Añade el escrutinio real de la jornada anterior a `premios.json`, incluido el Elige 8 (`elige8`), de forma que la sección Premios muestre siempre las 3 últimas jornadas completadas y los premios Elige 8 de esas mismas jornadas.
 7. Compara la jornada anterior con lo que predijo el modelo, para ir
    ajustando los pesos.
 
