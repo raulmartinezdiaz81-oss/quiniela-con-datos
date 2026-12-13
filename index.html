@@ -355,7 +355,7 @@ section{scroll-margin-top:84px}
 @media print{
   html,body{background:#fff !important;color:#000 !important}
   body{padding:0 !important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .hero,.menu-btn,.menu-drawer,.menu-overlay,#partidos,#pleno,#generador,#elige8,#comprobar,#historial,#premios,#fuentes,
+  .hero,.menu-btn,.menu-drawer,.menu-overlay,#partidos,#pleno,#generador,#elige8,#comprobar,#historial,#premios,#fuentes,#panel,#sellados,#dinero,#ajustes,
   #boleto>h2,#boleto>.lead,.ticket-actions{display:none !important}
   main.wrap{max-width:none;margin:0;padding:0}
   #boleto{padding:0 !important;display:block !important}
@@ -449,6 +449,10 @@ section{scroll-margin-top:84px}
   body[data-view="premios"] #premios{display:block}
   body[data-view="historial"] #historial{display:block}
   body[data-view="comprobar"] #comprobar{display:block}
+  body[data-view="panel"] #panel{display:block}
+  body[data-view="sellados"] #sellados{display:block}
+  body[data-view="dinero"] #dinero{display:block}
+  body[data-view="ajustes"] #ajustes{display:block}
   .menu-drawer a[aria-current="page"],.menu-drawer button.menu-item[aria-current="page"]{outline:3px solid var(--yellow);outline-offset:-3px}
 }
 /* ---------- Elige 8 ---------- */
@@ -478,6 +482,12 @@ section{scroll-margin-top:84px}
 #elige8TicketBox .ticket{max-width:700px}
 
 /* ---------- Medidor de jornada clara / mixta / torcida ---------- */
+.bote-banner{margin-top:14px;background:linear-gradient(135deg,rgba(200,241,105,.22),rgba(0,0,0,.28));border:1px solid rgba(200,241,105,.55);border-radius:16px;padding:14px 16px;position:relative;z-index:1;color:#fff}
+.bote-banner b{font-size:1.35rem;display:block}
+.bote-banner span{color:#dcebd4;font-size:.92rem;line-height:1.45;display:block;margin-top:3px}
+.bote-panel{margin:0 0 14px;background:var(--surface);border:2px solid var(--lime,#9acd32);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.bote-panel b{font-size:1.3rem;display:block}
+.bote-panel span{color:var(--muted);font-size:.92rem;line-height:1.45;display:block;margin-top:3px}
 .medidor{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid rgba(200,241,105,.4);
   border-radius:16px;padding:14px 16px;position:relative;z-index:1;box-shadow:0 12px 26px rgba(0,0,0,.22)}
 .medidor h2{margin:0 0 4px;font-size:1.08rem;color:#fff}
@@ -496,6 +506,67 @@ section{scroll-margin-top:84px}
 .med-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
   border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:800;color:#fff}
 .med-chip b{color:var(--lime)}
+
+/* ---------- Panel de apuesta / sellados / dinero ---------- */
+.sellado-box{max-width:700px;margin:16px auto 0;background:var(--surface);border:2px solid var(--yellow);
+  border-radius:18px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.sellado-box h3{margin:0 0 6px;font-size:1.15rem}
+.sellado-box p{margin:0 0 12px;color:var(--muted);line-height:1.5}
+.sellado-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sellado-btns .btn{min-width:150px;min-height:54px;font-size:1.02rem}
+.estado-sellado{max-width:700px;margin:14px auto 0;text-align:center;font-weight:900}
+.vacio{max-width:700px;margin:18px auto;background:var(--surface);border:2px dashed var(--line);
+  border-radius:18px;padding:28px 20px;text-align:center;line-height:1.6}
+.vacio b{font-size:1.2rem;display:block;margin-bottom:6px}
+.panel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:760px){.panel-grid{grid-template-columns:repeat(4,1fr)}}
+.panel-grid .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.panel-grid b{display:block;font-size:1.45rem;line-height:1.15}
+.panel-grid span{font-size:.82rem;color:var(--muted);font-weight:700;line-height:1.35;display:block;margin-top:4px}
+.tabla-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+table.panel-tabla{width:100%;border-collapse:collapse;min-width:560px}
+table.panel-tabla th,table.panel-tabla td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+table.panel-tabla th:first-child,table.panel-tabla td:first-child{text-align:left}
+table.panel-tabla th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.riesgo{display:grid;gap:9px;margin-top:12px}
+.riesgo-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.riesgo-row .who{font-weight:800;line-height:1.35}
+.riesgo-row .who small{display:block;color:var(--muted);font-weight:700}
+.riesgo-bar{height:12px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:8px}
+.riesgo-bar i{display:block;height:100%;background:linear-gradient(90deg,#d71920,#ffd400)}
+.sellados-grid{display:grid;gap:16px}
+@media(min-width:760px){.sellados-grid{grid-template-columns:1fr 1fr}}
+.sellado-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.sellado-card h3{margin:0 0 4px}
+.sellado-card img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.marcas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.marca{font-family:"IBM Plex Mono",monospace;font-weight:900;border-radius:9px;padding:6px 8px;background:var(--chip)}
+.marca.ok{background:#0b6b3a;color:#fff}.marca.ko{background:#c8102e;color:#fff}
+.dinero-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+@media(min-width:700px){.dinero-grid{grid-template-columns:repeat(3,1fr)}}
+.dinero-grid .box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.dinero-grid b{display:block;font-size:1.9rem}
+.dinero-grid span{color:var(--muted);font-weight:800}
+.balance-pos{color:#0b6b3a}.balance-neg{color:#c8102e}
+.cobrado-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cobrado-row input{width:130px;min-height:48px;border:2px solid var(--line);border-radius:12px;
+  padding:8px 10px;font:inherit;font-weight:800;background:var(--surface);color:var(--ink)}
+.btn.danger{background:#c8102e;color:#fff}
+/* ---------- Avisos / notificaciones ---------- */
+.avisos-banner{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid rgba(200,241,105,.4);border-radius:16px;padding:14px 16px;position:relative;z-index:1;color:#fff}
+.avisos-banner b{font-size:1.08rem;display:block}
+.avisos-banner span{color:#dcebd4;font-size:.92rem;line-height:1.45;display:block;margin:3px 0 10px}
+.aviso-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow)}
+.aviso-row .txt{flex:1;min-width:0}
+.aviso-row .txt b{display:block;font-size:1.02rem}
+.aviso-row .txt span{color:var(--muted);font-size:.9rem;line-height:1.45;display:block;margin-top:2px}
+.switch{position:relative;width:62px;height:36px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#9db3a4;transition:background .2s;pointer-events:none}
+.switch i:after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:left .2s}
+.switch input:checked + i{background:#0b6b3a}
+.switch input:checked + i:after{left:30px}
+.switch input:focus-visible + i{outline:3px solid var(--yellow);outline-offset:2px}
 </style>
 </head>
 <body data-view="general">
@@ -506,6 +577,7 @@ section{scroll-margin-top:84px}
     <h1 id="heroTitle">Jornada 30<br><span class="hl">con pleno al 15</span></h1>
     <p class="sub">Copa del Rey y Conference League, del 15 al 17 de diciembre de 2026. Porcentajes de mercado y de modelo, sin inventar ni un partido.</p>
     <div class="hero-grid" id="heroStats"></div>
+    <div class="bote-banner" id="boteBox" aria-live="polite"></div>
     <div class="medidor" id="medidorBox" aria-live="polite"></div>
     <div class="update-note">
       <b>Datos actualizados el 13 de diciembre de 2026.</b>
@@ -524,9 +596,13 @@ section{scroll-margin-top:84px}
   <a href="#partidos" data-view="partidos">⚽ Partidos</a>
   <button type="button" class="menu-item" id="menuGen" data-view="generador">🎲 Generar combinación</button>
   <a href="#elige8" data-view="elige8">8️⃣ Elige 8</a>
+  <a href="#panel" data-view="panel">📊 Panel de apuesta</a>
+  <a href="#sellados" data-view="sellados">🧾 Mis boletos sellados</a>
+  <a href="#dinero" data-view="dinero">💶 Mi dinero</a>
   <a href="#premios" class="premios" data-view="premios">🏆 Premios</a>
   <a href="#historial" data-view="historial">📚 Historial</a>
   <a href="#comprobar" data-view="comprobar">✅ Comprobar</a>
+  <a href="#ajustes" data-view="ajustes">⚙ Ajustes</a>
   <div class="menu-sep"></div>
   <button type="button" class="menu-item" id="menuPrint">🖨 Imprimir boleto</button>
   <button type="button" class="menu-item" id="menuImg">🖼 Imagen del boleto</button>
@@ -544,7 +620,7 @@ section{scroll-margin-top:84px}
     drawer.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); }
   function alternar(e){ if(e){e.preventDefault();e.stopPropagation();}
     if(drawer.classList.contains("open")) cerrar(); else abrir(); }
-  var VISTAS=["general","boleto","partidos","generador","elige8","premios","historial","comprobar"];
+  var VISTAS=["general","boleto","partidos","generador","elige8","panel","sellados","dinero","premios","historial","comprobar","ajustes"];
   function mostrarVista(nombre){
     if(VISTAS.indexOf(nombre)===-1) nombre="general";
     document.body.setAttribute("data-view", nombre);
@@ -577,10 +653,10 @@ section{scroll-margin-top:84px}
   var inicial=(location.hash||"").slice(1);
   mostrarVista(VISTAS.indexOf(inicial)!==-1 ? inicial : "general");
   var mp=document.getElementById("menuPrint"), mi=document.getElementById("menuImg");
-  if(mp) mp.addEventListener("click", function(){ cerrar();
-    var b=document.getElementById("printBtn"); if(b) b.click(); });
-  if(mi) mi.addEventListener("click", function(){ cerrar();
-    var b=document.getElementById("imgBtn"); if(b) b.click(); });
+  if(mp) mp.addEventListener("click", function(){ cerrar(); mostrarVista("boleto");
+    var b=document.getElementById("printBtn"); if(b) setTimeout(function(){b.click();},60); });
+  if(mi) mi.addEventListener("click", function(){ cerrar(); mostrarVista("boleto");
+    var b=document.getElementById("imgBtn"); if(b) setTimeout(function(){b.click();},60); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") cerrar(); });
   window.__quinielaMenu={abrir:abrir,cerrar:cerrar,alternar:alternar};
 })();
@@ -592,11 +668,13 @@ section{scroll-margin-top:84px}
     <h2>Tu quiniela, como un justificante</h2>
     <p class="lead">Tipo recibo de apuestas: cabecera con la jornada y el cierre, los 14 partidos con sus casillas <b>1 · X · 2</b> marcadas, el pleno al 15 con <b>0 · 1 · 2 · M</b> y el resumen con apuestas e importe abajo. Viene marcada con la combinación recomendada (8 apuestas, equilibrada). Toca cualquier casilla para cambiarla: un doble marca dos signos, un triple los tres, y el resumen se actualiza al momento.</p>
     <div id="ticketBox"></div>
+    <div id="selladoBox"></div>
     <div class="ticket-actions">
       <button type="button" class="btn" id="printBtn">🖨 Imprimir boleto</button>
       <button type="button" class="btn" id="imgBtn">🖼 Imagen del boleto</button>
       <button type="button" class="btn ghost" id="recBtn">Volver a la recomendada</button>
       <button type="button" class="btn ghost" id="favBtn">Solo favoritos (1 columna)</button>
+      <button type="button" class="btn danger" id="borrarBoletoBtn">🗑 Borrar boleto</button>
     </div>
     <p class="note" style="max-width:700px;margin:10px auto 0">Imprime solo el boleto, en tamaño boleto (80&nbsp;mm) y en blanco y negro, como chuleta para llevar cuando vayas a jugarla. En un folio A4 sale al mismo tamaño, centrado arriba. Las marcas impresas son las que tengas marcadas en ese momento, cambios a mano incluidos. Con «Imagen del boleto» generas una foto PNG de tu quiniela marcada para compartirla o guardarla.</p>
     <p class="note" id="imgNote" role="status" style="max-width:700px;margin:8px auto 0"></p>
@@ -648,6 +726,31 @@ section{scroll-margin-top:84px}
     <p class="note" style="margin:0 0 12px">Así queda tu boleto: los 8 partidos elegidos llevan la marca azul <b>E8</b> junto a sus casillas 1 · X · 2. Es el mismo boleto de la vista Boleto, con el coste del Elige 8 y el total abajo.</p>
     <div id="elige8TicketBox" aria-hidden="true"></div>
     <p class="note" style="margin-top:14px">Toca un partido para elegirlo o quitarlo. Si dejas menos de 8, el Elige 8 no se juega y no suma nada al total. Las marcas <b>E8</b> se ven también en el boleto, en la chuleta impresa y en la imagen para compartir.</p>
+  </section>
+
+
+  <section id="panel">
+    <h2>Panel de apuesta</h2>
+    <p class="lead">Tu boleto tal cual lo tienes marcado, con la estimación de aciertos y premio. Solo se activa si hay boleto generado <b>y marcado como sellado</b>. Es una estimación, no una promesa.</p>
+    <div id="panelBox"></div>
+  </section>
+
+  <section id="sellados">
+    <h2>Mis boletos sellados</h2>
+    <p class="lead">Cuando marcas «Sí, boleto sellado», la imagen de tu boleto se guarda aquí sola, sin subir ninguna foto. Al terminar la jornada, se actualiza marcando <b>aciertos en verde y fallos en rojo</b>, con el premio de esa jornada y lo que te tocó a ti.</p>
+    <div id="selladosBox"></div>
+  </section>
+
+  <section id="dinero">
+    <h2>Mi dinero</h2>
+    <p class="lead">Control real, sin engañarte: solo cuentan los boletos marcados como <b>sellados</b>. Lo ganado es lo cobrado de verdad, editable en cada boleto sellado.</p>
+    <div id="dineroBox"></div>
+  </section>
+
+  <section id="ajustes">
+    <h2>⚙ Ajustes</h2>
+    <p class="lead">Que la aplicación te avise sin que tengas que estar pendiente. En la APK son <b>notificaciones locales de Android</b>: no hay servidor que empuje avisos, así que los de resultados y jornada nueva salen cuando la app o el widget comprueban los datos (el widget cada 30 minutos si lo tienes puesto; si no, la app comprueba cada hora y al abrirla).</p>
+    <div class="panel"><div id="avisosBox"></div></div>
   </section>
 
   <section id="comprobar">
@@ -713,7 +816,10 @@ var JORNADA = {
   fechas: "15–17 dic 2026",
   cierre: "mar 15 dic · 21:00",
   cierreLargo: "martes 15 dic · 21:00",
+  cierreISO: "2026-12-15T21:00:00+01:00",
   actualizado: "13 de diciembre de 2026",
+  bote: null,
+  boteNota: "La jornada 29 tenía un bote de 1.824.681,10 € y el escrutinio aún no ha salido: si nadie acertó el pleno al 15, ese bote pasa a esta jornada 30. Se confirmará en la revisión del lunes con el escrutinio oficial.",
   resultadosActualizado: "",
   precioColumna: 0.75,
   // market = casas de apuestas (QuiniWin vía La Rana, 12/12/2026 18:04)
@@ -788,6 +894,7 @@ var state = {
   plenoLocal: "1", plenoVisitante: "0",
   budget: 8, profile: "equilibrado",
   generated: null, saved: null, ticket: null, elige8: [], elige8Activo: true,
+  hasTicket: false, sellado: null, preguntarSellado: false,
   results: {}, resPlenoLocal: null, resPlenoVisitante: null
 };
 JORNADA.partidos.forEach(function(p){ state.base[p.n] = topSign(p.model); });
@@ -805,6 +912,41 @@ function traffic(model){
 }
 function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function euros(v){ return v.toFixed(2).replace(".",",") + " €"; }
+function eurosGrande(v){
+  return Number(v||0).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
+}
+/* Bote: jornada.json -> bote (número en €, 0 = sin bote, null = por confirmar).
+   El bote se suma SOLO a la categoría especial Pleno al 15, nunca a 10-14. */
+function datosBote(){
+  var b = (typeof JORNADA !== "undefined") ? JORNADA.bote : null;
+  if(typeof b === "number" && isFinite(b))
+    return {estado: b > 0 ? "con" : "sin", importe: b};
+  return {estado:"pendiente", importe:null};
+}
+function boteTitulo(){
+  var d = datosBote();
+  if(d.estado === "con") return "💰 Bote: " + eurosGrande(d.importe);
+  if(d.estado === "sin") return "💰 Sin bote";
+  return "💰 Bote: por confirmar";
+}
+function boteExplicacion(){
+  var d = datosBote();
+  var nota = (typeof JORNADA !== "undefined" && JORNADA.boteNota) ? JORNADA.boteNota : "";
+  if(d.estado === "con")
+    return (nota ? nota + " " : "") + "El bote se suma solo al premio del Pleno al 15 (14 aciertos + pleno), repartido entre sus acertantes; no sube los premios de 10 a 14.";
+  if(d.estado === "sin")
+    return (nota ? nota + " " : "Esta jornada no arrastra bote: ") + "el premio del Pleno al 15 sale solo de la recaudación de esta semana.";
+  return (nota || "Aún no consta el bote de esta jornada.") +
+    " Hasta confirmarlo con el escrutinio oficial no se suma a la estimación del pleno.";
+}
+function renderBote(){
+  var box = document.getElementById("boteBox"); if(!box) return;
+  box.innerHTML = "<b>" + esc(boteTitulo()) + "</b><span>" + esc(boteExplicacion()) + "</span>";
+}
+function botePanelHTML(){
+  return '<div class="bote-panel"><b>' + esc(boteTitulo()) + '</b><span>' +
+    esc(boteExplicacion()) + "</span></div>";
+}
 
 /* ---------- Medidor de jornada clara / mixta / torcida ----------
    Solo lectura de las probabilidades del modelo: no toca signos ni generador. */
@@ -858,7 +1000,7 @@ function renderMedidor(){
   document.getElementById("heroStats").innerHTML = stats.map(function(s){
     return '<div class="stat"><span>' + esc(s[1]) + '</span><b>' + esc(s[0]) + '</b></div>';
 }).join("");
-  renderMedidor();
+  renderMedidor(); renderBote();
 })();
 
 /* ---------- Match cards ---------- */
@@ -1060,6 +1202,7 @@ function comboText(g){
 }
 
 function renderGenerated(g){
+  if(!g){ document.getElementById("genResult").innerHTML = '<p class="note">Sin boleto esta semana. Elige presupuesto y perfil y pulsa «Generar combinación» cuando quieras sacarla.</p>'; return; }
   var profileLabel = PROFILES.filter(function(p){ return p.id === g.profile; })[0].label;
   var cells = g.picks.map(function(pk){
     return '<div class="cell' + (pk.kind !== "fijo" ? " " + pk.kind : "") + '"><small>' + pk.n +
@@ -1132,6 +1275,7 @@ document.getElementById("genBtn").addEventListener("click", function(){
   state.generated = generate();
   state.saved = null;
   syncTicket(state.generated);
+  boletoNuevoGenerado();
   renderGenerated(state.generated);
   renderHits(); guardarHistorial(false);
 });
@@ -1139,6 +1283,7 @@ document.getElementById("genBtn").addEventListener("click", function(){
 /* ---------- Boleto marcado ---------- */
 function kindOf(signs){ return signs.length >= 3 ? "triple" : signs.length === 2 ? "doble" : "fijo"; }
 function syncTicket(g){
+  state.hasTicket = true;
   state.ticket = g.picks.map(function(pk){ return {n:pk.n, signs:pk.signs.slice(), kind:pk.kind}; });
   if(!state.elige8 || !state.elige8.length) state.elige8 = recomendadosElige8();
   var parts = g.pleno.split("-");
@@ -1146,11 +1291,14 @@ function syncTicket(g){
   renderBoleto(); renderPleno();
 }
 function refreshFromTicket(){
+  if(!state.ticket) return;
+  state.hasTicket = true;
   state.ticket.forEach(function(pk){ pk.kind = kindOf(pk.signs); });
   state.generated = computeCombo(
     state.ticket.map(function(pk){ return {n:pk.n, signs:pk.signs.slice(), kind:pk.kind}; }),
     state.plenoLocal + "-" + state.plenoVisitante, state.profile, null, true);
   state.saved = null;
+  boletoEditado();
   renderBoleto(); renderGenerated(state.generated); renderHits(); guardarHistorial(false);
 }
 function syncPlenoToTicket(){
@@ -1199,7 +1347,7 @@ function enlazarInterruptorElige8(box){
       state.elige8Activo = btn.getAttribute("data-elige8-toggle") === "si";
       if(state.elige8Activo && (!state.elige8 || state.elige8.length !== 8))
         state.elige8 = recomendadosElige8();
-      renderBoleto(); guardarHistorial(false);
+      boletoEditado(); renderBoleto(); guardarHistorial(false);
     });
   });
 }
@@ -1210,7 +1358,8 @@ function importeQuiniela(){
 }
 function renderElige8(){
   var box = document.getElementById("elige8Box");
-  if(!box || !state.ticket) return;
+  if(!box) return;
+  if(!state.ticket){ box.innerHTML = vacioHTML("Sin boleto esta semana","Genera primero tu combinación y luego eliges los 8."); var c=document.getElementById("elige8TicketBox"); if(c) c.innerHTML=""; return; }
   var d = datosElige8(), rec = recomendadosElige8();
   var quiniela = importeQuiniela();
   var rows = state.ticket.map(function(pk){
@@ -1256,23 +1405,24 @@ function renderElige8(){
         if(state.elige8.length >= 8) return;
         state.elige8.push(n); state.elige8.sort(function(a,b){ return a-b; });
       }
-      renderBoleto(); guardarHistorial(false);
+      boletoEditado(); renderBoleto(); guardarHistorial(false);
     });
   });
   document.getElementById("elige8RecBtn").addEventListener("click", function(){
     state.elige8 = recomendadosElige8();
-    renderBoleto(); guardarHistorial(false);
+    boletoEditado(); renderBoleto(); guardarHistorial(false);
   });
   document.getElementById("elige8ClearBtn").addEventListener("click", function(){
     state.elige8 = [];
-    renderBoleto(); guardarHistorial(false);
+    boletoEditado(); renderBoleto(); guardarHistorial(false);
   });
 }
 
 /* ---------- Elección manual de signos (vista Generar combinación) ---------- */
 function renderManual(){
   var box = document.getElementById("manualBox");
-  if(!box || !state.ticket) return;
+  if(!box) return;
+  if(!state.ticket){ box.innerHTML = '<p class="note">Sin boleto todavía: pulsa «Generar combinación» y luego podrás tocar los signos a tu gusto.</p>'; return; }
   var apuestas = state.ticket.reduce(function(acc,pk){ return acc * pk.signs.length; }, 1);
   var dobles = state.ticket.filter(function(pk){ return pk.signs.length===2; }).length;
   var triples = state.ticket.filter(function(pk){ return pk.signs.length===3; }).length;
@@ -1394,7 +1544,13 @@ function equipoHTML(nombre){
   return '<span class="t-team">'+escudoHTML(nombre)+'<span class="t-team-name">'+esc(nombre)+'</span></span>';
 }
 function renderBoleto(){
-  if (!state.ticket) return;
+  if (!state.ticket){
+    document.getElementById("ticketBox").innerHTML = vacioHTML("Sin boleto esta semana",
+      "La pantalla está limpia: no sale el boleto de la semana pasada. Cuando quieras, genera tu combinación y aparecerá aquí.");
+    var copia=document.getElementById("elige8TicketBox"); if(copia) copia.innerHTML="";
+    renderSelladoBox(); publicarWidget(); renderElige8(); renderManual(); renderPanel(); renderSellados(); renderDinero();
+    return;
+  }
   var apuestas = state.ticket.reduce(function(acc,pk){ return acc * pk.signs.length; }, 1);
   var dobles = state.ticket.filter(function(pk){ return pk.signs.length === 2; }).length;
   var triples = state.ticket.filter(function(pk){ return pk.signs.length === 3; }).length;
@@ -1496,12 +1652,30 @@ function renderBoleto(){
   publicarWidget();
   renderElige8();
   renderManual();
+  renderSelladoBox(); renderPanel(); renderSellados(); renderDinero();
 }
 
 /* ---------- Widget Android (solo en la APK) ---------- */
 function publicarWidget(){
   try{
-    if(!window.AndroidWidget || !state.ticket) return;
+    if(!window.AndroidWidget) return;
+    if(!state.ticket){
+      if(typeof AndroidWidget.guardarPartidos === "function"){
+        var corto0=function(t){return t.replace(/^(Real |FC |CD |CF |UE |CA |RC |KAA |SK )/,"").replace(/ (CF|SC|Balompié)$/,"");};
+        var lista0=JORNADA.partidos.map(function(p){
+          var r=p.resultado||{};
+          return {n:p.n, partido:corto0(p.local)+"–"+corto0(p.visitante), cuando:p.cuando, signos:"", e8:0,
+            estado:r.estado||"pendiente", marcador:r.marcador||"", signo:r.signo||"", minuto:r.minuto||""};
+        });
+        lista0.push({n:15, partido:"Pleno "+corto0(JORNADA.pleno.local)+"–"+corto0(JORNADA.pleno.visitante),
+          cuando:JORNADA.pleno.cuando, signos:"", e8:0, estado:"pendiente", marcador:"", signo:"", minuto:""});
+        AndroidWidget.guardarPartidos(JSON.stringify(lista0), JORNADA.resultadosActualizado||"");
+      }
+      AndroidWidget.guardarResumen("Jornada "+JORNADA.numero+" · "+JORNADA.fechas,
+        "Cierre: "+JORNADA.cierre, "Sin boleto esta semana", "Genera tu combinación en la app",
+        "Sin apuesta marcada", "Toca para abrir Quiniela con datos.");
+      return;
+    }
     var apuestas = state.ticket.reduce(function(a,pk){ return a*pk.signs.length; },1);
     var importe = Math.max(apuestas,2)*JORNADA.precioColumna;
     var linea = function(desde,hasta){
@@ -1545,17 +1719,19 @@ document.getElementById("recBtn").addEventListener("click", function(){
   JORNADA.partidos.forEach(function(p){ state.base[p.n] = topSign(p.model); });
   state.plenoLocal = "1"; state.plenoVisitante = "0";
   state.generated = generate(); state.saved = null;
-  syncTicket(state.generated); renderCards(); renderGenerated(state.generated); renderHits();
+  syncTicket(state.generated); boletoNuevoGenerado(); renderCards(); renderGenerated(state.generated); renderHits(); guardarHistorial(false);
 });
 document.getElementById("favBtn").addEventListener("click", function(){
   state.ticket = JORNADA.partidos.map(function(p){
     return {n:p.n, signs:[topSign(p.model)], kind:"fijo"};
   });
+  state.hasTicket = true; boletoNuevoGenerado();
   refreshFromTicket();
 });
 
 /* ---------- Imprimir boleto (chuleta) ---------- */
 document.getElementById("printBtn").addEventListener("click", function(){
+  if(!state.ticket){ var n0=document.getElementById("imgNote"); if(n0) n0.textContent="Sin boleto esta semana: genera primero tu combinación."; return; }
   // En la APK, el puente Android abre el diálogo de impresión del sistema
   // (impresora o «Guardar como PDF»). En la web, impresión normal del navegador.
   // El CSS @media print deja solo el boleto, tamaño boleto y en blanco y negro,
@@ -1718,7 +1894,7 @@ function dibujarBoletoCanvas(){
 document.getElementById("imgBtn").addEventListener("click", function(){
   var nota=document.getElementById("imgNote");
   function avisar(m){ if(nota) nota.textContent=m; }
-  if(!state.ticket){ avisar("Espera a que cargue el boleto y vuelve a intentarlo."); return; }
+  if(!state.ticket){ avisar("Sin boleto esta semana: genera primero tu combinación."); return; }
   var canvas;
   try{ canvas=dibujarBoletoCanvas(); }catch(e){ avisar("No se ha podido generar la imagen. Prueba otra vez."); return; }
   var nombre="quiniela-jornada-"+JORNADA.numero+".png";
@@ -1831,6 +2007,760 @@ function renderHits(){
   box.innerHTML = '<b class="big">' + best + ' aciertos</b> en tu mejor columna, con ' + marked +
     ' de 14 partidos marcados.' + plenoTxt;
 }
+/* ---------- Panel de apuesta, boleto sellado, sellados y dinero ----------
+   Solo cuenta como apostado el boleto marcado «Sí, sellado».
+   Sin boleto o con «No», el panel no saca porcentajes y no suma dinero. */
+var APUESTA_KEY = "quiniela-apuesta-v1";
+var apuesta = {sellados: [], borrados: {}, selladoActual: {}};
+function cargarApuesta(){
+  try{
+    var raw = localStorage.getItem(APUESTA_KEY);
+    var d = raw ? JSON.parse(raw) : null;
+    if(d && Array.isArray(d.sellados)) apuesta = d;
+  }catch(e){}
+  if(!apuesta.borrados) apuesta.borrados = {};
+  if(!apuesta.selladoActual) apuesta.selladoActual = {};
+  var clave = JORNADA.numero + "|" + JORNADA.fechas;
+  if(Object.prototype.hasOwnProperty.call(apuesta.selladoActual, clave))
+    state.sellado = apuesta.selladoActual[clave];
+  return apuesta;
+}
+function guardarApuesta(){
+  try{
+    var txt = JSON.stringify(apuesta);
+    localStorage.setItem(APUESTA_KEY, txt);
+    return localStorage.getItem(APUESTA_KEY) === txt;
+  }catch(e){ return false; }
+}
+function claveJornada(){ return JORNADA.numero + "|" + JORNADA.fechas; }
+function boletoBorradoEstaJornada(){ return !!apuesta.borrados[claveJornada()]; }
+function vacioHTML(titulo, texto){
+  return '<div class="vacio"><b>' + esc(titulo) + '</b>' + esc(texto) +
+    '<div class="actions" style="justify-content:center;margin-top:14px">' +
+    '<a class="btn" href="#generador">🎲 Generar combinación</a></div></div>';
+}
+function firmaBoletoActual(){
+  if(!state.ticket) return "";
+  var e8 = datosElige8();
+  return state.ticket.map(function(pk){ return pk.signs.join(""); }).join("|") +
+    "#" + state.plenoLocal + "-" + state.plenoVisitante +
+    "#" + (e8.jugado ? e8.elegidos.join(",") : "-");
+}
+function registroSelladoActual(){
+  return apuesta.sellados.find(function(r){
+    return r.jornada === JORNADA.numero && r.fechas === JORNADA.fechas;
+  }) || null;
+}
+function boletoNuevoGenerado(){
+  delete apuesta.borrados[claveJornada()];
+  var reg = registroSelladoActual();
+  if(reg && reg.firma === firmaBoletoActual()){
+    state.sellado = true; state.preguntarSellado = false;
+  } else {
+    state.sellado = null; state.preguntarSellado = true;
+  }
+  apuesta.selladoActual[claveJornada()] = state.sellado;
+  guardarApuesta();
+}
+function boletoEditado(){
+  if(!state.ticket) return;
+  var reg = registroSelladoActual();
+  if(reg && reg.firma === firmaBoletoActual()){
+    if(state.sellado !== true){ state.sellado = true; state.preguntarSellado = false; }
+  } else if(state.sellado === true){
+    /* Ha cambiado las marcas después de sellar: lo sellado guardado no se toca,
+       y el boleto en pantalla vuelve a preguntar. */
+    state.sellado = null; state.preguntarSellado = true;
+  }
+  apuesta.selladoActual[claveJornada()] = state.sellado;
+  guardarApuesta();
+}
+function importeTotalActual(){
+  if(!state.ticket) return 0;
+  return importeQuiniela() + datosElige8().coste;
+}
+function capturarImagenBoleto(){
+  try{
+    var c = dibujarBoletoCanvas();
+    var escala = 540 / c.width;
+    var mini = document.createElement("canvas");
+    mini.width = 540; mini.height = Math.round(c.height * escala);
+    mini.getContext("2d").drawImage(c, 0, 0, mini.width, mini.height);
+    return mini.toDataURL("image/jpeg", 0.72);
+  }catch(e){ return ""; }
+}
+function marcarSellado(si){
+  if(!state.ticket) return;
+  state.sellado = !!si;
+  state.preguntarSellado = false;
+  apuesta.selladoActual[claveJornada()] = state.sellado;
+  if(si){
+    var e8 = datosElige8();
+    var reg = {
+      id: claveJornada(), jornada: JORNADA.numero, fechas: JORNADA.fechas,
+      fechaSellado: new Date().toISOString(), firma: firmaBoletoActual(),
+      apuestas: state.ticket.reduce(function(a,pk){ return a*pk.signs.length; },1),
+      importeQuiniela: importeQuiniela(), elige8Coste: e8.coste,
+      importeTotal: importeTotalActual(),
+      pleno: state.plenoLocal + "-" + state.plenoVisitante,
+      plenoPartido: JORNADA.pleno.local + " – " + JORNADA.pleno.visitante,
+      elige8: e8.jugado ? e8.elegidos.slice() : [],
+      partidos: JORNADA.partidos.map(function(p,i){
+        var r = p.resultado || {};
+        return {n:p.n, local:p.local, visitante:p.visitante, cuando:p.cuando,
+          marcados: state.ticket[i].signs.slice(),
+          resultado: r.signo || state.results[p.n] || ""};
+      }),
+      resPlenoLocal: state.resPlenoLocal, resPlenoVisitante: state.resPlenoVisitante,
+      imagen: capturarImagenBoleto(), cobrado: null
+    };
+    var i = apuesta.sellados.findIndex(function(r){ return r.id === reg.id; });
+    if(i >= 0){ reg.cobrado = apuesta.sellados[i].cobrado; apuesta.sellados[i] = reg; }
+    else apuesta.sellados.push(reg);
+    apuesta.sellados.sort(function(a,b){ return b.jornada - a.jornada; });
+    if(!guardarApuesta()){
+      /* Sin sitio para la foto: se guarda el registro y la imagen se regenera. */
+      reg.imagen = "";
+      guardarApuesta();
+    }
+  }
+  guardarApuesta();
+  renderSelladoBox(); renderPanel(); renderSellados(); renderDinero();
+  guardarHistorial(false);
+}
+function renderSelladoBox(){
+  var box = document.getElementById("selladoBox");
+  if(!box) return;
+  if(!state.ticket){ box.innerHTML = ""; return; }
+  if(state.preguntarSellado || state.sellado === null){
+    box.innerHTML = '<div class="sellado-box"><h3>¿Lo has llevado a sellar?</h3>' +
+      '<p>Si lo has apostado de verdad en la administración, marca <b>Sí</b>: se guardará la imagen en «Mis boletos sellados», se activará el panel de apuesta y contará en «Mi dinero». Si es solo una idea, marca <b>No</b>.</p>' +
+      '<div class="sellado-btns">' +
+      '<button type="button" class="btn" id="selladoSi">✅ Sí, boleto sellado</button>' +
+      '<button type="button" class="btn ghost" id="selladoNo">No, solo es una idea</button>' +
+      '</div></div>';
+  } else if(state.sellado){
+    box.innerHTML = '<div class="estado-sellado">✅ Boleto sellado · guardado en «Mis boletos sellados» · ' +
+      euros(importeTotalActual()) + ' en juego' +
+      '<div class="sellado-btns" style="margin-top:10px">' +
+      '<a class="btn" href="#panel">📊 Ver panel de apuesta</a>' +
+      '<button type="button" class="btn ghost" id="selladoNo">No lo sellé al final</button></div></div>';
+  } else {
+    box.innerHTML = '<div class="estado-sellado">Boleto sin sellar: no cuenta como apostado ni suma en tu dinero.' +
+      '<div class="sellado-btns" style="margin-top:10px">' +
+      '<button type="button" class="btn" id="selladoSi">✅ Ya lo he sellado</button></div></div>';
+  }
+  var si = document.getElementById("selladoSi"), no = document.getElementById("selladoNo");
+  if(si) si.addEventListener("click", function(){ marcarSellado(true); });
+  if(no) no.addEventListener("click", function(){ marcarSellado(false); });
+  if(typeof sincronizarAvisos === "function") sincronizarAvisos();
+}
+function borrarBoleto(){
+  apuesta.borrados[claveJornada()] = true;
+  apuesta.selladoActual[claveJornada()] = null;
+  guardarApuesta();
+  /* El boleto de esta jornada sale del historial para que no reaparezca.
+     Si estaba sellado, su imagen y su dinero quedan en sellados. */
+  var arr = leerHistorial().filter(function(e){
+    return !(e.jornada === JORNADA.numero && e.fechas === JORNADA.fechas);
+  });
+  escribirHistorial(arr);
+  state.ticket = null; state.generated = null; state.saved = null;
+  state.hasTicket = false; state.sellado = null; state.preguntarSellado = false;
+  state.results = {}; state.resPlenoLocal = null; state.resPlenoVisitante = null;
+  renderBoleto(); renderGenerated(null); renderCheck(); renderHits(); renderHistorial();
+  var nota = document.getElementById("imgNote");
+  if(nota) nota.textContent = "Boleto borrado. La pantalla queda limpia hasta que generes uno nuevo.";
+}
+(function(){
+  var b = document.getElementById("borrarBoletoBtn");
+  if(!b) return;
+  var armado = false, timer = null;
+  b.addEventListener("click", function(){
+    if(!state.ticket){
+      var nota = document.getElementById("imgNote");
+      if(nota) nota.textContent = "No hay boleto que borrar esta semana.";
+      return;
+    }
+    if(!armado){
+      armado = true;
+      b.textContent = "¿Seguro? Pulsa otra vez para borrar";
+      timer = setTimeout(function(){ armado = false; b.textContent = "🗑 Borrar boleto"; }, 4000);
+      return;
+    }
+    clearTimeout(timer); armado = false; b.textContent = "🗑 Borrar boleto";
+    borrarBoleto();
+  });
+})();
+
+/* ---------- Cálculos del panel ---------- */
+function distribucionAciertos(){
+  var d = [1];
+  state.ticket.forEach(function(pk){
+    var q = probCubierta(pk) / 100;
+    var nd = [];
+    for(var h=0; h<=d.length; h++) nd[h] = 0;
+    d.forEach(function(v,h){ nd[h] += v*(1-q); nd[h+1] += v*q; });
+    d = nd;
+  });
+  return d;
+}
+function premiosHistoricos(){
+  if(typeof PREMIOS === "undefined" || !PREMIOS || !Array.isArray(PREMIOS.jornadas)) return null;
+  return PREMIOS.jornadas.slice().sort(function(a,b){ return b.jornada-a.jornada; }).slice(0,3);
+}
+function medianaSegura(vals){
+  var v = vals.filter(function(x){ return x > 0; });
+  return v.length ? mediana(v) : 0;
+}
+function porcentajesPublico(){
+  var ok = JORNADA.partidos.every(function(p){
+    var pub = p.publico || p.apostantes;
+    return Array.isArray(pub) && pub.length === 3 && pub.some(function(x){ return x > 0; });
+  });
+  return ok ? JORNADA.partidos.map(function(p){ return p.publico || p.apostantes; }) : null;
+}
+function estimacionPanel(){
+  var dist = distribucionAciertos();
+  var esperados = dist.reduce(function(a,v,h){ return a + v*h; }, 0);
+  var probCobrar = dist.slice(10).reduce(function(a,v){ return a+v; }, 0);
+  var hist = premiosHistoricos();
+  var pub = porcentajesPublico();
+  var recaudacion = JORNADA.recaudacionEstimada || JORNADA.recaudacion ||
+    (hist ? medianaSegura(hist.map(function(j){ return j.recaudacion; })) : 1500000);
+  var pctPool = {"pleno":0.075, "14":0.16, "13":0.075, "12":0.075, "11":0.075, "10":0.09};
+  var bote = datosBote();
+  var boteImporte = bote.estado === "con" ? bote.importe : 0;
+  var filas = {};
+  if(pub){
+    /* Apostantes estimados: columnas totales × fracción esperada de columnas
+       del público con k aciertos (modelo para el resultado, % LAE para lo
+       que pone la gente). Aproximación: partidos independientes. */
+    var dpub = [1];
+    JORNADA.partidos.forEach(function(p,i){
+      var q = 0;
+      for(var s2=0; s2<3; s2++) q += (p.model[s2]/100) * (pub[i][s2]/100);
+      var nd = [];
+      for(var h=0; h<=dpub.length; h++) nd[h] = 0;
+      dpub.forEach(function(v,h){ nd[h] += v*(1-q); nd[h+1] += v*q; });
+      dpub = nd;
+    });
+    var columnas = recaudacion / JORNADA.precioColumna;
+    ["10","11","12","13","14"].forEach(function(k){
+      var ganadores = Math.max(1, Math.round(columnas * (dpub[+k] || 0)));
+      filas[k] = {prob: dist[+k] || 0, apostantes: ganadores,
+        premio: recaudacion * pctPool[k] / ganadores};
+    });
+    var probPlenoExacto = (JORNADA.pleno.golesLocal[GOALS.indexOf(state.plenoLocal)]/100) *
+      (JORNADA.pleno.golesVisitante[GOALS.indexOf(state.plenoVisitante)]/100);
+    var ganPleno = Math.max(1, Math.round(columnas * (dpub[14]||0) * probPlenoExacto));
+    filas.pleno = {prob: (dist[14]||0) * probPlenoExacto, apostantes: ganPleno,
+      premio: recaudacion * pctPool.pleno / ganPleno + boteImporte / ganPleno +
+        (filas["14"] ? filas["14"].premio : 0)};
+  } else if(hist){
+    ["10","11","12","13","14","pleno"].forEach(function(k){
+      filas[k] = {
+        prob: k === "pleno"
+          ? (dist[14]||0) * (JORNADA.pleno.golesLocal[GOALS.indexOf(state.plenoLocal)]/100) *
+            (JORNADA.pleno.golesVisitante[GOALS.indexOf(state.plenoVisitante)]/100)
+          : (dist[+k] || 0),
+        apostantes: Math.round(medianaSegura(hist.map(function(j){
+          return j.categorias[k] ? j.categorias[k].acertantes : 0; }))) || null,
+        premio: medianaSegura(hist.map(function(j){
+          return j.categorias[k] ? j.categorias[k].premio : 0; })) +
+          (k === "pleno" ? medianaSegura(hist.map(function(j){
+            return j.categorias["14"] ? j.categorias["14"].premio : 0; })) : 0)
+      };
+    });
+  }
+  if(!pub && hist && filas.pleno && boteImporte > 0){
+    /* Sin % LAE: el bote se reparte entre los acertantes del pleno estimados
+       por la mediana histórica (mínimo 1). Solo toca a la fila del pleno. */
+    filas.pleno.premio += boteImporte / Math.max(1, filas.pleno.apostantes || 1);
+  }
+  var premioEsperado = ["10","11","12","13","14"].reduce(function(a,k){
+    return a + (filas[k] ? filas[k].prob * filas[k].premio : 0);
+  }, 0);
+  if(filas.pleno && filas["14"])
+    premioEsperado += filas.pleno.prob * Math.max(0, filas.pleno.premio - filas["14"].premio);
+  var e8 = datosElige8(), elige8 = null;
+  if(e8.jugado){
+    var prob8 = e8.elegidos.reduce(function(a,n){
+      return a * probCubierta(state.ticket[n-1]) / 100;
+    }, 1);
+    var premio8 = hist ? medianaSegura(hist.map(function(j){
+      return j.elige8 ? j.elige8.premio : 0; })) : 0;
+    elige8 = {prob: prob8, premio: premio8, esperado: prob8 * premio8};
+    premioEsperado += elige8.esperado;
+    probCobrar = 1 - (1-probCobrar) * (1-prob8);
+  }
+  var riesgos = state.ticket.map(function(pk){
+    var p = JORNADA.partidos[pk.n-1];
+    return {n:pk.n, local:p.local, visitante:p.visitante, signos:pk.signs.join("-"),
+      cubierta: probCubierta(pk)};
+  }).sort(function(a,b){ return a.cubierta - b.cubierta; }).slice(0,5);
+  return {dist:dist, esperados:esperados, probCobrar:probCobrar, filas:filas,
+    premioEsperado:premioEsperado, elige8:elige8, riesgos:riesgos,
+    conPublico: !!pub, recaudacion: recaudacion, bote: bote};
+}
+function pctTxt(v){ return (v*100).toFixed(v < 0.01 ? 2 : 1).replace(".",",") + " %"; }
+function renderPanel(){
+  var box = document.getElementById("panelBox");
+  if(!box) return;
+  if(!state.ticket){
+    box.innerHTML = botePanelHTML() + vacioHTML("Sin boleto esta semana",
+      "El panel no saca porcentajes porque no has generado ninguna quiniela. Genera tu combinación y, si la llevas a sellar, aquí verás la estimación.");
+    return;
+  }
+  if(state.sellado !== true){
+    box.innerHTML = botePanelHTML() + '<div class="vacio"><b>Boleto sin sellar</b>' +
+      'El panel solo se activa cuando marcas que lo has llevado a sellar. Sin sellar no hay porcentajes ni cuenta como apostado.' +
+      '<div id="panelSelladoBox"></div></div>';
+    var destino = document.getElementById("panelSelladoBox");
+    var origen = document.getElementById("selladoBox");
+    if(destino && origen) destino.innerHTML = origen.innerHTML
+      .replace('id="selladoSi"','data-panel-si="1"').replace('id="selladoNo"','data-panel-no="1"');
+    var si = destino ? destino.querySelector("[data-panel-si]") : null;
+    var no = destino ? destino.querySelector("[data-panel-no]") : null;
+    if(si) si.addEventListener("click", function(){ marcarSellado(true); });
+    if(no) no.addEventListener("click", function(){ marcarSellado(false); });
+    return;
+  }
+  var e = estimacionPanel();
+  var orden = [["10","10 aciertos"],["11","11 aciertos"],["12","12 aciertos"],
+               ["13","13 aciertos"],["14","14 aciertos"],["pleno","Pleno al 15 (+14)"]];
+  var filasHTML = orden.map(function(o){
+    var f = e.filas[o[0]] || {prob:0, apostantes:null, premio:0};
+    return '<tr><td><b>' + o[1] + '</b></td><td>' + pctTxt(f.prob) + '</td><td>' +
+      (f.apostantes ? f.apostantes.toLocaleString("es-ES") : "—") + '</td><td><b>' +
+      (f.premio ? eurosLargo(f.premio) : "—") + '</b></td></tr>';
+  }).join("");
+  if(e.elige8){
+    filasHTML += '<tr><td><b>Elige 8 (8 de 8)</b></td><td>' + pctTxt(e.elige8.prob) +
+      '</td><td>—</td><td><b>' + (e.elige8.premio ? eurosLargo(e.elige8.premio) : "—") + '</b></td></tr>';
+  }
+  box.innerHTML = botePanelHTML() +
+    '<div class="panel-grid">' +
+    '<div class="box"><b>' + e.esperados.toFixed(1).replace(".",",") + '</b><span>Aciertos esperados en tu mejor columna</span></div>' +
+    '<div class="box"><b>' + pctTxt(e.probCobrar) + '</b><span>Probabilidad de cobrar algo (10+ o Elige 8)</span></div>' +
+    '<div class="box"><b>' + eurosLargo(e.premioEsperado) + '</b><span>Premio estimado medio (estimación, no promesa)</span></div>' +
+    '<div class="box"><b>' + euros(importeTotalActual()) + '</b><span>Importe sellado en juego</span></div>' +
+    '</div>' +
+    '<p class="note">' + (e.conPublico
+      ? '<b>Con porcentajes de apostantes (LAE)</b> de esta jornada: los apostantes y premios por categoría se estiman con lo que ha puesto la gente en cada signo y una recaudación estimada de ' + eurosLargo(e.recaudacion) + '.'
+      : '<b>Porcentajes de apostantes aún no publicados</b> para esta jornada: apostantes y premios se estiman con la mediana de las 3 últimas jornadas completadas. Cuando Loterías los publique y se actualicen los datos, esta tabla se afina sola.') +
+    ' No sabemos el boleto entero de cada persona, solo el porcentaje por signo en cada partido.</p>' +
+    '<div class="tabla-wrap"><table class="panel-tabla"><thead><tr><th>Categoría</th><th>Tu probabilidad</th>' +
+    '<th>Apostantes estimados</th><th>Premio estimado</th></tr></thead><tbody>' + filasHTML + '</tbody></table></div>' +
+    '<h3 style="margin:22px 0 4px">Partidos que te pueden tumbar el boleto</h3>' +
+    '<p class="note" style="margin:0">Los que menos probabilidad cubierta tienen con tus marcas. Si falla uno de arriba, el boleto se resiente.</p>' +
+    '<div class="riesgo">' + e.riesgos.map(function(r){
+      return '<div class="riesgo-row"><div class="who">' + r.n + '. ' + esc(r.local) + ' – ' + esc(r.visitante) +
+        '<small>Llevas ' + r.signos + ' · cubierto al ' + r.cubierta + ' % según el modelo · riesgo ' + (100-r.cubierta) + ' %</small></div>' +
+        '<div class="riesgo-bar"><i style="width:' + (100-r.cubierta) + '%"></i></div></div>';
+    }).join("") + '</div>' +
+    '<p class="note" style="margin-top:14px">Estimación estadística con el modelo y los premios anteriores: el premio real depende de la recaudación y de cuánta gente acierte lo mismo que tú; el bote, si lo hay, solo se suma al Pleno al 15.</p>';
+}
+
+/* ---------- Sellados: imagen actualizada y dinero ---------- */
+function actualizarRegistroSellado(reg){
+  /* Si es la jornada actual, los resultados marcados/descargados mandan. */
+  if(reg.jornada === JORNADA.numero && reg.fechas === JORNADA.fechas){
+    reg.partidos.forEach(function(p,i){
+      var r = JORNADA.partidos[i].resultado || {};
+      var signo = r.signo || state.results[p.n] || "";
+      if(signo) p.resultado = signo;
+    });
+    if(state.resPlenoLocal) reg.resPlenoLocal = state.resPlenoLocal;
+    if(state.resPlenoVisitante) reg.resPlenoVisitante = state.resPlenoVisitante;
+    var rp = JORNADA.pleno.resultado || {};
+    if(rp.marcador && /^\d+\s*-\s*\d+$/.test(rp.marcador)){
+      var g = rp.marcador.split("-").map(function(x){ return +x.trim(); });
+      reg.resPlenoLocal = g[0] >= 3 ? "M" : String(g[0]);
+      reg.resPlenoVisitante = g[1] >= 3 ? "M" : String(g[1]);
+    }
+  }
+  var marcados = reg.partidos.filter(function(p){ return p.resultado; }).length;
+  var aciertos = reg.partidos.filter(function(p){
+    return p.resultado && p.marcados.indexOf(p.resultado) !== -1;
+  }).length;
+  var plenoOk = (reg.resPlenoLocal && reg.resPlenoVisitante)
+    ? ((reg.resPlenoLocal + "-" + reg.resPlenoVisitante) === reg.pleno) : null;
+  var e8Aciertos = (reg.elige8 || []).filter(function(n){
+    var p = reg.partidos[n-1];
+    return p && p.resultado && p.marcados.indexOf(p.resultado) !== -1;
+  }).length;
+  var premioJornada = null, premioRaul = null;
+  if(typeof PREMIOS !== "undefined" && PREMIOS && Array.isArray(PREMIOS.jornadas)){
+    var j = PREMIOS.jornadas.find(function(x){ return x.jornada === reg.jornada; });
+    if(j){
+      premioJornada = j;
+      if(marcados === 14){
+        premioRaul = 0;
+        if(aciertos >= 10 && j.categorias[String(aciertos)])
+          premioRaul += j.categorias[String(aciertos)].premio || 0;
+        if(aciertos === 14 && plenoOk && j.categorias.pleno)
+          premioRaul += j.categorias.pleno.premio || 0;
+        if(reg.elige8 && reg.elige8.length === 8 && e8Aciertos === 8 && j.elige8)
+          premioRaul += j.elige8.premio || 0;
+      }
+    }
+  }
+  return {marcados:marcados, aciertos:aciertos, plenoOk:plenoOk,
+    e8Aciertos:e8Aciertos, premioJornada:premioJornada, premioRaul:premioRaul};
+}
+function imagenSelladoActualizada(reg, info){
+  /* Imagen regenerada con aciertos en verde y fallos en rojo. */
+  var W = 720, rowH = 54, headH = 150, footH = 190;
+  var H = headH + 14*rowH + footH;
+  var c = document.createElement("canvas"); c.width = W; c.height = H;
+  var x = c.getContext("2d");
+  if(!x) return reg.imagen || "";
+  x.fillStyle = "#ffffff"; x.fillRect(0,0,W,H);
+  x.fillStyle = "#0b6b3a"; x.fillRect(0,0,W,14);
+  x.fillStyle = "#14231a"; x.font = "800 38px system-ui, Arial, sans-serif";
+  x.fillText("Boleto sellado · Jornada " + reg.jornada, 36, 66);
+  x.fillStyle = "#5a6b60"; x.font = "600 24px system-ui, Arial, sans-serif";
+  x.fillText(reg.fechas + " · " + euros(reg.importeTotal) + " · " +
+    info.aciertos + " aciertos de " + info.marcados + " jugados", 36, 104);
+  reg.partidos.forEach(function(p,i){
+    var y = headH + i*rowH;
+    var ok = p.resultado ? p.marcados.indexOf(p.resultado) !== -1 : null;
+    x.fillStyle = ok === true ? "#e2f4e7" : ok === false ? "#fde7ea" : (i%2 ? "#f7faf7" : "#ffffff");
+    x.fillRect(24, y, W-48, rowH-4);
+    x.fillStyle = "#14231a"; x.font = "700 23px system-ui, Arial, sans-serif";
+    var nombre = p.n + ". " + p.local + " – " + p.visitante;
+    while(x.measureText(nombre).width > 400 && nombre.length > 8) nombre = nombre.slice(0,-2);
+    x.fillText(nombre, 40, y+35);
+    x.font = "900 25px system-ui, Arial, sans-serif"; x.textAlign = "right";
+    x.fillText(p.marcados.join("-"), W-150, y+35);
+    x.fillStyle = ok === true ? "#0b6b3a" : ok === false ? "#c8102e" : "#8aa091";
+    x.fillText(p.resultado ? (p.resultado + " " + (ok ? "✓" : "✗")) : "·", W-44, y+35);
+    x.textAlign = "left";
+  });
+  var y2 = headH + 14*rowH + 44;
+  x.fillStyle = "#14231a"; x.font = "800 26px system-ui, Arial, sans-serif";
+  x.fillText("Pleno " + reg.plenoPartido + ": " + reg.pleno +
+    (info.plenoOk === true ? " ✓" : info.plenoOk === false ? " ✗" : ""), 36, y2);
+  x.font = "700 25px system-ui, Arial, sans-serif";
+  x.fillText(info.premioRaul !== null
+    ? "Te tocó: " + eurosLargo(info.premioRaul)
+    : "Premio: aún sin escrutinio de esta jornada", 36, y2+44);
+  x.fillStyle = "#5a6b60"; x.font = "500 21px system-ui, Arial, sans-serif";
+  x.fillText("Imagen generada por Quiniela con datos. No es un justificante oficial.", 36, y2+88);
+  return c.toDataURL("image/jpeg", 0.8);
+}
+function renderSellados(){
+  var box = document.getElementById("selladosBox");
+  if(!box) return;
+  if(!apuesta.sellados.length){
+    box.innerHTML = vacioHTML("Todavía no hay boletos sellados",
+      "Genera tu combinación y marca «Sí, boleto sellado»: su imagen aparecerá aquí sola, sin subir ninguna foto.");
+    return;
+  }
+  var cambio = false;
+  box.innerHTML = '<div class="sellados-grid">' + apuesta.sellados.map(function(reg, idx){
+    var info = actualizarRegistroSellado(reg);
+    if(info.marcados) cambio = true;
+    var img = info.marcados ? imagenSelladoActualizada(reg, info) : (reg.imagen || imagenSelladoActualizada(reg, info));
+    var fecha = reg.fechaSellado ? new Date(reg.fechaSellado).toLocaleString("es-ES") : "";
+    var premioTxt = info.premioRaul !== null
+      ? '<b>Te tocó: ' + eurosLargo(info.premioRaul) + '</b>' +
+        (info.premioJornada ? ' · escrutinio jornada ' + reg.jornada + ': ' +
+          (info.aciertos >= 10 && info.premioJornada.categorias[String(info.aciertos)]
+            ? eurosLargo(info.premioJornada.categorias[String(info.aciertos)].premio) + ' por acertante de ' + info.aciertos
+            : 'sin categoría premiada para ti') : '')
+      : 'Premio de la jornada: aún sin escrutinio en los datos.';
+    return '<article class="sellado-card"><h3>Jornada ' + reg.jornada + ' · ' + esc(reg.fechas) + '</h3>' +
+      '<div class="meta">Sellado el ' + esc(fecha) + ' · ' + reg.apuestas + ' apuestas · ' +
+      euros(reg.importeTotal) + (reg.elige8 && reg.elige8.length===8 ? ' · Elige 8 partidos ' + reg.elige8.join(", ") : '') + '</div>' +
+      '<img alt="Imagen de tu boleto sellado de la jornada ' + reg.jornada + '" src="' + img + '">' +
+      '<div class="marcas">' + reg.partidos.map(function(p){
+        var ok = p.resultado ? p.marcados.indexOf(p.resultado) !== -1 : null;
+        return '<span class="marca' + (ok===true?' ok':ok===false?' ko':'') + '">' + p.n + ':' +
+          p.marcados.join("-") + (p.resultado ? ' → ' + p.resultado + (ok?' ✓':' ✗') : '') + '</span>';
+      }).join("") + '</div>' +
+      '<p class="note" style="margin:0"><b>' + info.aciertos + ' aciertos</b> con ' + info.marcados + '/14 resultados' +
+      (info.plenoOk === true ? ' · pleno acertado ✓' : info.plenoOk === false ? ' · pleno no acertado ✗' : '') +
+      (reg.elige8 && reg.elige8.length===8 ? ' · Elige 8: ' + info.e8Aciertos + '/8' : '') + '<br>' + premioTxt + '</p>' +
+      '<div class="cobrado-row"><label for="cobrado-' + idx + '"><b>Cobrado real (€)</b></label>' +
+      '<input id="cobrado-' + idx + '" type="number" min="0" step="0.01" inputmode="decimal" value="' +
+      (reg.cobrado !== null && reg.cobrado !== undefined ? reg.cobrado : "") + '" placeholder="0,00">' +
+      '<button type="button" class="btn" data-cobrado="' + idx + '">Guardar cobrado</button>' +
+      (info.premioRaul !== null && info.premioRaul > 0 && (reg.cobrado === null || reg.cobrado === undefined)
+        ? '<button type="button" class="btn ghost" data-confirmar-cobrado="' + idx + '">Confirmar cobrado</button>' : '') +
+      '<button type="button" class="btn ghost" data-borrar-sellado="' + idx + '">Borrar registro</button></div>' +
+      '</article>';
+  }).join("") + '</div>';
+  if(cambio) guardarApuesta();
+  Array.prototype.forEach.call(box.querySelectorAll("[data-cobrado]"), function(btn){
+    btn.addEventListener("click", function(){
+      var i = +btn.getAttribute("data-cobrado");
+      var input = document.getElementById("cobrado-" + i);
+      var v = parseFloat(String(input.value).replace(",", "."));
+      apuesta.sellados[i].cobrado = isNaN(v) ? null : Math.max(0, v);
+      guardarApuesta(); renderSellados(); renderDinero();
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-confirmar-cobrado]"), function(btn){
+    btn.addEventListener("click", function(){
+      var i = +btn.getAttribute("data-confirmar-cobrado");
+      var info = actualizarRegistroSellado(apuesta.sellados[i]);
+      apuesta.sellados[i].cobrado = info.premioRaul || 0;
+      guardarApuesta(); renderSellados(); renderDinero();
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-borrar-sellado]"), function(btn){
+    var armado = false;
+    btn.addEventListener("click", function(){
+      if(!armado){ armado = true; btn.textContent = "¿Seguro? Pulsa otra vez";
+        setTimeout(function(){ armado=false; btn.textContent="Borrar registro"; }, 4000); return; }
+      apuesta.sellados.splice(+btn.getAttribute("data-borrar-sellado"), 1);
+      guardarApuesta(); renderSellados(); renderDinero();
+    });
+  });
+}
+function renderDinero(){
+  var box = document.getElementById("dineroBox");
+  if(!box) return;
+  var invertido = apuesta.sellados.reduce(function(a,r){ return a + (r.importeTotal||0); }, 0);
+  var ganado = apuesta.sellados.reduce(function(a,r){
+    return a + (r.cobrado !== null && r.cobrado !== undefined ? r.cobrado : 0);
+  }, 0);
+  var pendiente = apuesta.sellados.reduce(function(a,r){
+    var info = actualizarRegistroSellado(r);
+    return a + (info.premioRaul && (r.cobrado === null || r.cobrado === undefined) ? info.premioRaul : 0);
+  }, 0);
+  var balance = ganado - invertido;
+  box.innerHTML =
+    '<div class="dinero-grid">' +
+    '<div class="box"><b>' + eurosLargo(invertido) + '</b><span>Dinero invertido (' +
+      apuesta.sellados.length + ' boleto' + (apuesta.sellados.length===1?'':'s') + ' sellado' +
+      (apuesta.sellados.length===1?'':'s') + ')</span></div>' +
+    '<div class="box"><b>' + eurosLargo(ganado) + '</b><span>Dinero ganado real cobrado</span></div>' +
+    '<div class="box"><b class="' + (balance >= 0 ? 'balance-pos' : 'balance-neg') + '">' +
+      (balance > 0 ? '+' : '') + eurosLargo(balance) + '</b><span>Balance real</span></div>' +
+    '</div>' +
+    (pendiente > 0 ? '<p class="note"><b>Pendiente de confirmar:</b> ' + eurosLargo(pendiente) +
+      ' en premios según el escrutinio. Confírmalos en «Mis boletos sellados» cuando los cobres y pasarán a ganado real.</p>' : '') +
+    (apuesta.sellados.length
+      ? '<div class="tabla-wrap"><table class="panel-tabla"><thead><tr><th>Jornada</th><th>Invertido</th><th>Cobrado real</th><th>Balance</th></tr></thead><tbody>' +
+        apuesta.sellados.map(function(r){
+          var cob = (r.cobrado !== null && r.cobrado !== undefined) ? r.cobrado : null;
+          var bal = cob === null ? null : cob - r.importeTotal;
+          return '<tr><td><b>Jornada ' + r.jornada + '</b><br><small>' + esc(r.fechas) + '</small></td>' +
+            '<td>' + eurosLargo(r.importeTotal) + '</td><td>' + (cob===null ? 'sin confirmar' : eurosLargo(cob)) + '</td>' +
+            '<td class="' + (bal===null?'':bal>=0?'balance-pos':'balance-neg') + '"><b>' +
+            (bal===null ? '—' : (bal>0?'+':'') + eurosLargo(bal)) + '</b></td></tr>';
+        }).join("") + '</tbody></table></div>'
+      : vacioHTML("Sin dinero en juego todavía",
+          "Cuando selles tu primer boleto y lo marques como sellado, aquí verás lo invertido, lo ganado real y el balance.")) +
+    '<p class="note" style="margin-top:14px">Solo cuentan boletos sellados. Las combinaciones sin sellar no suman ni restan. +18 · juega solo lo que puedas permitirte perder.</p>';
+}
+
+
+/* ---------- Avisos / notificaciones ----------
+   APK: notificaciones locales Android (AlarmManager + NotificationManager)
+   vía puente AndroidAvisos. Web: Notification API del navegador, solo con
+   la página abierta. Sin servidor push: resultados/jornada nueva se
+   detectan al descargar jornada.json (widget 30 min, app cada 6 h y al abrir). */
+var AVISOS_KEY = "quiniela-avisos-v1";
+var avisos = {activados:false, actualizacion:true, cierre:true, partido:true, resumen:true, escrutinio:true,
+              ultimaJornada:0, firmaResultados:"", cierreAvisado:0};
+try{
+  var _av = JSON.parse(localStorage.getItem(AVISOS_KEY) || "null");
+  if(_av && typeof _av === "object"){
+    for(var _k in avisos) if(_k in _av) avisos[_k] = _av[_k];
+    if(!("actualizacion" in _av) && ("datos" in _av || "nueva" in _av))
+      avisos.actualizacion = !!(_av.datos || _av.nueva);
+    if(!("partido" in _av) && "resultados" in _av){
+      avisos.partido = !!_av.resultados; avisos.resumen = !!_av.resultados;
+      avisos.escrutinio = !!_av.resultados;
+    }
+  }
+}catch(e){}
+function guardarAvisos(){ try{ localStorage.setItem(AVISOS_KEY, JSON.stringify(avisos)); }catch(e){} }
+function esAPK(){ return !!(window.AndroidAvisos && typeof AndroidAvisos.estado === "function"); }
+function estadoAvisosNativo(){
+  try{ return JSON.parse(AndroidAvisos.estado()); }catch(e){ return null; }
+}
+function permisoAvisos(){
+  if(esAPK()){ var e = estadoAvisosNativo(); return e ? !!e.permiso : false; }
+  return ("Notification" in window) && Notification.permission === "granted";
+}
+function cierreMillis(){
+  var t = JORNADA.cierreISO ? Date.parse(JORNADA.cierreISO) : NaN;
+  return isNaN(t) ? 0 : t;
+}
+function firmaResultadosDe(d){
+  var finales = (d.partidos||[]).filter(function(p){
+    return p.resultado && p.resultado.estado === "final"; }).length;
+  return {finales:finales,
+          firma:d.numero + ":" + finales + ":" + (d.resultadosActualizado||"") +
+                ":" + (d.escrutinio||"")};
+}
+function notificarWeb(titulo, texto){
+  if(!("Notification" in window) || Notification.permission !== "granted") return;
+  try{ new Notification(titulo, {body:texto, tag:"quiniela-" + titulo}); }catch(e){}
+}
+var _cierreTimer = null;
+function programarCierreWeb(){
+  if(_cierreTimer){ clearTimeout(_cierreTimer); _cierreTimer = null; }
+  if(esAPK() || !avisos.activados || !avisos.cierre) return;
+  var cierre = cierreMillis(); if(!cierre) return;
+  var aviso = cierre - 3*3600*1000, ahora = Date.now();
+  if(aviso <= ahora && ahora < cierre - 15*60*1000) aviso = ahora + 60*1000;
+  if(aviso <= ahora || avisos.cierreAvisado === JORNADA.numero) return;
+  _cierreTimer = setTimeout(function(){
+    if(state.sellado === true || avisos.cierreAvisado === JORNADA.numero) return;
+    avisos.cierreAvisado = JORNADA.numero; guardarAvisos();
+    notificarWeb("⏰ La quiniela cierra hoy",
+      "Jornada " + JORNADA.numero + ": cierra " + (JORNADA.cierreLargo||JORNADA.cierre) +
+      " y tu boleto no consta como sellado.");
+  }, Math.min(aviso - ahora, 2147483647));
+}
+function sincronizarAvisos(){
+  if(esAPK()){
+    try{ AndroidAvisos.sincronizar(JORNADA.numero, JORNADA.cierreISO || "",
+                                   state.sellado === true,
+                                   state.ticket ? state.ticket.map(function(pk){
+                                     return pk.signs.join(""); }).join("|") : ""); }catch(e){}
+  }
+  programarCierreWeb();
+  renderAvisosBanner();
+}
+function resumenEnCurso(d){
+  var jugados = 0, aciertos = 0;
+  (d.partidos||[]).forEach(function(p, i){
+    var r = p.resultado || {};
+    if(r.estado !== "final" || !r.signo) return;
+    jugados++;
+    var signos = state.ticket && state.ticket[i] ? state.ticket[i].signs.join("") : "";
+    if(signos && signos.indexOf(r.signo) !== -1) aciertos++;
+  });
+  return {jugados:jugados, aciertos:aciertos,
+          texto:"Así va tu quiniela: " + aciertos + " aciertos de " + jugados + " jugados."};
+}
+function avisosDatosDescargados(d){
+  /* Jornada nueva, datos publicados por Kira y partidos terminados,
+     detectados al descargar jornada.json. */
+  var f = firmaResultadosDe(d);
+  var firmaDatos = [d.actualizado||"", d.publicoActualizado||"",
+                    d.bote===null||d.bote===undefined ? "?" : d.bote,
+                    d.recaudacionEstimada||""].join("|");
+  if(!avisos.ultimaJornada){
+    avisos.ultimaJornada = d.numero; avisos.firmaDatos = firmaDatos;
+    avisos.partidosAvisados = (d.partidos||[]).filter(function(p){
+      return p.resultado && p.resultado.estado === "final";
+    }).map(function(p){ return d.numero + ":" + p.n; });
+  } else if(d.numero > avisos.ultimaJornada){
+    if(avisos.activados && avisos.actualizacion && !esAPK())
+      notificarWeb("⚽ Nueva jornada de quiniela",
+        "Ya está la jornada " + d.numero + " (" + (d.fechas||"") + "). Cierre: " +
+        (d.cierreLargo||d.cierre||"") + ".");
+    avisos.ultimaJornada = d.numero; avisos.firmaResultados = f.firma;
+    avisos.firmaDatos = firmaDatos; avisos.partidosAvisados = [];
+  } else {
+    if(avisos.firmaDatos && firmaDatos !== avisos.firmaDatos &&
+       avisos.activados && avisos.actualizacion && !esAPK())
+      notificarWeb("🔄 Datos actualizados",
+        "Kira ha publicado datos nuevos de la jornada " + d.numero +
+        " (porcentajes, bote o correcciones). Échale un ojo al panel.");
+    avisos.firmaDatos = firmaDatos;
+    var avisados = avisos.partidosAvisados || [];
+    var resumen = resumenEnCurso(d);
+    (d.partidos||[]).forEach(function(p, i){
+      var r = p.resultado || {}, clave = d.numero + ":" + p.n;
+      if(r.estado !== "final" || avisados.indexOf(clave) !== -1) return;
+      avisados.push(clave);
+      if(!avisos.activados || (!avisos.partido && !avisos.resumen) || esAPK()) return;
+      var signos = state.ticket && state.ticket[i] ? state.ticket[i].signs.join("") : "";
+      var juicio = !signos || !r.signo ? "" :
+        (signos.indexOf(r.signo) !== -1
+          ? " Tu signo " + signos + ": ✅ acierto."
+          : " Tu signo " + signos + ": ❌ falló, salió " + r.signo + ".");
+      if(avisos.partido)
+        notificarWeb("⚽ Final: " + p.local + " " + (r.marcador||"") + " " + p.visitante,
+          "Partido " + p.n + " terminado." + juicio +
+          (avisos.resumen ? " " + resumen.texto : ""));
+      else
+        notificarWeb("📊 Así va tu quiniela", resumen.texto);
+    });
+    avisos.partidosAvisados = avisados;
+    if(f.finales >= 14 && f.firma !== avisos.firmaResultados &&
+       avisos.activados && avisos.escrutinio && !esAPK())
+      notificarWeb("🏆 Jornada terminada",
+        resumen.texto + " Mira el escrutinio y tu premio en la app.");
+    avisos.firmaResultados = f.firma;
+  }
+  guardarAvisos();
+  sincronizarAvisos();
+  renderAvisos();
+}
+function activarAvisos(){
+  avisos.activados = true; avisos.actualizacion = true; avisos.cierre = true;
+  avisos.partido = true; avisos.resumen = true; avisos.escrutinio = true;
+  if(!avisos.ultimaJornada) avisos.ultimaJornada = JORNADA.numero;
+  guardarAvisos();
+  if(esAPK()){
+    try{ AndroidAvisos.activar(); }catch(e){}
+  } else if("Notification" in window && Notification.permission === "default"){
+    Notification.requestPermission().then(function(){ renderAvisos(); renderAvisosBanner(); });
+  }
+  sincronizarAvisos(); renderAvisos();
+}
+window.__avisosPermiso = function(){ renderAvisos(); renderAvisosBanner(); };
+function filaAviso(clave, titulo, desc){
+  return '<div class="aviso-row"><div class="txt"><b>' + titulo + '</b><span>' + desc +
+    '</span></div><label class="switch"><input type="checkbox" data-aviso="' + clave + '"' +
+    (avisos[clave] ? " checked" : "") + ' aria-label="' + titulo + '"><i></i></label></div>';
+}
+function renderAvisos(){
+  var box = document.getElementById("avisosBox");
+  if(!box) return;
+  var permiso = permisoAvisos();
+  var estado = !avisos.activados
+    ? "Todavía no están activados."
+    : permiso ? "✅ Avisos activados y permiso concedido."
+    : "⚠️ Avisos activados, pero falta el permiso de notificaciones: sin él Android/el navegador no los enseñará.";
+  box.innerHTML =
+    '<p class="note" style="margin:0 0 12px"><b>' + estado + '</b>' +
+    (esAPK() ? " En la APK son notificaciones locales de Android."
+             : " Aquí son avisos del navegador y solo llegan con esta página abierta; en la APK llegan aunque esté cerrada.") +
+    '</p>' +
+    '<div class="sellado-btns" style="justify-content:flex-start;margin-bottom:8px">' +
+    '<button type="button" class="btn" id="activarAvisosBtn">🔔 Activar avisos</button>' +
+    (esAPK() ? '<button type="button" class="btn ghost" id="probarAvisoBtn">Probar un aviso</button>' : '') +
+    '</div>' +
+    filaAviso("actualizacion", "🔄 Actualización lista",
+      "Cuando Kira publique datos nuevos o la jornada siguiente: porcentajes, bote, correcciones o jornada nueva.") +
+    filaAviso("cierre", "⏰ Cierre cercano si no sellé",
+      "El día del cierre, unas 3 horas antes, si tu boleto no consta como sellado.") +
+    filaAviso("partido", "⚽ Partido terminado",
+      "Aviso por partido terminado con el resultado y si tu signo acertó.") +
+    filaAviso("resumen", "📊 Así va tu quiniela",
+      "Resumen en curso con cada partido: X aciertos de Y jugados.") +
+    filaAviso("escrutinio", "🏆 Escrutinio final",
+      "Al terminar la jornada, para ver aciertos, premio y lo cobrado.") +
+    '<p class="note" style="margin-top:12px">Sin servidor push: el aviso de cierre lo programa el móvil y llega aunque la app esté cerrada. No es directo segundo a segundo: los avisos de partidos, datos y jornada nueva salen cuando se comprueban los datos publicados: el widget cada 30 minutos si lo tienes puesto, la app cada hora y al abrirla. Así no gasta batería.</p>';
+  var b = document.getElementById("activarAvisosBtn");
+  if(b) b.addEventListener("click", activarAvisos);
+  var pr = document.getElementById("probarAvisoBtn");
+  if(pr) pr.addEventListener("click", function(){
+    try{ AndroidAvisos.probar(); }catch(e){}
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-aviso]"), function(inp){
+    inp.addEventListener("change", function(){
+      avisos[inp.getAttribute("data-aviso")] = inp.checked;
+      avisos.activados = avisos.actualizacion || avisos.cierre || avisos.partido || avisos.resumen || avisos.escrutinio;
+      guardarAvisos();
+      if(esAPK()){ try{ AndroidAvisos.guardarAjustes(avisos.actualizacion, avisos.cierre, avisos.partido, avisos.resumen, avisos.escrutinio); }catch(e){} }
+      sincronizarAvisos(); renderAvisos();
+    });
+  });
+}
+function renderAvisosBanner(){ /* sin botón suelto en General: todo en ⚙ Ajustes */ }
+
 /* ---------- Historial persistente (localStorage) ---------- */
 var HIST_KEY = "quiniela-historial-v1";
 function leerHistorial(){
@@ -1857,6 +2787,7 @@ function snapshotActual(){
     apuestas: g.columns.length, importe: g.cost, pleno: g.pleno,
     elige8: datosElige8().elegidos.slice(), elige8Activo: datosElige8().activo, elige8Apuestas: datosElige8().apuestas,
     elige8Coste: datosElige8().coste, totalConElige8: g.cost + datosElige8().coste,
+    sellado: state.sellado,
     plenoPartido: JORNADA.pleno.local + " – " + JORNADA.pleno.visitante,
     partidos: JORNADA.partidos.map(function(p){
       var pk = g.picks[p.n-1];
@@ -2021,16 +2952,23 @@ document.getElementById("histImport").addEventListener("change", function(ev){
   ev.target.value = "";
 });
 
+cargarApuesta();
 renderCheck();
-if(restaurarDesdeHistorial()){
+if(boletoBorradoEstaJornada()){
+  state.ticket = null; state.generated = null; state.hasTicket = false;
+  renderBoleto(); renderPleno(); renderCheck();
+} else if(restaurarDesdeHistorial()){
+  state.hasTicket = true;
   renderBoleto(); renderPleno(); renderCheck();
 } else {
-  state.generated = generate();
-  syncTicket(state.generated);
+  /* Semana nueva sin boleto generado: pantalla limpia, nada de boleto anterior. */
+  state.ticket = null; state.generated = null; state.hasTicket = false;
+  renderBoleto(); renderPleno(); renderCheck();
 }
 renderGenerated(state.generated);
 renderHits();
-try{ guardarHistorial(true); }catch(e){}
+renderPanel(); renderSellados(); renderDinero();
+renderAvisos(); sincronizarAvisos();
 
 
 /* ---------- Premios de semanas anteriores (datos reales) ---------- */
@@ -2325,9 +3263,13 @@ var QUINIELA_DATA_URL = "https://raulmartinezdiaz81-oss.github.io/quiniela-con-d
      var fijos=JORNADA.partidos.filter(function(p){return traffic(p.model).cls==="fijo";}).length;
      var abiertos=JORNADA.partidos.filter(function(p){return traffic(p.model).cls==="triple";}).length;
      document.getElementById("heroStats").innerHTML=[[JORNADA.fechas,"Fechas de la jornada"],[JORNADA.cierre,"Cierre del boleto"],[fijos+" fijos · "+abiertos+" abiertos","Según el modelo"],[JORNADA.pleno.local+" – "+JORNADA.pleno.visitante,"Pleno al 15"]].map(function(s){return '<div class="stat"><span>'+esc(s[1])+'</span><b>'+esc(s[0])+'</b></div>';}).join("");
-     renderCards(); renderControls(); if(typeof renderMedidor==="function") renderMedidor();
-     if(restaurarDesdeHistorial()){ renderBoleto(); renderPleno(); renderCheck(); } else { renderPleno(); renderCheck(); state.generated=generate(); syncTicket(state.generated); }
-     renderGenerated(state.generated); renderHits(); guardarHistorial(true);
+     renderCards(); renderControls(); if(typeof renderMedidor==="function") renderMedidor(); if(typeof renderBote==="function") renderBote();
+     cargarApuesta();
+     if(boletoBorradoEstaJornada()){ state.ticket=null; state.generated=null; state.hasTicket=false; renderBoleto(); renderPleno(); renderCheck(); }
+     else if(restaurarDesdeHistorial()){ state.hasTicket=true; renderBoleto(); renderPleno(); renderCheck(); }
+     else { state.ticket=null; state.generated=null; state.hasTicket=false; state.sellado=null; state.preguntarSellado=false; renderBoleto(); renderPleno(); renderCheck(); }
+     renderGenerated(state.generated); renderHits(); renderPanel(); renderSellados(); renderDinero();
+     if(typeof avisosDatosDescargados === "function") avisosDatosDescargados(d);
      if(JORNADA.fuentes) document.getElementById("sources").innerHTML=JORNADA.fuentes.map(function(f){return '<div class="source"><b>'+esc(f.titulo)+'</b>'+esc(f.desc)+'<br><a href="'+f.url+'" target="_blank" rel="noopener">'+f.url+'</a></div>';}).join("");
    }).catch(function(){ if(timer)clearTimeout(timer); });
 })();

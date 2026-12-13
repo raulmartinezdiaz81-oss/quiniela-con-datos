@@ -47,7 +47,13 @@ jornadas entre semana), Kira:
    fecha/hora al publicar resultados. El widget Android descarga
    `jornada.json` cada 30 min y muestra hora, signo marcado, E8 y
    resultado/estado. No inventar resultados.
-7. Añade el escrutinio real de la jornada anterior a `premios.json`, incluido el Elige 8 (`elige8`), de forma que la sección Premios muestre siempre las 3 últimas jornadas completadas y los premios Elige 8 de esas mismas jornadas.
+7. Bote de la jornada nueva: rellena `bote` en `jornada.json` y en el bloque
+   `JORNADA` de `index.html` desde el escrutinio oficial de la jornada
+   anterior (importe en euros que arrastra la jornada; `0` = sin bote;
+   `null` = por confirmar, con la explicación en `boteNota`). El bote se
+   muestra en General y en el Panel de apuesta y se suma solo a la
+   estimación del Pleno al 15, nunca a las categorías de 10 a 14.
+8. Añade el escrutinio real de la jornada anterior a `premios.json`, incluido el Elige 8 (`elige8`), de forma que la sección Premios muestre siempre las 3 últimas jornadas completadas y los premios Elige 8 de esas mismas jornadas.
 7. Compara la jornada anterior con lo que predijo el modelo, para ir
    ajustando los pesos.
 
@@ -83,3 +89,25 @@ a mano.
 Arriba de la aplicación hay una barra fija con botones directos a
 «🎟 Boleto», «🏆 Premios» (destacado), «📚 Historial» y
 «✅ Comprobar», para llegar a cada sección sin bajar buscando.
+
+## Panel de apuesta, sellados y dinero (v2.8)
+
+Al generar el boleto la app pregunta «¿Lo has llevado a sellar?». Solo con «Sí» se activa el Panel de apuesta (aciertos esperados, probabilidad de cobrar, premio estimado, tabla 10–14/pleno/Elige 8 y partidos de riesgo), se guarda automáticamente la imagen en Mis boletos sellados y suma en Mi dinero (invertido, ganado real cobrado editable y balance). Sin boleto o sin sellar, el panel no saca porcentajes. Borrar boleto deja la pantalla limpia; al cambiar de jornada el anterior queda en el historial. Los porcentajes de apostantes LAE van en `jornada.json` como `publico` por partido (null = aún no publicados) y `recaudacionEstimada`; sin ellos la estimación usa la mediana de las 3 últimas jornadas y se etiqueta como estimación. Datos locales en `quiniela-apuesta-v1`. El bote va en `jornada.json` como `bote` (euros, `0` sin bote, `null` por confirmar) con `boteNota`; se ve en General y en el panel y solo suma al pleno.
+
+## Avisos / notificaciones (v3.1, ⚙ Ajustes)
+
+Notificaciones locales, sin servidor push. En la APK (Android): botón
+«Activar avisos» en ☰ ⚙ Ajustes (sin botón suelto en General) pide el permiso POST_NOTIFICATIONS
+(Android 13+) e interruptores guardados para: actualización lista (datos nuevos o
+jornada siguiente publicados por Kira), cierre cercano si no sellado
+(~3 h antes, alarma local), partido terminado (resultado y
+acierto/fallo de su signo), así va tu quiniela (resumen «X aciertos
+de Y jugados») y escrutinio final. La detección de partidos/datos/jornada nueva ocurre al descargar
+`jornada.json`: widget cada 30 min si está puesto, app cada hora
+(alarma inexacta) y al abrirla; no es directo segundo a segundo.
+En la web, mismo apartado con avisos del navegador solo con la página
+abierta. Cada semana hay que rellenar `cierreISO` en `jornada.json` y en
+el bloque `JORNADA` (ISO con zona, p. ej. `2026-12-15T21:00:00+01:00`)
+para que la alarma de cierre se programe, y `actualizado`/
+`publicoActualizado`/`bote` al publicar datos nuevos para que salte el
+aviso de datos actualizados.

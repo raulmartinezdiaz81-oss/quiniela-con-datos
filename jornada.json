@@ -3,7 +3,10 @@
   "fechas": "15–17 dic 2026",
   "cierre": "mar 15 dic · 21:00",
   "cierreLargo": "martes 15 dic · 21:00",
+  "cierreISO": "2026-12-15T21:00:00+01:00",
   "actualizado": "13 de diciembre de 2026",
+  "bote": null,
+  "boteNota": "La jornada 29 tenía un bote de 1.824.681,10 € y el escrutinio aún no ha salido: si nadie acertó el pleno al 15, ese bote pasa a esta jornada 30. Se confirmará en la revisión del lunes con el escrutinio oficial.",
   "precioColumna": 0.75,
   "partidos": [
     {
@@ -29,7 +32,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 2,
@@ -54,7 +58,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 3,
@@ -79,7 +84,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 4,
@@ -104,7 +110,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 5,
@@ -129,7 +136,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 6,
@@ -154,7 +162,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 7,
@@ -179,7 +188,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 8,
@@ -204,7 +214,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 9,
@@ -229,7 +240,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 10,
@@ -254,7 +266,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 11,
@@ -279,7 +292,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 12,
@@ -304,7 +318,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 13,
@@ -329,7 +344,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     },
     {
       "n": 14,
@@ -354,7 +370,8 @@
         "marcador": "",
         "signo": "",
         "minuto": ""
-      }
+      },
+      "publico": null
     }
   ],
   "pleno": {
@@ -403,5 +420,7 @@
       "url": "https://www.pizarra15.es/jornada-30/"
     }
   ],
-  "resultadosActualizado": ""
+  "resultadosActualizado": "",
+  "recaudacionEstimada": null,
+  "publicoActualizado": ""
 }
