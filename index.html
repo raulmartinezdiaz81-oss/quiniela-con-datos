@@ -246,30 +246,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
 .note b{color:var(--ink)}
 
 
-/* ---------- Menú hamburguesa ---------- */
-(function(){
-  var btn=document.getElementById("menuBtn"), drawer=document.getElementById("menuDrawer"),
-      overlay=document.getElementById("menuOverlay"), close=document.getElementById("menuClose");
-  if(!btn||!drawer||!overlay) return;
-  function abrir(){ drawer.classList.add("open"); overlay.classList.add("open");
-    drawer.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); }
-  function cerrar(){ drawer.classList.remove("open"); overlay.classList.remove("open");
-    drawer.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); }
-  btn.addEventListener("click", function(){
-    if(drawer.classList.contains("open")) cerrar(); else abrir();
-  });
-  overlay.addEventListener("click", cerrar);
-  if(close) close.addEventListener("click", cerrar);
-  Array.prototype.forEach.call(drawer.querySelectorAll("a"), function(a){
-    a.addEventListener("click", cerrar);
-  });
-  var mp=document.getElementById("menuPrint"), mi=document.getElementById("menuImg");
-  if(mp) mp.addEventListener("click", function(){ cerrar();
-    var b=document.getElementById("printBtn"); if(b) b.click(); });
-  if(mi) mi.addEventListener("click", function(){ cerrar();
-    var b=document.getElementById("imgBtn"); if(b) b.click(); });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape") cerrar(); });
-})();
 
 /* ---------- Results check ---------- */
 .check-grid{display:grid;gap:9px}
@@ -332,15 +308,15 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
 /* ---------- Bottom nav ---------- */
 
 /* ---------- Menú hamburguesa ---------- */
-.menu-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:60;
+.menu-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:999;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   width:52px;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.35);
   background:var(--pitch);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;
   box-shadow:0 6px 18px rgba(11,61,42,.35);display:flex;align-items:center;justify-content:center}
 .menu-btn:active{transform:scale(.96)}
-.menu-overlay{position:fixed;inset:0;z-index:55;background:rgba(6,26,17,.55);
+.menu-overlay{position:fixed;inset:0;z-index:990;background:rgba(6,26,17,.55);
   opacity:0;pointer-events:none;transition:opacity .22s ease}
 .menu-overlay.open{opacity:1;pointer-events:auto}
-.menu-drawer{position:fixed;top:0;left:0;bottom:0;z-index:58;width:min(300px,84vw);
+.menu-drawer{position:fixed;top:0;left:0;bottom:0;z-index:995;width:min(300px,84vw);
   background:var(--surface);color:var(--ink);box-shadow:8px 0 30px rgba(0,0,0,.28);
   transform:translateX(-105%);transition:transform .25s ease;
   padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));
@@ -472,6 +448,34 @@ section{scroll-margin-top:18px}
   <button type="button" class="menu-item" id="menuPrint">🖨 Imprimir boleto</button>
   <button type="button" class="menu-item" id="menuImg">🖼 Imagen del boleto</button>
 </nav>
+<script>
+/* Menú hamburguesa: script propio tras el menú, independiente del resto.
+   (Antes este código quedó dentro del <style> y nunca se ejecutaba.) */
+(function(){
+  var btn=document.getElementById("menuBtn"), drawer=document.getElementById("menuDrawer"),
+      overlay=document.getElementById("menuOverlay"), close=document.getElementById("menuClose");
+  if(!btn||!drawer||!overlay) return;
+  function abrir(){ drawer.classList.add("open"); overlay.classList.add("open");
+    drawer.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); }
+  function cerrar(){ drawer.classList.remove("open"); overlay.classList.remove("open");
+    drawer.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); }
+  function alternar(e){ if(e){e.preventDefault();e.stopPropagation();}
+    if(drawer.classList.contains("open")) cerrar(); else abrir(); }
+  btn.addEventListener("click", alternar);
+  overlay.addEventListener("click", cerrar);
+  if(close) close.addEventListener("click", cerrar);
+  Array.prototype.forEach.call(drawer.querySelectorAll("a"), function(a){
+    a.addEventListener("click", cerrar);
+  });
+  var mp=document.getElementById("menuPrint"), mi=document.getElementById("menuImg");
+  if(mp) mp.addEventListener("click", function(){ cerrar();
+    var b=document.getElementById("printBtn"); if(b) b.click(); });
+  if(mi) mi.addEventListener("click", function(){ cerrar();
+    var b=document.getElementById("imgBtn"); if(b) b.click(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") cerrar(); });
+  window.__quinielaMenu={abrir:abrir,cerrar:cerrar,alternar:alternar};
+})();
+</script>
 
 <main class="wrap">
 
