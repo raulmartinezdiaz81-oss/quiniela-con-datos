@@ -96,18 +96,18 @@ h2{font-size:clamp(1.5rem,5vw,2.1rem);margin:0 0 6px;font-weight:900;letter-spac
 .t-cols{padding-top:10px;padding-bottom:2px;color:#68766b;font-size:.72rem;font-weight:900;
   letter-spacing:.1em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace}
 .t-cols .t-boxes span{width:42px;text-align:center}
-.t-row{border-bottom:1px dashed #dde5dc;padding-top:8px;padding-bottom:8px}
+.t-row{border-bottom:1px dashed #dde5dc;padding-top:10px;padding-bottom:10px}
 .t-row:nth-child(even){background:#f7faf6}
 .t-num{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.98rem;color:#0b5a34;
   background:#e4f2e4;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;margin:0 auto}
 .t-teams{font-weight:800;text-transform:uppercase;font-size:.94rem;line-height:1.28;min-width:0;overflow-wrap:break-word}
-.t-team{display:flex;align-items:center;gap:7px;min-width:0;padding:1px 0}
+.t-team{display:flex;align-items:center;gap:7px;min-width:0;padding:2px 0;min-height:29px}
 .t-team-name{min-width:0;overflow-wrap:break-word}
 .shield{width:24px;height:27px;flex:none;display:grid;place-items:center;color:#fff;
   font-size:.58rem;font-weight:900;letter-spacing:.02em;line-height:1;padding-bottom:3px;
   clip-path:polygon(50% 0,100% 12%,100% 58%,50% 100%,0 58%,0 12%);
   text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.t-meta{display:block;text-transform:none;font-weight:700;font-size:.76rem;color:#68766b;margin-top:2px}
+.t-meta{display:block;text-transform:none;font-weight:700;font-size:.76rem;line-height:1.4;color:#68766b;margin-top:5px;clear:both}
 .t-meta .kind-doble{color:var(--amber)} .t-meta .kind-triple{color:var(--red)}
 .t-boxes{display:flex;gap:6px}
 .t-box{width:42px;height:42px;min-height:42px;border:2px solid #c3d2c2;background:#fff;border-radius:9px;
@@ -391,7 +391,7 @@ section{scroll-margin-top:84px}
   .t-teams{font-size:7.6pt;line-height:1.18;color:#000 !important}
   .shield{width:4.2mm;height:4.8mm;font-size:4.2pt;padding-bottom:.6mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .t-team{gap:1.2mm;padding:.2mm 0}
-  .t-meta{font-size:6.5pt;color:#444 !important;margin-top:.4mm}
+  .t-meta{font-size:6.5pt;line-height:1.4;color:#444 !important;margin-top:1mm}
   .t-meta .kind-doble,.t-meta .kind-triple{color:#000 !important;text-decoration:underline}
   .t-boxes{gap:1.2mm}
   .t-box{width:7mm;height:7mm;min-height:7mm;border:1.5px solid #777;background:#fff !important;
@@ -1460,7 +1460,7 @@ document.getElementById("printBtn").addEventListener("click", function(){
 
 /* ---------- Imagen del boleto para compartir ---------- */
 function dibujarBoletoCanvas(){
-  var W=980, rowH=98, headH=300, plenoH=300, footH=590;
+  var W=980, rowH=138, headH=300, plenoH=300, footH=590;
   var H=headH + 14*rowH + plenoH + footH;
   var c=document.createElement("canvas"); c.width=W; c.height=H;
   var x=c.getContext("2d");
@@ -1526,24 +1526,24 @@ function dibujarBoletoCanvas(){
     var p=JORNADA.partidos[pk.n-1], ry=y+i*rowH;
     if(i%2===0){ x.fillStyle="#f7faf7"; x.fillRect(L-14,ry-8,R-L+28,rowH); }
     x.fillStyle=verdeOsc; x.font="900 30px system-ui, Arial, sans-serif"; x.textAlign="center";
-    x.fillText(String(pk.n), L+18, ry+54); x.textAlign="left";
+    x.fillText(String(pk.n), L+18, ry+68); x.textAlign="left";
     var kind=pk.signs.length===2?"  · doble "+pk.signs.join("-"):pk.signs.length===3?"  · triple":"";
     var esE8=state.elige8Activo!==false && (state.elige8||[]).indexOf(pk.n)!==-1;
-    escudoCanvas(p.local,L+48,ry+2); escudoCanvas(p.visitante,L+48,ry+48);
+    escudoCanvas(p.local,L+48,ry+6); escudoCanvas(p.visitante,L+48,ry+52);
     x.fillStyle=tinta; x.font="700 29px system-ui, Arial, sans-serif";
-    x.fillText(p.local, L+98, ry+32);
-    x.fillText(p.visitante, L+98, ry+78);
+    x.fillText(p.local, L+98, ry+36);
+    x.fillText(p.visitante, L+98, ry+82);
     x.fillStyle=gris; x.font="500 21px system-ui, Arial, sans-serif";
-    x.fillText(p.cuando+kind+(esE8?"  · Elige 8":""), L+48, ry+94);
+    x.fillText(p.cuando+kind+(esE8?"  · Elige 8":""), L+48, ry+122);
     /* Marca Elige 8 */
     x.beginPath();
-    if(x.roundRect) x.roundRect(R-3*62-62, ry+16, 54, 54, 10); else x.rect(R-3*62-62, ry+16, 54, 54);
+    if(x.roundRect) x.roundRect(R-3*62-62, ry+36, 54, 54, 10); else x.rect(R-3*62-62, ry+36, 54, 54);
     if(esE8){ x.fillStyle="#1450a0"; x.fill(); x.strokeStyle="#0d3a78"; }
     else { x.fillStyle="#ffffff"; x.fill(); x.strokeStyle="#b9c8bd"; }
     x.lineWidth=2; x.stroke();
     x.fillStyle=esE8?"#ffffff":"#8aa091"; x.font="900 24px system-ui, Arial, sans-serif"; x.textAlign="center";
-    x.fillText("E8", R-3*62-62+27, ry+52); x.textAlign="left";
-    SIGNS.forEach(function(s,j){ caja(R-3*62+j*62, ry+16, s, pk.signs.indexOf(s)!==-1); });
+    x.fillText("E8", R-3*62-62+27, ry+72); x.textAlign="left";
+    SIGNS.forEach(function(s,j){ caja(R-3*62+j*62, ry+36, s, pk.signs.indexOf(s)!==-1); });
   });
   y=y+14*rowH+26;
   x.strokeStyle=linea; x.beginPath(); x.moveTo(L,y-14); x.lineTo(R,y-14); x.stroke();
