@@ -2,7 +2,7 @@
 
 Aplicación web y datos semanales de la quiniela de Raúl: partidos reales,
 probabilidades 1-X-2, boleto marcado estilo justificante, generador de
-combinaciones por presupuesto y pleno al 15.
+combinaciones por presupuesto, pleno al 15 e historial guardado.
 
 - **Web:** https://raulmartinezdiaz81-oss.github.io/quiniela-con-datos/
 - **Datos de la jornada (los descarga la APK):**
@@ -52,3 +52,18 @@ el pleno al 15, las apuestas y el importe, con las marcas que haya en
 pantalla en ese momento. En un folio A4 sale al mismo tamaño, centrado
 arriba. En la APK (v1.2) abre el diálogo de impresión de Android
 (impresora o «Guardar como PDF»).
+
+## Historial y aprendizaje
+
+Cada jornada se guarda en el móvil/navegador (`localStorage`, clave
+`quiniela-historial-v1`): probabilidades del modelo y del mercado, signo
+recomendado, quiniela marcada por Raúl, pleno, apuestas e importe. Al
+marcar los resultados reales en «Comprobar» quedan guardados, con los
+aciertos de la mejor columna, si el pleno salió, y un resumen de
+calibración: cuántas veces salió el favorito del modelo y qué
+probabilidad media dimos al signo que salió. El historial se puede
+exportar e importar en JSON desde la sección «Historial guardado».
+
+La aplicación guarda y mide, pero no se reentrena sola: Kira usa ese
+historial en la actualización semanal para ajustar los pesos del modelo
+a mano.

@@ -245,6 +245,188 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
 .note{color:var(--muted);line-height:1.55;font-size:.92rem}
 .note b{color:var(--ink)}
 
+
+/* ---------- Historial persistente (localStorage) ---------- */
+var HIST_KEY = "quiniela-historial-v1";
+function leerHistorial(){
+  try{
+    var raw = localStorage.getItem(HIST_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function escribirHistorial(arr){
+  try{
+    var txt = JSON.stringify(arr);
+    localStorage.setItem(HIST_KEY, txt);
+    return localStorage.getItem(HIST_KEY) === txt;
+  }catch(e){ return false; }
+}
+function snapshotActual(){
+  var g = state.generated;
+  if(!g) return null;
+  return {
+    jornada: JORNADA.numero, fechas: JORNADA.fechas, cierre: JORNADA.cierreLargo || JORNADA.cierre,
+    actualizado: JORNADA.actualizado || "", guardadoEl: new Date().toISOString(),
+    perfil: g.manual ? "editada a mano" : g.profile,
+    apuestas: g.columns.length, importe: g.cost, pleno: g.pleno,
+    plenoPartido: JORNADA.pleno.local + " – " + JORNADA.pleno.visitante,
+    partidos: JORNADA.partidos.map(function(p){
+      var pk = g.picks[p.n-1];
+      return {n:p.n, local:p.local, visitante:p.visitante, comp:p.comp, cuando:p.cuando,
+        market:p.market, model:p.model, recomendado:topSign(p.model),
+        marcados: pk ? pk.signs.slice() : [topSign(p.model)]};
+    }),
+    resultados: JSON.parse(JSON.stringify(state.results || {})),
+    resPlenoLocal: state.resPlenoLocal, resPlenoVisitante: state.resPlenoVisitante
+  };
+}
+var histTimer = null;
+function guardarHistorial(inmediato){
+  var snap = snapshotActual();
+  if(!snap) return false;
+  function doSave(){
+    var arr = leerHistorial();
+    var i = arr.findIndex(function(e){ return e.jornada === snap.jornada && e.fechas === snap.fechas; });
+    if(i >= 0){
+      var old = arr[i];
+      var hayRes = Object.keys(snap.resultados||{}).some(function(k){ return snap.resultados[k]; });
+      if(!hayRes && old.resultados) snap.resultados = old.resultados;
+      if(!snap.resPlenoLocal && old.resPlenoLocal) snap.resPlenoLocal = old.resPlenoLocal;
+      if(!snap.resPlenoVisitante && old.resPlenoVisitante) snap.resPlenoVisitante = old.resPlenoVisitante;
+      snap.guardadoEl = old.guardadoEl || snap.guardadoEl;
+      arr[i] = snap;
+    } else arr.push(snap);
+    arr.sort(function(a,b){ return b.jornada - a.jornada; });
+    var ok = escribirHistorial(arr);
+    renderHistorial();
+    return ok;
+  }
+  if(inmediato) return doSave();
+  clearTimeout(histTimer);
+  histTimer = setTimeout(doSave, 400);
+  return true;
+}
+function aciertosEntrada(e){
+  var res = e.resultados || {};
+  var marked = e.partidos.filter(function(p){ return res[p.n]; }).length;
+  var best = e.partidos.filter(function(p){ return res[p.n] && p.marcados.indexOf(res[p.n]) !== -1; }).length;
+  var plenoOk = (e.resPlenoLocal && e.resPlenoVisitante)
+    ? ((e.resPlenoLocal + "-" + e.resPlenoVisitante) === e.pleno) : null;
+  return {marked:marked, best:best, plenoOk:plenoOk};
+}
+function renderHistorial(){
+  var list = document.getElementById("histList"), cal = document.getElementById("calBox");
+  if(!list || !cal) return;
+  var arr = leerHistorial();
+  var nRes=0, favOk=0, sumaProb=0, jornadasRes=0, mejor=0;
+  arr.forEach(function(e){
+    var a = aciertosEntrada(e);
+    if(a.marked) jornadasRes++;
+    if(a.best > mejor) mejor = a.best;
+    e.partidos.forEach(function(p){
+      var r = (e.resultados||{})[p.n];
+      if(!r) return;
+      nRes++;
+      if(p.recomendado === r) favOk++;
+      sumaProb += p.model[SIGNS.indexOf(r)];
+    });
+  });
+  function calBox(v,t){ return '<div class="cal-box"><b>' + v + '</b><span>' + t + '</span></div>'; }
+  cal.innerHTML = '<p class="ctrl-label">¿Va bien el modelo?</p><div class="cal-grid">' +
+    calBox(arr.length, "Jornadas guardadas") +
+    calBox(nRes ? Math.round(favOk/nRes*100) + " %" : "—", "Veces que salió el favorito del modelo (" + favOk + "/" + nRes + " partidos)") +
+    calBox(nRes ? (sumaProb/nRes).toFixed(1).replace(".",",") + " %" : "—", "Probabilidad media que dimos al signo que salió") +
+    calBox(jornadasRes ? mejor : "—", "Mejor marca de aciertos en una jornada") +
+    '</div>' + (nRes < 14 ? '<p class="note">Con menos de una jornada completa de resultados, estos números son solo una pista. La calibración se ve con varias semanas.</p>' : '');
+  if(!arr.length){
+    list.innerHTML = '<div class="hist-card">Todavía no hay jornadas guardadas. Pulsa «Guardar esta jornada ahora».</div>';
+    return;
+  }
+  list.innerHTML = arr.map(function(e, idx){
+    var a = aciertosEntrada(e);
+    var fecha = e.guardadoEl ? new Date(e.guardadoEl).toLocaleString("es-ES") : "";
+    var estado = !a.marked ? "Sin resultados todavía"
+      : a.marked < 14 ? a.best + " aciertos con " + a.marked + "/14 resultados marcados"
+      : a.best + " aciertos de 14" + (a.plenoOk === true ? " · pleno acertado" : a.plenoOk === false ? " · pleno no acertado" : "");
+    return '<article class="hist-card"><h3>Jornada ' + e.jornada + ' · ' + esc(e.fechas) + '</h3>' +
+      '<div class="meta">Guardada el ' + esc(fecha) + ' · cierre ' + esc(e.cierre||"") + ' · ' +
+      e.apuestas + ' apuestas · ' + euros(e.importe) + ' · pleno ' + esc(e.plenoPartido||"") + ' ' + esc(e.pleno) + '</div>' +
+      '<div class="hist-marks">' + e.partidos.map(function(p){
+        var r=(e.resultados||{})[p.n];
+        return p.n + ":" + p.marcados.join("-") + (r ? " → " + r + (p.marcados.indexOf(r)!==-1 ? " ✓" : " ✗") : "");
+      }).join(" · ") + '</div>' +
+      '<b>' + esc(estado) + '</b>' +
+      '<div class="actions"><button type="button" class="btn ghost" data-hist-del="' + idx + '">Borrar esta jornada</button></div>' +
+      '</article>';
+  }).join("");
+  Array.prototype.forEach.call(list.querySelectorAll("[data-hist-del]"), function(btn){
+    btn.addEventListener("click", function(){
+      var arr2 = leerHistorial();
+      arr2.splice(+btn.getAttribute("data-hist-del"), 1);
+      escribirHistorial(arr2); renderHistorial();
+    });
+  });
+}
+function restaurarDesdeHistorial(){
+  var arr = leerHistorial();
+  var e = arr.find(function(x){ return x.jornada === JORNADA.numero && x.fechas === JORNADA.fechas; });
+  if(!e || !e.partidos || e.partidos.length !== 14) return false;
+  state.ticket = e.partidos.map(function(p){
+    return {n:p.n, signs:p.marcados.slice(), kind:kindOf(p.marcados)};
+  });
+  var parts = String(e.pleno||"1-0").split("-");
+  state.plenoLocal = parts[0]; state.plenoVisitante = parts[1];
+  state.results = e.resultados || {};
+  state.resPlenoLocal = e.resPlenoLocal || null;
+  state.resPlenoVisitante = e.resPlenoVisitante || null;
+  state.generated = computeCombo(
+    state.ticket.map(function(pk){ return {n:pk.n, signs:pk.signs.slice(), kind:pk.kind}; }),
+    e.pleno, state.profile, null, true);
+  return true;
+}
+document.getElementById("histSaveBtn").addEventListener("click", function(){
+  var ok = guardarHistorial(true);
+  document.getElementById("histMsg").innerHTML = '<div class="saved">' +
+    (ok ? '<b>Jornada ' + JORNADA.numero + ' guardada</b> en el historial de este móvil/navegador.'
+        : '<b>No se pudo guardar</b> en este navegador (almacenamiento bloqueado). Exporta el historial para conservarlo.') + '</div>';
+});
+document.getElementById("histExportBtn").addEventListener("click", function(){
+  guardarHistorial(true);
+  var blob = new Blob([JSON.stringify({app:"Quiniela con datos", exportadoEl:new Date().toISOString(), historial:leerHistorial()}, null, 2)],
+    {type:"application/json;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "historial-quiniela-con-datos.json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+document.getElementById("histImport").addEventListener("change", function(ev){
+  var f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try{
+      var d = JSON.parse(rd.result);
+      var incoming = Array.isArray(d) ? d : d.historial;
+      if(!Array.isArray(incoming)) throw 0;
+      var arr = leerHistorial();
+      incoming.forEach(function(e){
+        if(!e || !e.jornada || !e.partidos) return;
+        var i = arr.findIndex(function(x){ return x.jornada===e.jornada && x.fechas===e.fechas; });
+        if(i>=0) arr[i]=e; else arr.push(e);
+      });
+      arr.sort(function(a,b){ return b.jornada-a.jornada; });
+      escribirHistorial(arr); renderHistorial();
+      document.getElementById("histMsg").innerHTML = '<div class="saved"><b>Historial importado:</b> ' + arr.length + ' jornada(s) guardadas.</div>';
+    }catch(err){
+      document.getElementById("histMsg").innerHTML = '<div class="saved"><b>Ese archivo no es un historial válido</b> de Quiniela con datos.</div>';
+    }
+  };
+  rd.readAsText(f);
+  ev.target.value = "";
+});
+
 /* ---------- Results check ---------- */
 .check-grid{display:grid;gap:9px}
 @media(min-width:820px){.check-grid{grid-template-columns:1fr 1fr}}
@@ -258,6 +440,16 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
 .mini-seg button[aria-pressed="true"]{background:var(--pitch);border-color:var(--pitch);color:var(--lime)}
 .hits{margin-top:16px;background:var(--pitch);color:#f2f8ee;border-radius:16px;padding:16px;line-height:1.55}
 .hits b.big{font-size:1.7rem;color:var(--lime)}
+.hist-grid{display:grid;gap:12px}
+.hist-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);line-height:1.5}
+.hist-card h3{margin:0 0 4px;font-size:1.05rem}
+.hist-marks{font-family:"IBM Plex Mono",monospace;font-size:.84rem;line-height:1.7;word-break:break-word;background:var(--surface2);border:1px dashed var(--line);border-radius:11px;padding:9px 11px;margin:9px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:760px){.cal-grid{grid-template-columns:repeat(4,1fr)}}
+.cal-box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cal-box b{display:block;font-size:1.25rem}
+.cal-box span{font-size:.8rem;color:var(--muted);font-weight:700;line-height:1.35;display:block}
+.file-btn{display:inline-flex;align-items:center;min-height:44px}
 
 /* ---------- Sources / footer ---------- */
 .sources{display:grid;gap:10px}
@@ -277,7 +469,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
   background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);
   padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.bottom-nav .inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bottom-nav .inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .bottom-nav a{text-align:center;text-decoration:none;font-weight:900;font-size:.86rem;
   padding:11px 4px;border-radius:11px;background:var(--chip);min-height:44px}
 .bottom-nav a.cta{background:var(--yellow);color:#241a00}
@@ -287,7 +479,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
 @media print{
   html,body{background:#fff !important;color:#000 !important}
   body{padding:0 !important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .hero,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#fuentes,
+  .hero,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#historial,#fuentes,
   #boleto>h2,#boleto>.lead,.ticket-actions{display:none !important}
   main.wrap{max-width:none;margin:0;padding:0}
   #boleto{padding:0 !important}
@@ -411,6 +603,23 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
     <div class="hits" id="hitsBox">Genera primero una combinación y marca resultados para ver tus aciertos.</div>
   </section>
 
+  <section id="historial">
+    <h2>Historial guardado</h2>
+    <p class="lead">Cada jornada se guarda en este móvil/navegador: probabilidades del modelo, signos recomendados, tu quiniela marcada, pleno, apuestas e importe. Cuando marques los resultados reales en «Comprobar», también quedan guardados y se calculan tus aciertos y si el modelo va bien calibrado.</p>
+    <div class="panel">
+      <div id="calBox"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="histSaveBtn">Guardar esta jornada ahora</button>
+        <button type="button" class="btn ghost" id="histExportBtn">Exportar historial (.json)</button>
+        <label class="btn ghost file-btn" for="histImport">Importar historial</label>
+        <input type="file" id="histImport" accept=".json,application/json" hidden>
+      </div>
+      <p class="note" style="margin-top:12px"><b>Aprendizaje, dicho claro:</b> la aplicación guarda y mide, pero todavía no se reentrena sola. Kira usará este historial en la actualización semanal para ajustar los pesos del modelo a mano. Exporta el historial de vez en cuando para no perderlo si cambias de móvil o borras datos del navegador.</p>
+      <div id="histMsg" aria-live="polite"></div>
+    </div>
+    <div class="hist-grid" id="histList" style="margin-top:14px"></div>
+  </section>
+
   <section id="fuentes">
     <h2>De dónde salen los datos</h2>
     <p class="lead">Todo real y comprobable. Lo que no se pudo verificar se marca como no disponible, no se rellena.</p>
@@ -433,6 +642,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
     <a href="#partidos">Partidos</a>
     <a href="#generador" class="cta">Generar</a>
     <a href="#comprobar">Comprobar</a>
+    <a href="#historial">Historial</a>
   </div>
 </nav>
 
@@ -787,7 +997,7 @@ function renderGenerated(g){
     '<div class="actions">' +
       '<a class="btn" href="#boleto">Ver justificante ↑</a>' +
       '<button type="button" class="btn ghost" id="copyBtn">Copiar combinación</button>' +
-      '<button type="button" class="btn ghost" id="saveBtn">Guardar en esta sesión</button>' +
+      '<button type="button" class="btn ghost" id="saveBtn">Guardar en el historial</button>' +
       '<button type="button" class="btn ghost" id="dlBtn">Descargar .txt</button>' +
     '</div>' +
     '<div id="savedBox"></div>';
@@ -800,9 +1010,10 @@ function renderGenerated(g){
   });
   document.getElementById("saveBtn").addEventListener("click", function(){
     state.saved = g;
+    var ok = guardarHistorial(true);
     document.getElementById("savedBox").innerHTML =
-      '<div class="saved"><b>Guardada en esta sesión.</b> Se mantiene mientras tengas la página abierta; ' +
-      'para conservarla, cópiala o descarga el .txt.<br>' +
+      '<div class="saved"><b>' + (ok ? 'Guardada en el historial de este móvil/navegador.' : 'No se pudo guardar en este navegador.') + '</b> ' +
+      'La verás abajo en «Historial guardado», también al cerrar y volver a abrir.<br>' +
       g.picks.map(function(pk){ return pk.signs.join("-"); }).join(" · ") +
       ' · Pleno ' + g.pleno + ' · ' + euros(g.cost) + '</div>';
     renderHits();
@@ -828,7 +1039,7 @@ document.getElementById("genBtn").addEventListener("click", function(){
   state.saved = null;
   syncTicket(state.generated);
   renderGenerated(state.generated);
-  renderHits();
+  renderHits(); guardarHistorial(false);
 });
 
 /* ---------- Boleto marcado ---------- */
@@ -845,7 +1056,7 @@ function refreshFromTicket(){
     state.ticket.map(function(pk){ return {n:pk.n, signs:pk.signs.slice(), kind:pk.kind}; }),
     state.plenoLocal + "-" + state.plenoVisitante, state.profile, null, true);
   state.saved = null;
-  renderBoleto(); renderGenerated(state.generated); renderHits();
+  renderBoleto(); renderGenerated(state.generated); renderHits(); guardarHistorial(false);
 }
 function syncPlenoToTicket(){
   if (!state.ticket) return;
@@ -1023,7 +1234,7 @@ function renderCheck(){
     btn.addEventListener("click", function(){
       var n = btn.getAttribute("data-match"), s = btn.getAttribute("data-sign");
       state.results[n] = state.results[n] === s ? null : s;
-      renderCheck(); renderHits();
+      renderCheck(); renderHits(); guardarHistorial(false);
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("#checkGrid [data-pleno]"), function(btn){
@@ -1033,7 +1244,7 @@ function renderCheck(){
         state.resPlenoLocal = state.resPlenoLocal === g ? null : g;
       else
         state.resPlenoVisitante = state.resPlenoVisitante === g ? null : g;
-      renderCheck(); renderHits();
+      renderCheck(); renderHits(); guardarHistorial(false);
     });
   });
 }
@@ -1069,10 +1280,15 @@ function renderHits(){
     ' de 14 partidos marcados.' + plenoTxt;
 }
 renderCheck();
-state.generated = generate();
-syncTicket(state.generated);
+if(restaurarDesdeHistorial()){
+  renderBoleto(); renderPleno(); renderCheck();
+} else {
+  state.generated = generate();
+  syncTicket(state.generated);
+}
 renderGenerated(state.generated);
 renderHits();
+guardarHistorial(true);
 
 /* ---------- Sources ---------- */
 document.getElementById("sources").innerHTML = JORNADA.fuentes.map(function(f){
@@ -1101,8 +1317,9 @@ var QUINIELA_DATA_URL = "https://raulmartinezdiaz81-oss.github.io/quiniela-con-d
      var fijos=JORNADA.partidos.filter(function(p){return traffic(p.model).cls==="fijo";}).length;
      var abiertos=JORNADA.partidos.filter(function(p){return traffic(p.model).cls==="triple";}).length;
      document.getElementById("heroStats").innerHTML=[[JORNADA.fechas,"Fechas de la jornada"],[JORNADA.cierre,"Cierre del boleto"],[fijos+" fijos · "+abiertos+" abiertos","Según el modelo"],[JORNADA.pleno.local+" – "+JORNADA.pleno.visitante,"Pleno al 15"]].map(function(s){return '<div class="stat"><span>'+esc(s[1])+'</span><b>'+esc(s[0])+'</b></div>';}).join("");
-     renderCards(); renderPleno(); renderControls(); renderCheck();
-     state.generated=generate(); syncTicket(state.generated); renderGenerated(state.generated); renderHits();
+     renderCards(); renderControls();
+     if(restaurarDesdeHistorial()){ renderBoleto(); renderPleno(); renderCheck(); } else { renderPleno(); renderCheck(); state.generated=generate(); syncTicket(state.generated); }
+     renderGenerated(state.generated); renderHits(); guardarHistorial(true);
      if(JORNADA.fuentes) document.getElementById("sources").innerHTML=JORNADA.fuentes.map(function(f){return '<div class="source"><b>'+esc(f.titulo)+'</b>'+esc(f.desc)+'<br><a href="'+f.url+'" target="_blank" rel="noopener">'+f.url+'</a></div>';}).join("");
    }).catch(function(){ if(timer)clearTimeout(timer); });
 })();
