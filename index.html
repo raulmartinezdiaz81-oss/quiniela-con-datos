@@ -749,7 +749,7 @@ var state = {
   base: {},            // signo base elegido por partido (por defecto, el del modelo)
   plenoLocal: "1", plenoVisitante: "0",
   budget: 8, profile: "equilibrado",
-  generated: null, saved: null, ticket: null, elige8: [],
+  generated: null, saved: null, ticket: null, elige8: [], elige8Activo: true,
   results: {}, resPlenoLocal: null, resPlenoVisitante: null
 };
 JORNADA.partidos.forEach(function(p){ state.base[p.n] = topSign(p.model); });
@@ -1099,11 +1099,31 @@ function recomendadosElige8(){
 function datosElige8(){
   var elegidos = (state.elige8 || []).filter(function(n){ return n>=1 && n<=14; });
   var completo = elegidos.length === 8;
-  var apuestas = completo && state.ticket ? elegidos.reduce(function(acc,n){
+  var activo = state.elige8Activo !== false;
+  var jugado = activo && completo;
+  var apuestas = jugado && state.ticket ? elegidos.reduce(function(acc,n){
     return acc * state.ticket[n-1].signs.length;
   }, 1) : 0;
-  return {elegidos:elegidos, completo:completo, apuestas:apuestas,
-          coste: apuestas * ELIGE8_PRECIO};
+  return {elegidos:elegidos, completo:completo, activo:activo, jugado:jugado,
+          apuestas:apuestas, coste: apuestas * ELIGE8_PRECIO};
+}
+function interruptorElige8HTML(){
+  var activo = state.elige8Activo !== false;
+  return '<p class="ctrl-label">Jugar Elige 8</p>' +
+    '<div class="seg" style="grid-template-columns:1fr 1fr" role="group" aria-label="Jugar Elige 8, sí o no">' +
+    '<button type="button" data-elige8-toggle="si" aria-pressed="' + activo + '">Sí<small>boleto con marcas E8 y su coste</small></button>' +
+    '<button type="button" data-elige8-toggle="no" aria-pressed="' + (!activo) + '">No<small>boleto sin Elige 8, sin los 0,50 €</small></button>' +
+    '</div>';
+}
+function enlazarInterruptorElige8(box){
+  Array.prototype.forEach.call(box.querySelectorAll("[data-elige8-toggle]"), function(btn){
+    btn.addEventListener("click", function(){
+      state.elige8Activo = btn.getAttribute("data-elige8-toggle") === "si";
+      if(state.elige8Activo && (!state.elige8 || state.elige8.length !== 8))
+        state.elige8 = recomendadosElige8();
+      renderBoleto(); guardarHistorial(false);
+    });
+  });
 }
 function importeQuiniela(){
   if(!state.ticket) return 0;
@@ -1128,6 +1148,8 @@ function renderElige8(){
       '<span class="signs">' + pk.signs.join("-") + '</span></button>';
   }).join("");
   box.innerHTML =
+    interruptorElige8HTML() +
+    (d.activo ? '' : '<p class="note"><b>Elige 8 desactivado:</b> el boleto, la impresión y la imagen salen sin marcas E8 y el total no suma los 0,50 €. Tu selección se guarda por si lo reactivas.</p>') +
     '<p class="ctrl-label">Tus 8 partidos · ' + d.elegidos.length + '/8 elegidos</p>' +
     '<div class="e8-grid">' + rows + '</div>' +
     '<div class="e8-summary">' +
@@ -1147,6 +1169,7 @@ function renderElige8(){
       '<button type="button" class="btn" id="elige8RecBtn">Usar los recomendados</button>' +
       '<button type="button" class="btn ghost" id="elige8ClearBtn">Sin Elige 8</button>' +
     '</div>';
+  enlazarInterruptorElige8(box);
   Array.prototype.forEach.call(box.querySelectorAll("[data-elige8]"), function(btn){
     btn.addEventListener("click", function(){
       var n = +btn.getAttribute("data-elige8"), i = state.elige8.indexOf(n);
@@ -1178,6 +1201,7 @@ function renderManual(){
   var importe = Math.max(apuestas,2) * JORNADA.precioColumna;
   var e8 = datosElige8();
   box.innerHTML =
+    interruptorElige8HTML() +
     '<div class="manual-grid">' + state.ticket.map(function(pk){
       var p = JORNADA.partidos[pk.n - 1];
       var kind = pk.signs.length===2 ? "doble" : pk.signs.length===3 ? "triple" : "fijo";
@@ -1196,6 +1220,7 @@ function renderManual(){
       '<div class="box"><b>' + euros(importe) + '</b><span>Importe quiniela</span></div>' +
       '<div class="box"><b>' + euros(importe + e8.coste) + '</b><span>Total con Elige 8 (' + euros(e8.coste) + ')</span></div>' +
     '</div>';
+  enlazarInterruptorElige8(box);
   Array.prototype.forEach.call(box.querySelectorAll("[data-manual]"), function(btn){
     btn.addEventListener("click", function(){
       var pk = state.ticket[+btn.getAttribute("data-manual") - 1];
@@ -1226,7 +1251,7 @@ function renderBoleto(){
         '" aria-pressed="' + (pk.signs.indexOf(s) !== -1) + '" aria-label="Partido ' + pk.n + ' ' +
         esc(p.local) + ' contra ' + esc(p.visitante) + ', signo ' + s + '">' + s + '</button>';
     }).join("");
-    var esE8 = (state.elige8 || []).indexOf(pk.n) !== -1;
+    var esE8 = state.elige8Activo !== false && (state.elige8 || []).indexOf(pk.n) !== -1;
     return '<div class="t-row"><div class="t-num">' + pk.n + '</div>' +
       '<div class="t-teams">' + esc(p.local) + ' – ' + esc(p.visitante) +
       '<span class="t-meta">' + esc(p.cuando) + ' · ' + t.label.toLowerCase() + kindTxt +
@@ -1273,15 +1298,16 @@ function renderBoleto(){
         esc(JORNADA.pleno.local) + ' ' + state.plenoLocal + '-' + state.plenoVisitante + ' ' + esc(JORNADA.pleno.visitante) + '</span></div>' +
       (apuestas < 2 ? '<div class="receipt-line"><span class="k">Mínimo al sellar</span><span class="dots"></span><span class="v">2 apuestas</span></div>' : '') +
       '<div class="receipt-line"><span class="k">Elige 8</span><span class="dots"></span><span class="v">' +
-        (e8.completo ? 'partidos ' + e8.elegidos.join(", ") + ' · ' + e8.apuestas +
+        (e8.jugado ? 'partidos ' + e8.elegidos.join(", ") + ' · ' + e8.apuestas +
           (e8.apuestas===1 ? ' apuesta' : ' apuestas') + ' · ' + euros(e8.coste)
+         : !e8.activo ? 'no jugado'
          : e8.elegidos.length ? e8.elegidos.length + '/8 elegidos · sin completar'
          : 'no jugado') + '</span></div>' +
       '<div class="ticket-summary"><b>Marcas:</b> ' + resumen + '<br><b>Pleno:</b> ' +
         esc(JORNADA.pleno.local) + ' ' + state.plenoLocal + ' – ' + state.plenoVisitante + ' ' + esc(JORNADA.pleno.visitante) + ' (goles)' +
-        (e8.completo ? '<br><b>Elige 8:</b> partidos ' + e8.elegidos.join(", ") : '') + '</div>' +
+        (e8.jugado ? '<br><b>Elige 8:</b> partidos ' + e8.elegidos.join(", ") : '') + '</div>' +
       '<div class="receipt-line"><span class="k">Importe quiniela</span><span class="dots"></span><span class="v">' + euros(importe) + '</span></div>' +
-      (e8.completo ? '<div class="receipt-line"><span class="k">Importe Elige 8</span><span class="dots"></span><span class="v">' + euros(e8.coste) + '</span></div>' : '') +
+      (e8.jugado ? '<div class="receipt-line"><span class="k">Importe Elige 8</span><span class="dots"></span><span class="v">' + euros(e8.coste) + '</span></div>' : '') +
       '<div class="ticket-total"><span class="k">Importe total</span><span class="dots"></span><span class="v">' + euros(importe + e8.coste) + '</span></div>' +
       '<p class="ticket-note">Esto es tu quiniela marcada, para copiarla y jugarla donde quieras. ' +
       'No es un justificante oficial de TuLotero ni de Loterías y Apuestas del Estado, y no lleva código de validación.</p>' +
@@ -1427,7 +1453,7 @@ function dibujarBoletoCanvas(){
     x.fillText(String(pk.n), L, ry+36);
     x.fillStyle=tinta; x.font="700 29px system-ui, Arial, sans-serif";
     var kind=pk.signs.length===2?"  · doble "+pk.signs.join("-"):pk.signs.length===3?"  · triple":"";
-    var esE8=(state.elige8||[]).indexOf(pk.n)!==-1;
+    var esE8=state.elige8Activo!==false && (state.elige8||[]).indexOf(pk.n)!==-1;
     x.fillText(trunc(p.local+" – "+p.visitante, 415), L+52, ry+30);
     x.fillStyle=gris; x.font="500 22px system-ui, Arial, sans-serif";
     x.fillText(trunc(p.cuando+kind+(esE8?"  · Elige 8":""),415), L+52, ry+56);
@@ -1469,7 +1495,7 @@ function dibujarBoletoCanvas(){
   lineaRes("Dobles"+(triples?" y triples":""), dobles+(dobles===1?" doble":" dobles")+(triples?" · "+triples+(triples===1?" triple":" triples"):""), y+92);
   lineaRes("Pleno al 15", JORNADA.pleno.local+" "+state.plenoLocal+"-"+state.plenoVisitante+" "+JORNADA.pleno.visitante, y+136);
   var e8=datosElige8();
-  lineaRes("Elige 8", e8.completo ? ("partidos "+e8.elegidos.join(", ")+" · "+e8.apuestas+(e8.apuestas===1?" apuesta":" apuestas")+" · "+euros(e8.coste)) : "no jugado", y+180);
+  lineaRes("Elige 8", e8.jugado ? ("partidos "+e8.elegidos.join(", ")+" · "+e8.apuestas+(e8.apuestas===1?" apuesta":" apuestas")+" · "+euros(e8.coste)) : "no jugado", y+180);
   lineaRes("Importe quiniela", euros(importe), y+224);
   lineaRes("Importe total", euros(importe+e8.coste), y+284, true);
   x.fillStyle=gris; x.font="500 23px system-ui, Arial, sans-serif";
@@ -1618,7 +1644,7 @@ function snapshotActual(){
     actualizado: JORNADA.actualizado || "", guardadoEl: new Date().toISOString(),
     perfil: g.manual ? "editada a mano" : g.profile,
     apuestas: g.columns.length, importe: g.cost, pleno: g.pleno,
-    elige8: datosElige8().elegidos.slice(), elige8Apuestas: datosElige8().apuestas,
+    elige8: datosElige8().elegidos.slice(), elige8Activo: datosElige8().activo, elige8Apuestas: datosElige8().apuestas,
     elige8Coste: datosElige8().coste, totalConElige8: g.cost + datosElige8().coste,
     plenoPartido: JORNADA.pleno.local + " – " + JORNADA.pleno.visitante,
     partidos: JORNADA.partidos.map(function(p){
@@ -1702,7 +1728,7 @@ function renderHistorial(){
     return '<article class="hist-card"><h3>Jornada ' + e.jornada + ' · ' + esc(e.fechas) + '</h3>' +
       '<div class="meta">Guardada el ' + esc(fecha) + ' · cierre ' + esc(e.cierre||"") + ' · ' +
       e.apuestas + ' apuestas · ' + euros(e.importe) + ' · pleno ' + esc(e.plenoPartido||"") + ' ' + esc(e.pleno) +
-      (Array.isArray(e.elige8) && e.elige8.length===8
+      (Array.isArray(e.elige8) && e.elige8.length===8 && e.elige8Activo !== false
         ? ' · Elige 8: partidos ' + e.elige8.join(", ") + ' (' + euros(e.elige8Coste||0) + ') · total ' + euros(e.totalConElige8||e.importe)
         : '') + '</div>' +
       '<div class="hist-marks">' + e.partidos.map(function(p){
@@ -1728,6 +1754,7 @@ function restaurarDesdeHistorial(){
   state.ticket = e.partidos.map(function(p){
     return {n:p.n, signs:p.marcados.slice(), kind:kindOf(p.marcados)};
   });
+  state.elige8Activo = e.elige8Activo !== false;
   state.elige8 = Array.isArray(e.elige8) && e.elige8.length
     ? e.elige8.filter(function(n){ return n>=1 && n<=14; }).slice(0,8)
     : recomendadosElige8();
