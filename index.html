@@ -90,7 +90,7 @@ h2{font-size:clamp(1.5rem,5vw,2.1rem);margin:0 0 6px;font-weight:900;letter-spac
 .receipt-line .dots{flex:1;border-bottom:2px dotted #c3d2c2;min-width:14px}
 .receipt-line .v{font-weight:700;text-align:right;white-space:nowrap}
 .ticket-tear{margin:10px 24px 0;border-top:2px dashed #b9cbb6;position:relative}
-.t-cols,.t-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 24px}
+.t-cols,.t-row{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:8px 24px}
 .t-cols{padding-top:10px;padding-bottom:2px;color:#68766b;font-size:.72rem;font-weight:900;
   letter-spacing:.1em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace}
 .t-cols .t-boxes span{width:42px;text-align:center}
@@ -135,7 +135,8 @@ h2{font-size:clamp(1.5rem,5vw,2.1rem);margin:0 0 6px;font-weight:900;letter-spac
 @media(max-width:430px){
   .ticket-head,.ticket-info,.t-cols,.t-row,.t-pleno,.ticket-foot{padding-left:17px;padding-right:17px}
   .ticket-band,.ticket-tear{margin-left:17px;margin-right:17px}
-  .t-cols,.t-row{grid-template-columns:30px 1fr auto;gap:7px}
+  .t-cols,.t-row{grid-template-columns:30px 1fr auto auto;gap:6px}
+  .e8-badge{width:34px;font-size:.68rem}
   .t-box{width:38px;height:40px;min-height:40px}
   .t-cols .t-boxes span,.t-pleno-labels .t-boxes span{width:38px}
   .t-teams{font-size:.86rem}
@@ -340,10 +341,10 @@ section{scroll-margin-top:84px}
 @media print{
   html,body{background:#fff !important;color:#000 !important}
   body{padding:0 !important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .hero,.menu-btn,.menu-drawer,.menu-overlay,#partidos,#pleno,#generador,#comprobar,#historial,#premios,#fuentes,
+  .hero,.menu-btn,.menu-drawer,.menu-overlay,#partidos,#pleno,#generador,#elige8,#comprobar,#historial,#premios,#fuentes,
   #boleto>h2,#boleto>.lead,.ticket-actions{display:none !important}
   main.wrap{max-width:none;margin:0;padding:0}
-  #boleto{padding:0 !important}
+  #boleto{padding:0 !important;display:block !important}
   #ticketBox{margin:0}
   .ticket{width:74mm;max-width:74mm;margin:0 auto;background:#fff !important;color:#000 !important;
     filter:none !important;clip-path:none !important;border:1.5px solid #000;
@@ -363,7 +364,9 @@ section{scroll-margin-top:84px}
   .receipt-line .k{color:#333 !important}
   .receipt-line .dots{border-bottom:1.5px dotted #888}
   .ticket-tear{margin:2mm 4mm 0;border-top:1.5px dashed #666}
-  .t-cols,.t-row{grid-template-columns:7mm 1fr auto;gap:2mm;padding:1.1mm 4mm}
+  .t-cols,.t-row{grid-template-columns:7mm 1fr auto auto;gap:1.6mm;padding:1.1mm 4mm}
+  .e8-badge{width:8mm;height:7.5mm;border:1.5px solid #777 !important;background:#fff !important;color:#666 !important;font-size:7pt;border-radius:1.5mm}
+  .e8-badge.on{background:#000 !important;color:#fff !important;border-color:#000 !important}
   .t-cols{padding-top:2mm;padding-bottom:.5mm;font-size:6.5pt;color:#333 !important}
   .t-cols .t-boxes span,.t-pleno-labels .t-boxes span{width:7.5mm}
   .t-row{border-bottom:1px dashed #bbb;background:#fff !important;break-inside:avoid}
@@ -416,9 +419,45 @@ section{scroll-margin-top:84px}
   .ticket{border-radius:6px}
   button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 }
+
+/* ---------- Vistas por sección (solo se ve la elegida en el menú) ---------- */
+@media screen{
+  header.hero{display:none}
+  main.wrap>section{display:none}
+  body[data-view="general"] header.hero{display:block}
+  body[data-view="general"] #fuentes{display:block}
+  body[data-view="boleto"] #boleto{display:block}
+  body[data-view="partidos"] #partidos,body[data-view="partidos"] #pleno{display:block}
+  body[data-view="generador"] #generador{display:block}
+  body[data-view="elige8"] #elige8{display:block}
+  body[data-view="premios"] #premios{display:block}
+  body[data-view="historial"] #historial{display:block}
+  body[data-view="comprobar"] #comprobar{display:block}
+  .menu-drawer a[aria-current="page"],.menu-drawer button.menu-item[aria-current="page"]{outline:3px solid var(--yellow);outline-offset:-3px}
+}
+/* ---------- Elige 8 ---------- */
+.e8-badge{width:42px;height:42px;display:grid;place-items:center;border:2px solid #c3d2c2;border-radius:9px;
+  font-weight:900;font-size:.78rem;color:#8a978c;background:#fff;flex:none}
+.e8-badge.on{background:#1450a0;border-color:#0d3a78;color:#fff}
+.e8-grid{display:grid;gap:9px}
+@media(min-width:820px){.e8-grid{grid-template-columns:1fr 1fr}}
+.e8-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);
+  border:2px solid var(--line);border-radius:13px;padding:10px 12px;color:var(--ink);font-family:inherit;cursor:pointer}
+.e8-row .who{flex:1;min-width:0;font-weight:700;font-size:.92rem;line-height:1.3}
+.e8-row .who small{display:block;color:var(--muted);font-weight:700}
+.e8-row .signs{font-family:"IBM Plex Mono",monospace;font-weight:900;white-space:nowrap}
+.e8-row[aria-pressed="true"]{border-color:#1450a0;background:rgba(20,80,160,.12)}
+.e8-row[aria-pressed="true"] .e8-badge{background:#1450a0;border-color:#0d3a78;color:#fff}
+.e8-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:760px){.e8-summary{grid-template-columns:repeat(4,1fr)}}
+.e8-summary .box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.e8-summary b{display:block;font-size:1.25rem}
+.e8-summary span{font-size:.8rem;color:var(--muted);font-weight:700;line-height:1.35;display:block}
+#elige8TicketBox{margin-top:18px;pointer-events:none}
+#elige8TicketBox .ticket{max-width:700px}
 </style>
 </head>
-<body>
+<body data-view="general">
 
 <header class="hero" id="general">
   <div class="wrap">
@@ -438,13 +477,14 @@ section{scroll-margin-top:84px}
 <nav class="menu-drawer" id="menuDrawer" aria-label="Menú principal" aria-hidden="true">
   <div class="menu-head"><b>⚽ Quiniela con datos</b>
     <button type="button" class="menu-close" id="menuClose" aria-label="Cerrar menú">✕</button></div>
-  <a href="#general">🏠 General</a>
-  <a href="#boleto">🎟 Boleto</a>
-  <a href="#partidos">⚽ Partidos</a>
-  <button type="button" class="menu-item" id="menuGen">🎲 Generar combinación</button>
-  <a href="#premios" class="premios">🏆 Premios</a>
-  <a href="#historial">📚 Historial</a>
-  <a href="#comprobar">✅ Comprobar</a>
+  <a href="#general" data-view="general">🏠 General</a>
+  <a href="#boleto" data-view="boleto">🎟 Boleto</a>
+  <a href="#partidos" data-view="partidos">⚽ Partidos</a>
+  <button type="button" class="menu-item" id="menuGen" data-view="generador">🎲 Generar combinación</button>
+  <a href="#elige8" data-view="elige8">8️⃣ Elige 8</a>
+  <a href="#premios" class="premios" data-view="premios">🏆 Premios</a>
+  <a href="#historial" data-view="historial">📚 Historial</a>
+  <a href="#comprobar" data-view="comprobar">✅ Comprobar</a>
   <div class="menu-sep"></div>
   <button type="button" class="menu-item" id="menuPrint">🖨 Imprimir boleto</button>
   <button type="button" class="menu-item" id="menuImg">🖼 Imagen del boleto</button>
@@ -462,17 +502,39 @@ section{scroll-margin-top:84px}
     drawer.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); }
   function alternar(e){ if(e){e.preventDefault();e.stopPropagation();}
     if(drawer.classList.contains("open")) cerrar(); else abrir(); }
+  var VISTAS=["general","boleto","partidos","generador","elige8","premios","historial","comprobar"];
+  function mostrarVista(nombre){
+    if(VISTAS.indexOf(nombre)===-1) nombre="general";
+    document.body.setAttribute("data-view", nombre);
+    Array.prototype.forEach.call(drawer.querySelectorAll("[data-view]"), function(el){
+      if(el.getAttribute("data-view")===nombre) el.setAttribute("aria-current","page");
+      else el.removeAttribute("aria-current");
+    });
+    try{ history.replaceState(null,"","#"+nombre); }catch(e){}
+    window.scrollTo(0,0);
+  }
+  window.__quinielaVista=mostrarVista;
   btn.addEventListener("click", alternar);
   overlay.addEventListener("click", cerrar);
   if(close) close.addEventListener("click", cerrar);
-  Array.prototype.forEach.call(drawer.querySelectorAll("a"), function(a){
-    a.addEventListener("click", cerrar);
+  Array.prototype.forEach.call(drawer.querySelectorAll("[data-view]"), function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault(); cerrar();
+      /* Generar combinación: solo muestra el generador (Presupuesto/Perfil/
+         botón amarillo); no genera sola ni lleva al boleto. */
+      mostrarVista(el.getAttribute("data-view"));
+    });
   });
-  var mp=document.getElementById("menuPrint"), mi=document.getElementById("menuImg"), mg=document.getElementById("menuGen");
-  if(mg) mg.addEventListener("click", function(){ cerrar();
-    /* Solo desplaza al generador (Presupuesto/Perfil/botón amarillo);
-       no genera ni lleva al boleto: genera él pulsando el botón amarillo. */
-    var t=document.getElementById("generador"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
+  /* Enlaces internos a secciones (p. ej. «Ver justificante») cambian de vista. */
+  document.addEventListener("click", function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a || drawer.contains(a)) return;
+    var nombre=(a.getAttribute("href")||"").slice(1);
+    if(VISTAS.indexOf(nombre)!==-1){ e.preventDefault(); mostrarVista(nombre); }
+  });
+  var inicial=(location.hash||"").slice(1);
+  mostrarVista(VISTAS.indexOf(inicial)!==-1 ? inicial : "general");
+  var mp=document.getElementById("menuPrint"), mi=document.getElementById("menuImg");
   if(mp) mp.addEventListener("click", function(){ cerrar();
     var b=document.getElementById("printBtn"); if(b) b.click(); });
   if(mi) mi.addEventListener("click", function(){ cerrar();
@@ -527,6 +589,20 @@ section{scroll-margin-top:84px}
       <div class="result" id="genResult" aria-live="polite"></div>
     </div>
     <p class="note" style="margin-top:14px">Es una ayuda estadística, <b>no una garantía</b>: incluso la mejor combinación de 16 columnas acierta los 14 muy pocas veces. El pleno al 15 solo suma si ya tienes los 14 aciertos.</p>
+  </section>
+
+
+  <section id="elige8">
+    <h2>Elige 8</h2>
+    <p class="lead">Juego adicional <b>opcional</b> asociado a tu quiniela: eliges <b>8 de los 14 partidos</b> con los mismos signos que llevas marcados. Cobras si aciertas esos 8, aunque falles el resto; si nadie acierta los 8, cobran los de 7, y así sucesivamente. El pleno al 15 <b>no entra</b> en el Elige 8.</p>
+    <p class="lead">Cuesta <b>0,50&nbsp;€ por apuesta</b> Elige 8. Si entre tus 8 elegidos hay dobles o triples, las apuestas se multiplican (un doble ×2, un triple ×3) y sube el precio. Por eso la recomendación busca los 8 partidos más seguros <b>sin dobles</b>, para que te cueste solo 0,50&nbsp;€.</p>
+    <div class="panel">
+      <div id="elige8Box"></div>
+    </div>
+    <h3 style="margin:22px 0 6px">Tu boleto con el Elige 8</h3>
+    <p class="note" style="margin:0 0 12px">Así queda tu boleto: los 8 partidos elegidos llevan la marca azul <b>E8</b> junto a sus casillas 1 · X · 2. Es el mismo boleto de la vista Boleto, con el coste del Elige 8 y el total abajo.</p>
+    <div id="elige8TicketBox" aria-hidden="true"></div>
+    <p class="note" style="margin-top:14px">Toca un partido para elegirlo o quitarlo. Si dejas menos de 8, el Elige 8 no se juega y no suma nada al total. Las marcas <b>E8</b> se ven también en el boleto, en la chuleta impresa y en la imagen para compartir.</p>
   </section>
 
   <section id="comprobar">
@@ -665,7 +741,7 @@ var state = {
   base: {},            // signo base elegido por partido (por defecto, el del modelo)
   plenoLocal: "1", plenoVisitante: "0",
   budget: 8, profile: "equilibrado",
-  generated: null, saved: null, ticket: null,
+  generated: null, saved: null, ticket: null, elige8: [],
   results: {}, resPlenoLocal: null, resPlenoVisitante: null
 };
 JORNADA.partidos.forEach(function(p){ state.base[p.n] = topSign(p.model); });
@@ -978,6 +1054,7 @@ document.getElementById("genBtn").addEventListener("click", function(){
 function kindOf(signs){ return signs.length >= 3 ? "triple" : signs.length === 2 ? "doble" : "fijo"; }
 function syncTicket(g){
   state.ticket = g.picks.map(function(pk){ return {n:pk.n, signs:pk.signs.slice(), kind:pk.kind}; });
+  if(!state.elige8 || !state.elige8.length) state.elige8 = recomendadosElige8();
   var parts = g.pleno.split("-");
   state.plenoLocal = parts[0]; state.plenoVisitante = parts[1];
   renderBoleto(); renderPleno();
@@ -994,6 +1071,94 @@ function syncPlenoToTicket(){
   if (!state.ticket) return;
   refreshFromTicket();
 }
+
+/* ---------- Elige 8 ---------- */
+var ELIGE8_PRECIO = 0.50;
+function probCubierta(pk){
+  var p = JORNADA.partidos[pk.n - 1];
+  return pk.signs.reduce(function(acc,s){ return acc + p.model[SIGNS.indexOf(s)]; }, 0);
+}
+function recomendadosElige8(){
+  if(!state.ticket) return [];
+  /* Más seguros primero, evitando dobles/triples para que cueste 0,50 €:
+     fijos ordenados por probabilidad del signo marcado; solo si no hay
+     8 fijos entran dobles (y luego triples), también por probabilidad. */
+  return state.ticket.slice().sort(function(a,b){
+    if(a.signs.length !== b.signs.length) return a.signs.length - b.signs.length;
+    return probCubierta(b) - probCubierta(a);
+  }).slice(0,8).map(function(pk){ return pk.n; }).sort(function(a,b){ return a-b; });
+}
+function datosElige8(){
+  var elegidos = (state.elige8 || []).filter(function(n){ return n>=1 && n<=14; });
+  var completo = elegidos.length === 8;
+  var apuestas = completo && state.ticket ? elegidos.reduce(function(acc,n){
+    return acc * state.ticket[n-1].signs.length;
+  }, 1) : 0;
+  return {elegidos:elegidos, completo:completo, apuestas:apuestas,
+          coste: apuestas * ELIGE8_PRECIO};
+}
+function importeQuiniela(){
+  if(!state.ticket) return 0;
+  var apuestas = state.ticket.reduce(function(acc,pk){ return acc * pk.signs.length; }, 1);
+  return Math.max(apuestas, 2) * JORNADA.precioColumna;
+}
+function renderElige8(){
+  var box = document.getElementById("elige8Box");
+  if(!box || !state.ticket) return;
+  var d = datosElige8(), rec = recomendadosElige8();
+  var quiniela = importeQuiniela();
+  var rows = state.ticket.map(function(pk){
+    var p = JORNADA.partidos[pk.n - 1];
+    var sel = d.elegidos.indexOf(pk.n) !== -1;
+    var kind = pk.signs.length===2 ? "doble (×2 en Elige 8)" : pk.signs.length===3 ? "triple (×3 en Elige 8)" : "fijo";
+    return '<button type="button" class="e8-row" data-elige8="' + pk.n + '" aria-pressed="' + sel +
+      '" aria-label="Elige 8, partido ' + pk.n + ' ' + esc(p.local) + ' contra ' + esc(p.visitante) + '">' +
+      '<span class="e8-badge' + (sel ? " on" : "") + '">E8</span>' +
+      '<span class="who">' + pk.n + '. ' + esc(p.local) + ' – ' + esc(p.visitante) +
+      '<small>' + kind + ' · probabilidad cubierta ' + probCubierta(pk) + ' % según el modelo' +
+      (rec.indexOf(pk.n)!==-1 ? ' · recomendado' : '') + '</small></span>' +
+      '<span class="signs">' + pk.signs.join("-") + '</span></button>';
+  }).join("");
+  box.innerHTML =
+    '<p class="ctrl-label">Tus 8 partidos · ' + d.elegidos.length + '/8 elegidos</p>' +
+    '<div class="e8-grid">' + rows + '</div>' +
+    '<div class="e8-summary">' +
+      '<div class="box"><b>' + d.elegidos.length + '/8</b><span>Partidos elegidos' +
+        (d.completo ? '' : ' · faltan ' + (8-d.elegidos.length) + ' para jugarlo') + '</span></div>' +
+      '<div class="box"><b>' + (d.completo ? d.apuestas : "—") + '</b><span>Apuestas Elige 8 (dobles/triples multiplican)</span></div>' +
+      '<div class="box"><b>' + euros(d.coste) + '</b><span>Coste Elige 8 (0,50 € por apuesta)</span></div>' +
+      '<div class="box"><b>' + euros(quiniela + d.coste) + '</b><span>Total: quiniela ' + euros(quiniela) +
+        ' + Elige 8 ' + euros(d.coste) + '</span></div>' +
+    '</div>' +
+    '<p class="note"><b>Recomendados:</b> partidos ' + rec.join(", ") +
+      ', los más seguros según el modelo evitando dobles' +
+      (rec.some(function(n){ return state.ticket[n-1].signs.length>1; })
+        ? ' (no hay 8 fijos, así que entra algún doble y el precio sube).'
+        : ', para que el Elige 8 te cueste solo 0,50 €.') + '</p>' +
+    '<div class="actions">' +
+      '<button type="button" class="btn" id="elige8RecBtn">Usar los recomendados</button>' +
+      '<button type="button" class="btn ghost" id="elige8ClearBtn">Sin Elige 8</button>' +
+    '</div>';
+  Array.prototype.forEach.call(box.querySelectorAll("[data-elige8]"), function(btn){
+    btn.addEventListener("click", function(){
+      var n = +btn.getAttribute("data-elige8"), i = state.elige8.indexOf(n);
+      if(i !== -1) state.elige8.splice(i,1);
+      else {
+        if(state.elige8.length >= 8) return;
+        state.elige8.push(n); state.elige8.sort(function(a,b){ return a-b; });
+      }
+      renderBoleto(); guardarHistorial(false);
+    });
+  });
+  document.getElementById("elige8RecBtn").addEventListener("click", function(){
+    state.elige8 = recomendadosElige8();
+    renderBoleto(); guardarHistorial(false);
+  });
+  document.getElementById("elige8ClearBtn").addEventListener("click", function(){
+    state.elige8 = [];
+    renderBoleto(); guardarHistorial(false);
+  });
+}
 function renderBoleto(){
   if (!state.ticket) return;
   var apuestas = state.ticket.reduce(function(acc,pk){ return acc * pk.signs.length; }, 1);
@@ -1009,9 +1174,12 @@ function renderBoleto(){
         '" aria-pressed="' + (pk.signs.indexOf(s) !== -1) + '" aria-label="Partido ' + pk.n + ' ' +
         esc(p.local) + ' contra ' + esc(p.visitante) + ', signo ' + s + '">' + s + '</button>';
     }).join("");
+    var esE8 = (state.elige8 || []).indexOf(pk.n) !== -1;
     return '<div class="t-row"><div class="t-num">' + pk.n + '</div>' +
       '<div class="t-teams">' + esc(p.local) + ' – ' + esc(p.visitante) +
-      '<span class="t-meta">' + esc(p.cuando) + ' · ' + t.label.toLowerCase() + kindTxt + '</span></div>' +
+      '<span class="t-meta">' + esc(p.cuando) + ' · ' + t.label.toLowerCase() + kindTxt +
+      (esE8 ? ' · <b>Elige 8</b>' : '') + '</span></div>' +
+      '<span class="e8-badge' + (esE8 ? ' on' : '') + '" title="Elige 8">E8</span>' +
       '<div class="t-boxes">' + boxes + '</div></div>';
   }).join("");
   function plenoBoxes(team, current, name){
@@ -1023,6 +1191,7 @@ function renderBoleto(){
   var resumen = state.ticket.map(function(pk){
     return pk.n + ":" + pk.signs.join("-");
   }).join(" · ");
+  var e8 = datosElige8();
   document.getElementById("ticketBox").innerHTML =
     '<div class="ticket" role="group" aria-label="Tu quiniela marcada de la jornada ' + JORNADA.numero + '">' +
     '<div class="ticket-topbar"></div>' +
@@ -1035,7 +1204,7 @@ function renderBoleto(){
       '<div class="receipt-line"><span class="k">Precio por apuesta</span><span class="dots"></span><span class="v">' + euros(JORNADA.precioColumna) + '</span></div>' +
     '</div>' +
     '<div class="ticket-tear"></div>' +
-    '<div class="t-cols"><span>Nº</span><span>Partido</span><div class="t-boxes"><span>1</span><span>X</span><span>2</span></div></div>' +
+    '<div class="t-cols"><span>Nº</span><span>Partido</span><span>E8</span><div class="t-boxes"><span>1</span><span>X</span><span>2</span></div></div>' +
     rows +
     '<div class="t-pleno"><h3><span class="t-num">15</span> Pleno al 15</h3>' +
     '<p class="t-meta">' + esc(JORNADA.pleno.comp) + ' · ' + esc(JORNADA.pleno.cuando) + ' · marca los goles de cada equipo (M = 3 o más)</p>' +
@@ -1051,9 +1220,17 @@ function renderBoleto(){
       '<div class="receipt-line"><span class="k">Pleno al 15</span><span class="dots"></span><span class="v">' +
         esc(JORNADA.pleno.local) + ' ' + state.plenoLocal + '-' + state.plenoVisitante + ' ' + esc(JORNADA.pleno.visitante) + '</span></div>' +
       (apuestas < 2 ? '<div class="receipt-line"><span class="k">Mínimo al sellar</span><span class="dots"></span><span class="v">2 apuestas</span></div>' : '') +
+      '<div class="receipt-line"><span class="k">Elige 8</span><span class="dots"></span><span class="v">' +
+        (e8.completo ? 'partidos ' + e8.elegidos.join(", ") + ' · ' + e8.apuestas +
+          (e8.apuestas===1 ? ' apuesta' : ' apuestas') + ' · ' + euros(e8.coste)
+         : e8.elegidos.length ? e8.elegidos.length + '/8 elegidos · sin completar'
+         : 'no jugado') + '</span></div>' +
       '<div class="ticket-summary"><b>Marcas:</b> ' + resumen + '<br><b>Pleno:</b> ' +
-        esc(JORNADA.pleno.local) + ' ' + state.plenoLocal + ' – ' + state.plenoVisitante + ' ' + esc(JORNADA.pleno.visitante) + ' (goles)</div>' +
-      '<div class="ticket-total"><span class="k">Importe total</span><span class="dots"></span><span class="v">' + euros(importe) + '</span></div>' +
+        esc(JORNADA.pleno.local) + ' ' + state.plenoLocal + ' – ' + state.plenoVisitante + ' ' + esc(JORNADA.pleno.visitante) + ' (goles)' +
+        (e8.completo ? '<br><b>Elige 8:</b> partidos ' + e8.elegidos.join(", ") : '') + '</div>' +
+      '<div class="receipt-line"><span class="k">Importe quiniela</span><span class="dots"></span><span class="v">' + euros(importe) + '</span></div>' +
+      (e8.completo ? '<div class="receipt-line"><span class="k">Importe Elige 8</span><span class="dots"></span><span class="v">' + euros(e8.coste) + '</span></div>' : '') +
+      '<div class="ticket-total"><span class="k">Importe total</span><span class="dots"></span><span class="v">' + euros(importe + e8.coste) + '</span></div>' +
       '<p class="ticket-note">Esto es tu quiniela marcada, para copiarla y jugarla donde quieras. ' +
       'No es un justificante oficial de TuLotero ni de Loterías y Apuestas del Estado, y no lleva código de validación.</p>' +
     '</div></div>';
@@ -1078,7 +1255,11 @@ function renderBoleto(){
       renderPleno(); refreshFromTicket();
     });
   });
+  /* Copia visual del boleto dentro de la vista Elige 8 (mismas marcas E8). */
+  var copiaE8 = document.getElementById("elige8TicketBox");
+  if(copiaE8) copiaE8.innerHTML = document.getElementById("ticketBox").innerHTML;
   publicarWidget();
+  renderElige8();
 }
 
 /* ---------- Widget Android (solo en la APK) ---------- */
@@ -1139,7 +1320,7 @@ document.getElementById("printBtn").addEventListener("click", function(){
 
 /* ---------- Imagen del boleto para compartir ---------- */
 function dibujarBoletoCanvas(){
-  var W=900, rowH=66, headH=286, plenoH=250, footH=380;
+  var W=900, rowH=66, headH=286, plenoH=250, footH=470;
   var H=headH + 14*rowH + plenoH + footH;
   var c=document.createElement("canvas"); c.width=W; c.height=H;
   var x=c.getContext("2d");
@@ -1193,9 +1374,18 @@ function dibujarBoletoCanvas(){
     x.fillText(String(pk.n), L, ry+36);
     x.fillStyle=tinta; x.font="700 29px system-ui, Arial, sans-serif";
     var kind=pk.signs.length===2?"  · doble "+pk.signs.join("-"):pk.signs.length===3?"  · triple":"";
-    x.fillText(trunc(p.local+" – "+p.visitante, 470), L+52, ry+30);
+    var esE8=(state.elige8||[]).indexOf(pk.n)!==-1;
+    x.fillText(trunc(p.local+" – "+p.visitante, 415), L+52, ry+30);
     x.fillStyle=gris; x.font="500 22px system-ui, Arial, sans-serif";
-    x.fillText(trunc(p.cuando+kind,470), L+52, ry+56);
+    x.fillText(trunc(p.cuando+kind+(esE8?"  · Elige 8":""),415), L+52, ry+56);
+    /* Marca Elige 8 */
+    x.beginPath();
+    if(x.roundRect) x.roundRect(R-3*62-62, ry-2, 54, 54, 10); else x.rect(R-3*62-62, ry-2, 54, 54);
+    if(esE8){ x.fillStyle="#1450a0"; x.fill(); x.strokeStyle="#0d3a78"; }
+    else { x.fillStyle="#ffffff"; x.fill(); x.strokeStyle="#b9c8bd"; }
+    x.lineWidth=2; x.stroke();
+    x.fillStyle=esE8?"#ffffff":"#8aa091"; x.font="900 24px system-ui, Arial, sans-serif"; x.textAlign="center";
+    x.fillText("E8", R-3*62-62+27, ry+34); x.textAlign="left";
     SIGNS.forEach(function(s,j){ caja(R-3*62+j*62, ry-2, s, pk.signs.indexOf(s)!==-1); });
   });
   y=y+14*rowH+26;
@@ -1225,11 +1415,14 @@ function dibujarBoletoCanvas(){
   lineaRes("Apuestas", String(apuestas), y+48);
   lineaRes("Dobles"+(triples?" y triples":""), dobles+(dobles===1?" doble":" dobles")+(triples?" · "+triples+(triples===1?" triple":" triples"):""), y+92);
   lineaRes("Pleno al 15", JORNADA.pleno.local+" "+state.plenoLocal+"-"+state.plenoVisitante+" "+JORNADA.pleno.visitante, y+136);
-  lineaRes("Importe total", euros(importe), y+196, true);
+  var e8=datosElige8();
+  lineaRes("Elige 8", e8.completo ? ("partidos "+e8.elegidos.join(", ")+" · "+e8.apuestas+(e8.apuestas===1?" apuesta":" apuestas")+" · "+euros(e8.coste)) : "no jugado", y+180);
+  lineaRes("Importe quiniela", euros(importe), y+224);
+  lineaRes("Importe total", euros(importe+e8.coste), y+284, true);
   x.fillStyle=gris; x.font="500 23px system-ui, Arial, sans-serif";
-  x.fillText("Esto es tu quiniela marcada, para copiarla, jugarla o compartirla.", L, y+244);
-  x.fillText("No es un justificante oficial de TuLotero ni de Loterías y", L, y+276);
-  x.fillText("Apuestas del Estado, y no lleva código de validación.", L, y+308);
+  x.fillText("Esto es tu quiniela marcada, para copiarla, jugarla o compartirla.", L, y+332);
+  x.fillText("No es un justificante oficial de TuLotero ni de Loterías y", L, y+364);
+  x.fillText("Apuestas del Estado, y no lleva código de validación.", L, y+396);
   return c;
 }
 document.getElementById("imgBtn").addEventListener("click", function(){
@@ -1372,6 +1565,8 @@ function snapshotActual(){
     actualizado: JORNADA.actualizado || "", guardadoEl: new Date().toISOString(),
     perfil: g.manual ? "editada a mano" : g.profile,
     apuestas: g.columns.length, importe: g.cost, pleno: g.pleno,
+    elige8: datosElige8().elegidos.slice(), elige8Apuestas: datosElige8().apuestas,
+    elige8Coste: datosElige8().coste, totalConElige8: g.cost + datosElige8().coste,
     plenoPartido: JORNADA.pleno.local + " – " + JORNADA.pleno.visitante,
     partidos: JORNADA.partidos.map(function(p){
       var pk = g.picks[p.n-1];
@@ -1453,7 +1648,10 @@ function renderHistorial(){
       : a.best + " aciertos de 14" + (a.plenoOk === true ? " · pleno acertado" : a.plenoOk === false ? " · pleno no acertado" : "");
     return '<article class="hist-card"><h3>Jornada ' + e.jornada + ' · ' + esc(e.fechas) + '</h3>' +
       '<div class="meta">Guardada el ' + esc(fecha) + ' · cierre ' + esc(e.cierre||"") + ' · ' +
-      e.apuestas + ' apuestas · ' + euros(e.importe) + ' · pleno ' + esc(e.plenoPartido||"") + ' ' + esc(e.pleno) + '</div>' +
+      e.apuestas + ' apuestas · ' + euros(e.importe) + ' · pleno ' + esc(e.plenoPartido||"") + ' ' + esc(e.pleno) +
+      (Array.isArray(e.elige8) && e.elige8.length===8
+        ? ' · Elige 8: partidos ' + e.elige8.join(", ") + ' (' + euros(e.elige8Coste||0) + ') · total ' + euros(e.totalConElige8||e.importe)
+        : '') + '</div>' +
       '<div class="hist-marks">' + e.partidos.map(function(p){
         var r=(e.resultados||{})[p.n];
         return p.n + ":" + p.marcados.join("-") + (r ? " → " + r + (p.marcados.indexOf(r)!==-1 ? " ✓" : " ✗") : "");
@@ -1477,6 +1675,9 @@ function restaurarDesdeHistorial(){
   state.ticket = e.partidos.map(function(p){
     return {n:p.n, signs:p.marcados.slice(), kind:kindOf(p.marcados)};
   });
+  state.elige8 = Array.isArray(e.elige8) && e.elige8.length
+    ? e.elige8.filter(function(n){ return n>=1 && n<=14; }).slice(0,8)
+    : recomendadosElige8();
   var parts = String(e.pleno||"1-0").split("-");
   state.plenoLocal = parts[0]; state.plenoVisitante = parts[1];
   state.results = e.resultados || {};
