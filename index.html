@@ -453,6 +453,11 @@ section{scroll-margin-top:84px}
 .e8-summary .box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px}
 .e8-summary b{display:block;font-size:1.25rem}
 .e8-summary span{font-size:.8rem;color:var(--muted);font-weight:700;line-height:1.35;display:block}
+.manual-grid{display:grid;gap:8px;margin-top:10px}
+@media(min-width:820px){.manual-grid{grid-template-columns:1fr 1fr}}
+.manual-row{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:8px 11px}
+.manual-row .who{flex:1;min-width:0;font-weight:700;font-size:.9rem;line-height:1.3}
+.manual-row .who small{display:block;color:var(--muted);font-weight:700}
 #elige8TicketBox{margin-top:18px;pointer-events:none}
 #elige8TicketBox .ticket{max-width:700px}
 </style>
@@ -587,6 +592,9 @@ section{scroll-margin-top:84px}
       <div class="seg" id="profileSeg" role="group" aria-label="Perfil de juego"></div>
       <button class="gen-btn" id="genBtn" type="button">Generar combinación</button>
       <div class="result" id="genResult" aria-live="polite"></div>
+      <p class="ctrl-label" style="margin-top:22px">O elige tú los signos</p>
+      <p class="note" style="margin:0">Toca las casillas 1 · X · 2 de cada partido para marcar lo que tú quieras: un signo es fijo, dos es doble y tres es triple. Sin guía: tú decides. Las apuestas y el importe se actualizan al momento, y lo que marques aquí es lo que sale en el boleto y en el Elige 8.</p>
+      <div id="manualBox"></div>
     </div>
     <p class="note" style="margin-top:14px">Es una ayuda estadística, <b>no una garantía</b>: incluso la mejor combinación de 16 columnas acierta los 14 muy pocas veces. El pleno al 15 solo suma si ya tienes los 14 aciertos.</p>
   </section>
@@ -1159,6 +1167,50 @@ function renderElige8(){
     renderBoleto(); guardarHistorial(false);
   });
 }
+
+/* ---------- Elección manual de signos (vista Generar combinación) ---------- */
+function renderManual(){
+  var box = document.getElementById("manualBox");
+  if(!box || !state.ticket) return;
+  var apuestas = state.ticket.reduce(function(acc,pk){ return acc * pk.signs.length; }, 1);
+  var dobles = state.ticket.filter(function(pk){ return pk.signs.length===2; }).length;
+  var triples = state.ticket.filter(function(pk){ return pk.signs.length===3; }).length;
+  var importe = Math.max(apuestas,2) * JORNADA.precioColumna;
+  var e8 = datosElige8();
+  box.innerHTML =
+    '<div class="manual-grid">' + state.ticket.map(function(pk){
+      var p = JORNADA.partidos[pk.n - 1];
+      var kind = pk.signs.length===2 ? "doble" : pk.signs.length===3 ? "triple" : "fijo";
+      return '<div class="manual-row"><span class="who">' + pk.n + '. ' + esc(p.local) + ' – ' + esc(p.visitante) +
+        '<small>' + kind + ' · ' + pk.signs.join("-") + '</small></span>' +
+        '<span class="mini-seg">' + SIGNS.map(function(sg){
+          return '<button type="button" data-manual="' + pk.n + '" data-msign="' + sg +
+            '" aria-pressed="' + (pk.signs.indexOf(sg)!==-1) + '" aria-label="Partido ' + pk.n +
+            ' ' + esc(p.local) + ' contra ' + esc(p.visitante) + ', signo ' + sg + '">' + sg + '</button>';
+        }).join("") + '</span></div>';
+    }).join("") + '</div>' +
+    '<div class="e8-summary">' +
+      '<div class="box"><b>' + apuestas + '</b><span>Apuestas (columnas)</span></div>' +
+      '<div class="box"><b>' + dobles + (triples ? " + " + triples : "") + '</b><span>' +
+        (triples ? "Dobles + triples" : "Dobles") + '</span></div>' +
+      '<div class="box"><b>' + euros(importe) + '</b><span>Importe quiniela</span></div>' +
+      '<div class="box"><b>' + euros(importe + e8.coste) + '</b><span>Total con Elige 8 (' + euros(e8.coste) + ')</span></div>' +
+    '</div>';
+  Array.prototype.forEach.call(box.querySelectorAll("[data-manual]"), function(btn){
+    btn.addEventListener("click", function(){
+      var pk = state.ticket[+btn.getAttribute("data-manual") - 1];
+      var sg = btn.getAttribute("data-msign"), i = pk.signs.indexOf(sg);
+      if(i !== -1){
+        if(pk.signs.length === 1) return;
+        pk.signs.splice(i,1);
+      } else {
+        pk.signs.push(sg);
+        pk.signs.sort(function(a,b){ return SIGNS.indexOf(a) - SIGNS.indexOf(b); });
+      }
+      refreshFromTicket();
+    });
+  });
+}
 function renderBoleto(){
   if (!state.ticket) return;
   var apuestas = state.ticket.reduce(function(acc,pk){ return acc * pk.signs.length; }, 1);
@@ -1260,6 +1312,7 @@ function renderBoleto(){
   if(copiaE8) copiaE8.innerHTML = document.getElementById("ticketBox").innerHTML;
   publicarWidget();
   renderElige8();
+  renderManual();
 }
 
 /* ---------- Widget Android (solo en la APK) ---------- */
