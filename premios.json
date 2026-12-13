@@ -1,7 +1,7 @@
 {
   "actualizado": "13 de diciembre de 2026",
   "fuente": "Loterías y Apuestas del Estado (escrutinios oficiales) y Eduardo Losilla (recaudación)",
-  "nota": "Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. La jornada 29 estaba en juego al comprobar estos datos, por eso la última completada es la 28.",
+  "nota": "Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. El Elige 8 reparte el 55 % de su recaudación propia entre los máximos acertantes; esa recaudación propia no consta en el escrutinio consultado. La jornada 29 estaba en juego al comprobar estos datos, por eso la última completada es la 28.",
   "jornadas": [
     {
       "jornada": 28,
@@ -32,6 +32,12 @@
           "acertantes": 6260,
           "premio": 12.11
         }
+      },
+      "elige8": {
+        "aciertos": 8,
+        "acertantes": 10,
+        "premio": 2045.15,
+        "recaudacion": null
       }
     },
     {
@@ -63,6 +69,12 @@
           "acertantes": 64580,
           "premio": 4.41
         }
+      },
+      "elige8": {
+        "aciertos": 8,
+        "acertantes": 88,
+        "premio": 607.37,
+        "recaudacion": null
       }
     },
     {
@@ -94,6 +106,12 @@
           "acertantes": 145706,
           "premio": 0
         }
+      },
+      "elige8": {
+        "aciertos": 8,
+        "acertantes": 2258,
+        "premio": 7.15,
+        "recaudacion": null
       }
     },
     {

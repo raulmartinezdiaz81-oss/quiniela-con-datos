@@ -19,7 +19,7 @@ combinaciones por presupuesto, pleno al 15 e historial guardado.
   también descarga `jornada.json` al abrirse.
 - `premios.json` — escrutinios reales de las últimas jornadas completadas
   (premio por acertante y acertantes por categoría), para la sección
-  «Premios de las 3 últimas jornadas», destacando en grande el dinero por acertante de las 3 últimas jornadas completadas y dejando las anteriores como histórico; se actualiza cada semana.
+  «Premios de las 3 últimas jornadas», destacando en grande el dinero por acertante de las 3 últimas jornadas completadas y dejando las anteriores como histórico; se actualiza cada semana. Incluye también el bloque «Premios Elige 8» (campo `elige8` por jornada: aciertos que cobraron, acertantes, premio por acertante y recaudación propia del Elige 8 si consta; si no consta, `null` y la app muestra «no publicada»).
 - `jornada.json` — datos de la jornada actual en el formato exacto que
   espera la APK (mismo formato que el objeto `JORNADA` de `index.html`).
 - `docs/modelo.md` — descripción del modelo por capas.
@@ -41,7 +41,7 @@ jornadas entre semana), Kira:
    `index.html`, y sube los cambios a este repositorio.
 5. Comprueba que la web y `jornada.json` responden en GitHub Pages, para
    que la APK instalada descargue la jornada nueva al abrirse.
-6. Añade el escrutinio real de la jornada anterior a `premios.json`, de forma que la sección Premios muestre siempre las 3 últimas jornadas completadas.
+6. Añade el escrutinio real de la jornada anterior a `premios.json`, incluido el Elige 8 (`elige8`), de forma que la sección Premios muestre siempre las 3 últimas jornadas completadas y los premios Elige 8 de esas mismas jornadas.
 7. Compara la jornada anterior con lo que predijo el modelo, para ir
    ajustando los pesos.
 
