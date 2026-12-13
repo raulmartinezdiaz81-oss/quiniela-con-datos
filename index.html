@@ -24,7 +24,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button{font:inherit;cursor:pointer;min-height:44px}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px}
@@ -245,6 +245,32 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
 .note{color:var(--muted);line-height:1.55;font-size:.92rem}
 .note b{color:var(--ink)}
 
+
+/* ---------- Menú hamburguesa ---------- */
+(function(){
+  var btn=document.getElementById("menuBtn"), drawer=document.getElementById("menuDrawer"),
+      overlay=document.getElementById("menuOverlay"), close=document.getElementById("menuClose");
+  if(!btn||!drawer||!overlay) return;
+  function abrir(){ drawer.classList.add("open"); overlay.classList.add("open");
+    drawer.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); }
+  function cerrar(){ drawer.classList.remove("open"); overlay.classList.remove("open");
+    drawer.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); }
+  btn.addEventListener("click", function(){
+    if(drawer.classList.contains("open")) cerrar(); else abrir();
+  });
+  overlay.addEventListener("click", cerrar);
+  if(close) close.addEventListener("click", cerrar);
+  Array.prototype.forEach.call(drawer.querySelectorAll("a"), function(a){
+    a.addEventListener("click", cerrar);
+  });
+  var mp=document.getElementById("menuPrint"), mi=document.getElementById("menuImg");
+  if(mp) mp.addEventListener("click", function(){ cerrar();
+    var b=document.getElementById("printBtn"); if(b) b.click(); });
+  if(mi) mi.addEventListener("click", function(){ cerrar();
+    var b=document.getElementById("imgBtn"); if(b) b.click(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") cerrar(); });
+})();
+
 /* ---------- Results check ---------- */
 .check-grid{display:grid;gap:9px}
 @media(min-width:820px){.check-grid{grid-template-columns:1fr 1fr}}
@@ -305,37 +331,40 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
 
 /* ---------- Bottom nav ---------- */
 
-/* ---------- Navegación superior directa ---------- */
-.top-nav{position:sticky;top:0;z-index:30;
-  background:color-mix(in srgb,var(--pitch) 94%,transparent);backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(11,61,42,.18)}
-.top-nav .inner{max-width:1060px;margin:0 auto;padding:8px 12px;display:grid;
-  grid-template-columns:repeat(4,1fr);gap:7px}
-.top-nav a{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;
-  text-decoration:none;font-weight:900;font-size:.92rem;color:#eafff1;
-  padding:11px 4px;border-radius:12px;background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.22);min-height:46px}
-.top-nav a:active{transform:scale(.98)}
-.top-nav a.premios{background:var(--yellow);color:#241a00;border-color:#e6b800;
-  box-shadow:0 4px 14px rgba(255,210,63,.35)}
-section{scroll-margin-top:74px}
-@media(max-width:430px){.top-nav a{font-size:.82rem;padding:10px 2px}}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;
-  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);
-  padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.bottom-nav .inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.bottom-nav a{text-align:center;text-decoration:none;font-weight:900;font-size:.86rem;
-  padding:11px 4px;border-radius:11px;background:var(--chip);min-height:44px}
-.bottom-nav a.cta{background:var(--yellow);color:#241a00}
-.bottom-nav a.premios{background:var(--yellow);color:#241a00}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- Menú hamburguesa ---------- */
+.menu-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:60;
+  width:52px;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.35);
+  background:var(--pitch);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;
+  box-shadow:0 6px 18px rgba(11,61,42,.35);display:flex;align-items:center;justify-content:center}
+.menu-btn:active{transform:scale(.96)}
+.menu-overlay{position:fixed;inset:0;z-index:55;background:rgba(6,26,17,.55);
+  opacity:0;pointer-events:none;transition:opacity .22s ease}
+.menu-overlay.open{opacity:1;pointer-events:auto}
+.menu-drawer{position:fixed;top:0;left:0;bottom:0;z-index:58;width:min(300px,84vw);
+  background:var(--surface);color:var(--ink);box-shadow:8px 0 30px rgba(0,0,0,.28);
+  transform:translateX(-105%);transition:transform .25s ease;
+  padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.menu-drawer.open{transform:translateX(0)}
+.menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.menu-head b{font-size:1.15rem}
+.menu-close{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--chip);color:var(--ink);font-size:1.25rem;cursor:pointer}
+.menu-drawer a,.menu-drawer button.menu-item{display:flex;align-items:center;gap:10px;
+  text-decoration:none;font-weight:900;font-size:1.02rem;color:var(--ink);
+  padding:15px 14px;border-radius:14px;background:var(--chip);border:1px solid var(--line);
+  min-height:54px;cursor:pointer;text-align:left;width:100%;font-family:inherit}
+.menu-drawer a.premios{background:var(--yellow);color:#241a00;border-color:#e6b800}
+.menu-drawer a:active,.menu-drawer button.menu-item:active{transform:scale(.98)}
+.menu-sep{border-top:1px solid var(--line);margin:8px 0}
+section{scroll-margin-top:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-drawer,.menu-overlay{transition:none}}
 /* ---------- Imprimir boleto (chuleta tamaño boleto) ---------- */
 @page{size:80mm 240mm;margin:3mm}
 @media print{
   html,body{background:#fff !important;color:#000 !important}
   body{padding:0 !important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .hero,.top-nav,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#historial,#premios,#fuentes,
+  .hero,.menu-btn,.menu-drawer,.menu-overlay,#partidos,#pleno,#generador,#comprobar,#historial,#premios,#fuentes,
   #boleto>h2,#boleto>.lead,.ticket-actions{display:none !important}
   main.wrap{max-width:none;margin:0;padding:0}
   #boleto{padding:0 !important}
@@ -407,13 +436,18 @@ section{scroll-margin-top:74px}
   </div>
 </header>
 
-<nav class="top-nav" aria-label="Ir directamente a">
-  <div class="inner">
-    <a href="#boleto">🎟 Boleto</a>
-    <a href="#premios" class="premios">🏆 Premios</a>
-    <a href="#historial">📚 Historial</a>
-    <a href="#comprobar">✅ Comprobar</a>
-  </div>
+<button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuDrawer">☰</button>
+<div class="menu-overlay" id="menuOverlay"></div>
+<nav class="menu-drawer" id="menuDrawer" aria-label="Menú principal" aria-hidden="true">
+  <div class="menu-head"><b>⚽ Quiniela con datos</b>
+    <button type="button" class="menu-close" id="menuClose" aria-label="Cerrar menú">✕</button></div>
+  <a href="#boleto">🎟 Boleto</a>
+  <a href="#premios" class="premios">🏆 Premios</a>
+  <a href="#historial">📚 Historial</a>
+  <a href="#comprobar">✅ Comprobar</a>
+  <div class="menu-sep"></div>
+  <button type="button" class="menu-item" id="menuPrint">🖨 Imprimir boleto</button>
+  <button type="button" class="menu-item" id="menuImg">🖼 Imagen del boleto</button>
 </nav>
 
 <main class="wrap">
@@ -424,10 +458,12 @@ section{scroll-margin-top:74px}
     <div id="ticketBox"></div>
     <div class="ticket-actions">
       <button type="button" class="btn" id="printBtn">🖨 Imprimir boleto</button>
+      <button type="button" class="btn" id="imgBtn">🖼 Imagen del boleto</button>
       <button type="button" class="btn ghost" id="recBtn">Volver a la recomendada</button>
       <button type="button" class="btn ghost" id="favBtn">Solo favoritos (1 columna)</button>
     </div>
-    <p class="note" style="max-width:700px;margin:10px auto 0">Imprime solo el boleto, en tamaño boleto (80&nbsp;mm) y en blanco y negro, como chuleta para llevar cuando vayas a jugarla. En un folio A4 sale al mismo tamaño, centrado arriba. Las marcas impresas son las que tengas marcadas en ese momento, cambios a mano incluidos.</p>
+    <p class="note" style="max-width:700px;margin:10px auto 0">Imprime solo el boleto, en tamaño boleto (80&nbsp;mm) y en blanco y negro, como chuleta para llevar cuando vayas a jugarla. En un folio A4 sale al mismo tamaño, centrado arriba. Las marcas impresas son las que tengas marcadas en ese momento, cambios a mano incluidos. Con «Imagen del boleto» generas una foto PNG de tu quiniela marcada para compartirla o guardarla.</p>
+    <p class="note" id="imgNote" role="status" style="max-width:700px;margin:8px auto 0"></p>
   </section>
 
   <section id="partidos">
@@ -509,16 +545,6 @@ section{scroll-margin-top:74px}
 
 </main>
 
-<nav class="bottom-nav" aria-label="Secciones">
-  <div class="inner">
-    <a href="#boleto">🎟 Boleto</a>
-    <a href="#partidos">Partidos</a>
-    <a href="#generador" class="cta">Generar</a>
-    <a href="#comprobar">✅ Comprobar</a>
-    <a href="#historial">📚 Historial</a>
-    <a href="#premios" class="premios">🏆 Premios</a>
-  </div>
-</nav>
 
 <script>
 "use strict";
@@ -1078,6 +1104,143 @@ document.getElementById("printBtn").addEventListener("click", function(){
   }catch(e){}
   window.print();
 });
+
+/* ---------- Imagen del boleto para compartir ---------- */
+function dibujarBoletoCanvas(){
+  var W=900, rowH=66, headH=286, plenoH=250, footH=380;
+  var H=headH + 14*rowH + plenoH + footH;
+  var c=document.createElement("canvas"); c.width=W; c.height=H;
+  var x=c.getContext("2d");
+  var verde="#0b6b3a", verdeOsc="#084d2a", tinta="#14231a", gris="#5a6b60", linea="#d8e2da", fondo="#f4f7f4";
+  x.fillStyle=fondo; x.fillRect(0,0,W,H);
+  x.fillStyle="#ffffff"; x.fillRect(28,24,W-56,H-48);
+  x.strokeStyle=linea; x.lineWidth=2; x.strokeRect(28,24,W-56,H-48);
+  x.fillStyle=verde; x.fillRect(28,24,W-56,16);
+  var L=64, R=W-64;
+  x.fillStyle=tinta; x.textBaseline="alphabetic";
+  x.font="800 54px system-ui, Arial, sans-serif"; x.textAlign="left";
+  x.fillText("La Quiniela", L, 112);
+  x.font="600 26px system-ui, Arial, sans-serif"; x.fillStyle=gris;
+  x.fillText("1 · X · 2 — pleno al 15", L, 148);
+  x.textAlign="right"; x.fillStyle=gris; x.font="700 24px system-ui, Arial, sans-serif";
+  x.fillText("JORNADA", R, 84);
+  x.fillStyle=verdeOsc; x.font="900 64px system-ui, Arial, sans-serif";
+  x.fillText(String(JORNADA.numero), R, 148);
+  x.textAlign="left";
+  x.fillStyle=verde; x.fillRect(L,168,R-L,44);
+  x.fillStyle="#ffffff"; x.font="700 27px system-ui, Arial, sans-serif";
+  x.fillText("Tu quiniela marcada · para copiar y compartir", L+18, 198);
+  x.fillStyle=tinta; x.font="600 27px system-ui, Arial, sans-serif";
+  x.fillText("Fechas: "+JORNADA.fechas, L, 244);
+  // (headH=250, primera fila justo debajo; ajuste fino de cabecera)
+  var y=268;
+  x.fillStyle=gris; x.font="700 23px system-ui, Arial, sans-serif";
+  x.fillText("Cierre: "+(JORNADA.cierreLargo||JORNADA.cierre), L, y);
+  x.textAlign="right"; x.fillText(euros(JORNADA.precioColumna)+" / apuesta", R, y); x.textAlign="left";
+  y+=18;
+  function caja(cx,cy,s,marcada){
+    var s2=54;
+    x.beginPath();
+    if(x.roundRect) x.roundRect(cx,cy,s2,s2,10); else x.rect(cx,cy,s2,s2);
+    if(marcada){ x.fillStyle=verde; x.fill(); x.strokeStyle=verdeOsc; }
+    else { x.fillStyle="#ffffff"; x.fill(); x.strokeStyle="#b9c8bd"; }
+    x.lineWidth=2; x.stroke();
+    x.fillStyle=marcada?"#ffffff":"#8aa091";
+    x.font="900 30px system-ui, Arial, sans-serif"; x.textAlign="center";
+    x.fillText(s, cx+s2/2, cy+38); x.textAlign="left";
+  }
+  function trunc(txt,maxW){
+    if(x.measureText(txt).width<=maxW) return txt;
+    while(txt.length>3 && x.measureText(txt+"…").width>maxW) txt=txt.slice(0,-1);
+    return txt+"…";
+  }
+  state.ticket.forEach(function(pk,i){
+    var p=JORNADA.partidos[pk.n-1], ry=y+i*rowH;
+    if(i%2===0){ x.fillStyle="#f7faf7"; x.fillRect(L-14,ry-8,R-L+28,rowH); }
+    x.fillStyle=verdeOsc; x.font="900 30px system-ui, Arial, sans-serif";
+    x.fillText(String(pk.n), L, ry+36);
+    x.fillStyle=tinta; x.font="700 29px system-ui, Arial, sans-serif";
+    var kind=pk.signs.length===2?"  · doble "+pk.signs.join("-"):pk.signs.length===3?"  · triple":"";
+    x.fillText(trunc(p.local+" – "+p.visitante, 470), L+52, ry+30);
+    x.fillStyle=gris; x.font="500 22px system-ui, Arial, sans-serif";
+    x.fillText(trunc(p.cuando+kind,470), L+52, ry+56);
+    SIGNS.forEach(function(s,j){ caja(R-3*62+j*62, ry-2, s, pk.signs.indexOf(s)!==-1); });
+  });
+  y=y+14*rowH+26;
+  x.strokeStyle=linea; x.beginPath(); x.moveTo(L,y-14); x.lineTo(R,y-14); x.stroke();
+  x.fillStyle=verdeOsc; x.font="900 34px system-ui, Arial, sans-serif";
+  x.fillText("15  Pleno al 15", L, y+24);
+  x.fillStyle=gris; x.font="500 23px system-ui, Arial, sans-serif";
+  x.fillText(trunc(JORNADA.pleno.comp+" · "+JORNADA.pleno.cuando+" · goles de cada equipo (M = 3 o más)",R-L), L, y+58);
+  function filaPleno(nombre,actual,ry){
+    x.fillStyle=tinta; x.font="700 30px system-ui, Arial, sans-serif";
+    x.fillText(trunc(nombre,380), L, ry+36);
+    GOALS.forEach(function(g,j){ caja(R-4*62+j*62, ry-2, g, actual===g); });
+  }
+  filaPleno(JORNADA.pleno.local, state.plenoLocal, y+76);
+  filaPleno(JORNADA.pleno.visitante, state.plenoVisitante, y+142);
+  y=y+plenoH-6;
+  x.strokeStyle=linea; x.beginPath(); x.moveTo(L,y); x.lineTo(R,y); x.stroke();
+  var apuestas=state.ticket.reduce(function(a,pk){return a*pk.signs.length;},1);
+  var dobles=state.ticket.filter(function(pk){return pk.signs.length===2;}).length;
+  var triples=state.ticket.filter(function(pk){return pk.signs.length===3;}).length;
+  var importe=Math.max(apuestas,2)*JORNADA.precioColumna;
+  function lineaRes(k,v,ry,grande){
+    x.fillStyle=gris; x.font="600 27px system-ui, Arial, sans-serif"; x.fillText(k,L,ry);
+    x.fillStyle=tinta; x.font=(grande?"900 40px":"800 30px")+" system-ui, Arial, sans-serif";
+    x.textAlign="right"; x.fillText(v,R,ry); x.textAlign="left";
+  }
+  lineaRes("Apuestas", String(apuestas), y+48);
+  lineaRes("Dobles"+(triples?" y triples":""), dobles+(dobles===1?" doble":" dobles")+(triples?" · "+triples+(triples===1?" triple":" triples"):""), y+92);
+  lineaRes("Pleno al 15", JORNADA.pleno.local+" "+state.plenoLocal+"-"+state.plenoVisitante+" "+JORNADA.pleno.visitante, y+136);
+  lineaRes("Importe total", euros(importe), y+196, true);
+  x.fillStyle=gris; x.font="500 23px system-ui, Arial, sans-serif";
+  x.fillText("Esto es tu quiniela marcada, para copiarla, jugarla o compartirla.", L, y+244);
+  x.fillText("No es un justificante oficial de TuLotero ni de Loterías y", L, y+276);
+  x.fillText("Apuestas del Estado, y no lleva código de validación.", L, y+308);
+  return c;
+}
+document.getElementById("imgBtn").addEventListener("click", function(){
+  var nota=document.getElementById("imgNote");
+  function avisar(m){ if(nota) nota.textContent=m; }
+  if(!state.ticket){ avisar("Espera a que cargue el boleto y vuelve a intentarlo."); return; }
+  var canvas;
+  try{ canvas=dibujarBoletoCanvas(); }catch(e){ avisar("No se ha podido generar la imagen. Prueba otra vez."); return; }
+  var nombre="quiniela-jornada-"+JORNADA.numero+".png";
+  // En la APK, el puente Android guarda la imagen en la galería y abre compartir.
+  try{
+    if(window.AndroidImagen && typeof AndroidImagen.compartir==="function"){
+      var data=canvas.toDataURL("image/png");
+      AndroidImagen.compartir(data.substring(data.indexOf(",")+1), nombre);
+      avisar("Imagen generada: elige dónde compartirla. También queda guardada en tu galería (Pictures/Quiniela).");
+      return;
+    }
+  }catch(e){}
+  canvas.toBlob(function(blob){
+    if(!blob){ avisar("No se ha podido generar la imagen. Prueba otra vez."); return; }
+    var file=null;
+    try{ file=new File([blob], nombre, {type:"image/png"}); }catch(e){}
+    if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:"Mi quiniela · Jornada "+JORNADA.numero,
+        text:"Mi quiniela marcada de la jornada "+JORNADA.numero})
+        .then(function(){ avisar("Imagen compartida."); })
+        .catch(function(err){
+          if(err && err.name==="AbortError"){ avisar("Has cancelado compartir. La imagen no se ha enviado."); }
+          else { descargarImagen(blob,nombre); avisar("No se ha podido compartir, así que te he descargado la imagen."); }
+        });
+    } else {
+      descargarImagen(blob,nombre);
+      avisar("Imagen descargada como "+nombre+". Desde ahí puedes compartirla donde quieras.");
+    }
+  }, "image/png");
+  function descargarImagen(blob,nombre){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=nombre;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+});
+
 
 
 /* ---------- Results check ---------- */
