@@ -580,7 +580,7 @@ table.panel-tabla th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05
     <div class="bote-banner" id="boteBox" aria-live="polite"></div>
     <div class="medidor" id="medidorBox" aria-live="polite"></div>
     <div class="update-note">
-      <b>Datos actualizados el 13 de diciembre de 2026.</b>
+      <b>Datos actualizados el 14 de diciembre de 2026.</b>
       Esta vista previa no se actualiza sola: Kira actualizará los datos cada semana antes del cierre de la jornada.
     </div>
   </div>
@@ -935,7 +935,7 @@ function boteExplicacion(){
   if(d.estado === "con")
     return (nota ? nota + " " : "") + "El bote se suma solo al premio del Pleno al 15 (14 aciertos + pleno), repartido entre sus acertantes; no sube los premios de 10 a 14.";
   if(d.estado === "sin")
-    return (nota ? nota + " " : "Esta jornada no arrastra bote: ") + "el premio del Pleno al 15 sale solo de la recaudación de esta semana.";
+    return (nota ? nota.replace(/\.?\s*$/, ". ") : "Esta jornada no arrastra bote: ") + "El premio del Pleno al 15 sale solo de la recaudación de esta semana.";
   return (nota || "Aún no consta el bote de esta jornada.") +
     " Hasta confirmarlo con el escrutinio oficial no se suma a la estimación del pleno.";
 }
