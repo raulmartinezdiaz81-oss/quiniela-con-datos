@@ -245,188 +245,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
 .note{color:var(--muted);line-height:1.55;font-size:.92rem}
 .note b{color:var(--ink)}
 
-
-/* ---------- Historial persistente (localStorage) ---------- */
-var HIST_KEY = "quiniela-historial-v1";
-function leerHistorial(){
-  try{
-    var raw = localStorage.getItem(HIST_KEY);
-    var arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  }catch(e){ return []; }
-}
-function escribirHistorial(arr){
-  try{
-    var txt = JSON.stringify(arr);
-    localStorage.setItem(HIST_KEY, txt);
-    return localStorage.getItem(HIST_KEY) === txt;
-  }catch(e){ return false; }
-}
-function snapshotActual(){
-  var g = state.generated;
-  if(!g) return null;
-  return {
-    jornada: JORNADA.numero, fechas: JORNADA.fechas, cierre: JORNADA.cierreLargo || JORNADA.cierre,
-    actualizado: JORNADA.actualizado || "", guardadoEl: new Date().toISOString(),
-    perfil: g.manual ? "editada a mano" : g.profile,
-    apuestas: g.columns.length, importe: g.cost, pleno: g.pleno,
-    plenoPartido: JORNADA.pleno.local + " – " + JORNADA.pleno.visitante,
-    partidos: JORNADA.partidos.map(function(p){
-      var pk = g.picks[p.n-1];
-      return {n:p.n, local:p.local, visitante:p.visitante, comp:p.comp, cuando:p.cuando,
-        market:p.market, model:p.model, recomendado:topSign(p.model),
-        marcados: pk ? pk.signs.slice() : [topSign(p.model)]};
-    }),
-    resultados: JSON.parse(JSON.stringify(state.results || {})),
-    resPlenoLocal: state.resPlenoLocal, resPlenoVisitante: state.resPlenoVisitante
-  };
-}
-var histTimer = null;
-function guardarHistorial(inmediato){
-  var snap = snapshotActual();
-  if(!snap) return false;
-  function doSave(){
-    var arr = leerHistorial();
-    var i = arr.findIndex(function(e){ return e.jornada === snap.jornada && e.fechas === snap.fechas; });
-    if(i >= 0){
-      var old = arr[i];
-      var hayRes = Object.keys(snap.resultados||{}).some(function(k){ return snap.resultados[k]; });
-      if(!hayRes && old.resultados) snap.resultados = old.resultados;
-      if(!snap.resPlenoLocal && old.resPlenoLocal) snap.resPlenoLocal = old.resPlenoLocal;
-      if(!snap.resPlenoVisitante && old.resPlenoVisitante) snap.resPlenoVisitante = old.resPlenoVisitante;
-      snap.guardadoEl = old.guardadoEl || snap.guardadoEl;
-      arr[i] = snap;
-    } else arr.push(snap);
-    arr.sort(function(a,b){ return b.jornada - a.jornada; });
-    var ok = escribirHistorial(arr);
-    renderHistorial();
-    return ok;
-  }
-  if(inmediato) return doSave();
-  clearTimeout(histTimer);
-  histTimer = setTimeout(doSave, 400);
-  return true;
-}
-function aciertosEntrada(e){
-  var res = e.resultados || {};
-  var marked = e.partidos.filter(function(p){ return res[p.n]; }).length;
-  var best = e.partidos.filter(function(p){ return res[p.n] && p.marcados.indexOf(res[p.n]) !== -1; }).length;
-  var plenoOk = (e.resPlenoLocal && e.resPlenoVisitante)
-    ? ((e.resPlenoLocal + "-" + e.resPlenoVisitante) === e.pleno) : null;
-  return {marked:marked, best:best, plenoOk:plenoOk};
-}
-function renderHistorial(){
-  var list = document.getElementById("histList"), cal = document.getElementById("calBox");
-  if(!list || !cal) return;
-  var arr = leerHistorial();
-  var nRes=0, favOk=0, sumaProb=0, jornadasRes=0, mejor=0;
-  arr.forEach(function(e){
-    var a = aciertosEntrada(e);
-    if(a.marked) jornadasRes++;
-    if(a.best > mejor) mejor = a.best;
-    e.partidos.forEach(function(p){
-      var r = (e.resultados||{})[p.n];
-      if(!r) return;
-      nRes++;
-      if(p.recomendado === r) favOk++;
-      sumaProb += p.model[SIGNS.indexOf(r)];
-    });
-  });
-  function calBox(v,t){ return '<div class="cal-box"><b>' + v + '</b><span>' + t + '</span></div>'; }
-  cal.innerHTML = '<p class="ctrl-label">¿Va bien el modelo?</p><div class="cal-grid">' +
-    calBox(arr.length, "Jornadas guardadas") +
-    calBox(nRes ? Math.round(favOk/nRes*100) + " %" : "—", "Veces que salió el favorito del modelo (" + favOk + "/" + nRes + " partidos)") +
-    calBox(nRes ? (sumaProb/nRes).toFixed(1).replace(".",",") + " %" : "—", "Probabilidad media que dimos al signo que salió") +
-    calBox(jornadasRes ? mejor : "—", "Mejor marca de aciertos en una jornada") +
-    '</div>' + (nRes < 14 ? '<p class="note">Con menos de una jornada completa de resultados, estos números son solo una pista. La calibración se ve con varias semanas.</p>' : '');
-  if(!arr.length){
-    list.innerHTML = '<div class="hist-card">Todavía no hay jornadas guardadas. Pulsa «Guardar esta jornada ahora».</div>';
-    return;
-  }
-  list.innerHTML = arr.map(function(e, idx){
-    var a = aciertosEntrada(e);
-    var fecha = e.guardadoEl ? new Date(e.guardadoEl).toLocaleString("es-ES") : "";
-    var estado = !a.marked ? "Sin resultados todavía"
-      : a.marked < 14 ? a.best + " aciertos con " + a.marked + "/14 resultados marcados"
-      : a.best + " aciertos de 14" + (a.plenoOk === true ? " · pleno acertado" : a.plenoOk === false ? " · pleno no acertado" : "");
-    return '<article class="hist-card"><h3>Jornada ' + e.jornada + ' · ' + esc(e.fechas) + '</h3>' +
-      '<div class="meta">Guardada el ' + esc(fecha) + ' · cierre ' + esc(e.cierre||"") + ' · ' +
-      e.apuestas + ' apuestas · ' + euros(e.importe) + ' · pleno ' + esc(e.plenoPartido||"") + ' ' + esc(e.pleno) + '</div>' +
-      '<div class="hist-marks">' + e.partidos.map(function(p){
-        var r=(e.resultados||{})[p.n];
-        return p.n + ":" + p.marcados.join("-") + (r ? " → " + r + (p.marcados.indexOf(r)!==-1 ? " ✓" : " ✗") : "");
-      }).join(" · ") + '</div>' +
-      '<b>' + esc(estado) + '</b>' +
-      '<div class="actions"><button type="button" class="btn ghost" data-hist-del="' + idx + '">Borrar esta jornada</button></div>' +
-      '</article>';
-  }).join("");
-  Array.prototype.forEach.call(list.querySelectorAll("[data-hist-del]"), function(btn){
-    btn.addEventListener("click", function(){
-      var arr2 = leerHistorial();
-      arr2.splice(+btn.getAttribute("data-hist-del"), 1);
-      escribirHistorial(arr2); renderHistorial();
-    });
-  });
-}
-function restaurarDesdeHistorial(){
-  var arr = leerHistorial();
-  var e = arr.find(function(x){ return x.jornada === JORNADA.numero && x.fechas === JORNADA.fechas; });
-  if(!e || !e.partidos || e.partidos.length !== 14) return false;
-  state.ticket = e.partidos.map(function(p){
-    return {n:p.n, signs:p.marcados.slice(), kind:kindOf(p.marcados)};
-  });
-  var parts = String(e.pleno||"1-0").split("-");
-  state.plenoLocal = parts[0]; state.plenoVisitante = parts[1];
-  state.results = e.resultados || {};
-  state.resPlenoLocal = e.resPlenoLocal || null;
-  state.resPlenoVisitante = e.resPlenoVisitante || null;
-  state.generated = computeCombo(
-    state.ticket.map(function(pk){ return {n:pk.n, signs:pk.signs.slice(), kind:pk.kind}; }),
-    e.pleno, state.profile, null, true);
-  return true;
-}
-document.getElementById("histSaveBtn").addEventListener("click", function(){
-  var ok = guardarHistorial(true);
-  document.getElementById("histMsg").innerHTML = '<div class="saved">' +
-    (ok ? '<b>Jornada ' + JORNADA.numero + ' guardada</b> en el historial de este móvil/navegador.'
-        : '<b>No se pudo guardar</b> en este navegador (almacenamiento bloqueado). Exporta el historial para conservarlo.') + '</div>';
-});
-document.getElementById("histExportBtn").addEventListener("click", function(){
-  guardarHistorial(true);
-  var blob = new Blob([JSON.stringify({app:"Quiniela con datos", exportadoEl:new Date().toISOString(), historial:leerHistorial()}, null, 2)],
-    {type:"application/json;charset=utf-8"});
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "historial-quiniela-con-datos.json";
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-});
-document.getElementById("histImport").addEventListener("change", function(ev){
-  var f = ev.target.files && ev.target.files[0];
-  if(!f) return;
-  var rd = new FileReader();
-  rd.onload = function(){
-    try{
-      var d = JSON.parse(rd.result);
-      var incoming = Array.isArray(d) ? d : d.historial;
-      if(!Array.isArray(incoming)) throw 0;
-      var arr = leerHistorial();
-      incoming.forEach(function(e){
-        if(!e || !e.jornada || !e.partidos) return;
-        var i = arr.findIndex(function(x){ return x.jornada===e.jornada && x.fechas===e.fechas; });
-        if(i>=0) arr[i]=e; else arr.push(e);
-      });
-      arr.sort(function(a,b){ return b.jornada-a.jornada; });
-      escribirHistorial(arr); renderHistorial();
-      document.getElementById("histMsg").innerHTML = '<div class="saved"><b>Historial importado:</b> ' + arr.length + ' jornada(s) guardadas.</div>';
-    }catch(err){
-      document.getElementById("histMsg").innerHTML = '<div class="saved"><b>Ese archivo no es un historial válido</b> de Quiniela con datos.</div>';
-    }
-  };
-  rd.readAsText(f);
-  ev.target.value = "";
-});
-
 /* ---------- Results check ---------- */
 .check-grid{display:grid;gap:9px}
 @media(min-width:820px){.check-grid{grid-template-columns:1fr 1fr}}
@@ -671,8 +489,8 @@ section{scroll-margin-top:74px}
   <section id="premios">
     <h2>Premios de las 3 últimas jornadas</h2>
     <p class="lead">Esto es lo que se llevó cada acertante en las <b>3 últimas jornadas completadas</b>, en grande y por categoría. Se actualiza cada semana: verás siempre las 3 últimas jornadas completadas. El premio no es fijo: depende de la <b>recaudación</b>, del <b>bote</b> acumulado y de <b>cuánta gente acierte</b> lo mismo que tú.</p>
-    <div id="premiosBox"></div>
-    <p class="note" id="premiosNota" style="margin-top:12px"></p>
+    <div id="premiosBox"><div class="premios-ultimas"><article class="premio-card"><h3>Jornada 28</h3><div class="fechas">8–10 dic 2026</div><div class="recaudacion">Recaudación: 842.426,25 €</div><div class="premio-fila desierta"><span class="cat">Pleno al 15<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila desierta"><span class="cat">14 aciertos<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>7 acertantes</small></span><span class="dinero">9.026,00 €</span></div><div class="premio-fila"><span class="cat">12 aciertos<small>99 acertantes</small></span><span class="dinero">638,20 €</span></div><div class="premio-fila"><span class="cat">11 aciertos<small>951 acertantes</small></span><span class="dinero">66,44 €</span></div><div class="premio-fila"><span class="cat">10 aciertos<small>6.260 acertantes</small></span><span class="dinero">12,11 €</span></div></article><article class="premio-card"><h3>Jornada 27</h3><div class="fechas">5–7 dic 2026</div><div class="recaudacion">Recaudación: 3.162.557,25 €</div><div class="premio-fila desierta"><span class="cat">Pleno al 15<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila desierta"><span class="cat">14 aciertos<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>77 acertantes</small></span><span class="dinero">3.080,41 €</span></div><div class="premio-fila"><span class="cat">12 aciertos<small>1.280 acertantes</small></span><span class="dinero">185,31 €</span></div><div class="premio-fila"><span class="cat">11 aciertos<small>11.639 acertantes</small></span><span class="dinero">20,38 €</span></div><div class="premio-fila"><span class="cat">10 aciertos<small>64.580 acertantes</small></span><span class="dinero">4,41 €</span></div></article><article class="premio-card"><h3>Jornada 26</h3><div class="fechas">1–3 dic 2026</div><div class="recaudacion">Recaudación: 708.608,25 €</div><div class="premio-fila"><span class="cat">Pleno al 15<small>4 acertantes</small></span><span class="dinero">13.286,41 €</span></div><div class="premio-fila"><span class="cat">14 aciertos<small>31 acertantes</small></span><span class="dinero">3.657,33 €</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>1.167 acertantes</small></span><span class="dinero">45,54 €</span></div><div class="premio-fila"><span class="cat">12 aciertos<small>12.143 acertantes</small></span><span class="dinero">8,75 €</span></div><div class="premio-fila"><span class="cat">11 aciertos<small>55.696 acertantes</small></span><span class="dinero">0,00 €</span></div><div class="premio-fila"><span class="cat">10 aciertos<small>145.706 acertantes</small></span><span class="dinero">0,00 €</span></div></article></div><h3 class="premios-historico-titulo">Histórico anterior</h3><div class="table-wrap"><table class="premios"><thead><tr><th>Jornada</th><th>Pleno al 15</th><th>14 aciertos</th><th>13 aciertos</th><th>12 aciertos</th><th>11 aciertos</th><th>10 aciertos</th></tr></thead><tbody><tr><td>Jornada 25<small>28–30 nov 2026 · recaudación 3.237.793,50 €</small></td><td>Desierta<small>0 acertantes</small></td><td>Desierta<small>0 acertantes</small></td><td><b>2.791,20 €</b><small>87 acertantes</small></td><td><b>94,12 €</b><small>2.580 acertantes</small></td><td><b>8,42 €</b><small>28.845 acertantes</small></td><td><b>1,85 €</b><small>157.850 acertantes</small></td></tr><tr><td>Jornada 24<small>24–26 nov 2026 · recaudación 1.052.406,00 €</small></td><td><b>78.930,45 €</b><small>1 acertante</small></td><td><b>15.307,72 €</b><small>11 acertantes</small></td><td><b>536,94 €</b><small>147 acertantes</small></td><td><b>54,89 €</b><small>1.438 acertantes</small></td><td><b>7,81 €</b><small>10.111 acertantes</small></td><td><b>1,83 €</b><small>51.851 acertantes</small></td></tr></tbody></table></div><div class="method" style="margin-top:14px"><p><b>Se actualiza cada semana:</b> verás siempre las 3 últimas jornadas completadas, con el dinero que se llevó cada acertante. Las jornadas anteriores quedan debajo como histórico.</p></div></div>
+    <p class="note" id="premiosNota" style="margin-top:12px"><b>Fuente:</b> Loterías y Apuestas del Estado (escrutinios oficiales) y Eduardo Losilla (recaudación). Comprobado el 13 de diciembre de 2026. Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. La jornada 29 estaba en juego al comprobar estos datos, por eso la última completada es la 28.</p>
   </section>
 
   <section id="fuentes">
@@ -1335,6 +1153,187 @@ function renderHits(){
   box.innerHTML = '<b class="big">' + best + ' aciertos</b> en tu mejor columna, con ' + marked +
     ' de 14 partidos marcados.' + plenoTxt;
 }
+/* ---------- Historial persistente (localStorage) ---------- */
+var HIST_KEY = "quiniela-historial-v1";
+function leerHistorial(){
+  try{
+    var raw = localStorage.getItem(HIST_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function escribirHistorial(arr){
+  try{
+    var txt = JSON.stringify(arr);
+    localStorage.setItem(HIST_KEY, txt);
+    return localStorage.getItem(HIST_KEY) === txt;
+  }catch(e){ return false; }
+}
+function snapshotActual(){
+  var g = state.generated;
+  if(!g) return null;
+  return {
+    jornada: JORNADA.numero, fechas: JORNADA.fechas, cierre: JORNADA.cierreLargo || JORNADA.cierre,
+    actualizado: JORNADA.actualizado || "", guardadoEl: new Date().toISOString(),
+    perfil: g.manual ? "editada a mano" : g.profile,
+    apuestas: g.columns.length, importe: g.cost, pleno: g.pleno,
+    plenoPartido: JORNADA.pleno.local + " – " + JORNADA.pleno.visitante,
+    partidos: JORNADA.partidos.map(function(p){
+      var pk = g.picks[p.n-1];
+      return {n:p.n, local:p.local, visitante:p.visitante, comp:p.comp, cuando:p.cuando,
+        market:p.market, model:p.model, recomendado:topSign(p.model),
+        marcados: pk ? pk.signs.slice() : [topSign(p.model)]};
+    }),
+    resultados: JSON.parse(JSON.stringify(state.results || {})),
+    resPlenoLocal: state.resPlenoLocal, resPlenoVisitante: state.resPlenoVisitante
+  };
+}
+var histTimer = null;
+function guardarHistorial(inmediato){
+  var snap = snapshotActual();
+  if(!snap) return false;
+  function doSave(){
+    var arr = leerHistorial();
+    var i = arr.findIndex(function(e){ return e.jornada === snap.jornada && e.fechas === snap.fechas; });
+    if(i >= 0){
+      var old = arr[i];
+      var hayRes = Object.keys(snap.resultados||{}).some(function(k){ return snap.resultados[k]; });
+      if(!hayRes && old.resultados) snap.resultados = old.resultados;
+      if(!snap.resPlenoLocal && old.resPlenoLocal) snap.resPlenoLocal = old.resPlenoLocal;
+      if(!snap.resPlenoVisitante && old.resPlenoVisitante) snap.resPlenoVisitante = old.resPlenoVisitante;
+      snap.guardadoEl = old.guardadoEl || snap.guardadoEl;
+      arr[i] = snap;
+    } else arr.push(snap);
+    arr.sort(function(a,b){ return b.jornada - a.jornada; });
+    var ok = escribirHistorial(arr);
+    renderHistorial();
+    return ok;
+  }
+  if(inmediato) return doSave();
+  clearTimeout(histTimer);
+  histTimer = setTimeout(doSave, 400);
+  return true;
+}
+function aciertosEntrada(e){
+  var res = e.resultados || {};
+  var marked = e.partidos.filter(function(p){ return res[p.n]; }).length;
+  var best = e.partidos.filter(function(p){ return res[p.n] && p.marcados.indexOf(res[p.n]) !== -1; }).length;
+  var plenoOk = (e.resPlenoLocal && e.resPlenoVisitante)
+    ? ((e.resPlenoLocal + "-" + e.resPlenoVisitante) === e.pleno) : null;
+  return {marked:marked, best:best, plenoOk:plenoOk};
+}
+function renderHistorial(){
+  var list = document.getElementById("histList"), cal = document.getElementById("calBox");
+  if(!list || !cal) return;
+  var arr = leerHistorial();
+  var nRes=0, favOk=0, sumaProb=0, jornadasRes=0, mejor=0;
+  arr.forEach(function(e){
+    var a = aciertosEntrada(e);
+    if(a.marked) jornadasRes++;
+    if(a.best > mejor) mejor = a.best;
+    e.partidos.forEach(function(p){
+      var r = (e.resultados||{})[p.n];
+      if(!r) return;
+      nRes++;
+      if(p.recomendado === r) favOk++;
+      sumaProb += p.model[SIGNS.indexOf(r)];
+    });
+  });
+  function calBox(v,t){ return '<div class="cal-box"><b>' + v + '</b><span>' + t + '</span></div>'; }
+  cal.innerHTML = '<p class="ctrl-label">¿Va bien el modelo?</p><div class="cal-grid">' +
+    calBox(arr.length, "Jornadas guardadas") +
+    calBox(nRes ? Math.round(favOk/nRes*100) + " %" : "—", "Veces que salió el favorito del modelo (" + favOk + "/" + nRes + " partidos)") +
+    calBox(nRes ? (sumaProb/nRes).toFixed(1).replace(".",",") + " %" : "—", "Probabilidad media que dimos al signo que salió") +
+    calBox(jornadasRes ? mejor : "—", "Mejor marca de aciertos en una jornada") +
+    '</div>' + (nRes < 14 ? '<p class="note">Con menos de una jornada completa de resultados, estos números son solo una pista. La calibración se ve con varias semanas.</p>' : '');
+  if(!arr.length){
+    list.innerHTML = '<div class="hist-card">Todavía no hay jornadas guardadas. Pulsa «Guardar esta jornada ahora».</div>';
+    return;
+  }
+  list.innerHTML = arr.map(function(e, idx){
+    var a = aciertosEntrada(e);
+    var fecha = e.guardadoEl ? new Date(e.guardadoEl).toLocaleString("es-ES") : "";
+    var estado = !a.marked ? "Sin resultados todavía"
+      : a.marked < 14 ? a.best + " aciertos con " + a.marked + "/14 resultados marcados"
+      : a.best + " aciertos de 14" + (a.plenoOk === true ? " · pleno acertado" : a.plenoOk === false ? " · pleno no acertado" : "");
+    return '<article class="hist-card"><h3>Jornada ' + e.jornada + ' · ' + esc(e.fechas) + '</h3>' +
+      '<div class="meta">Guardada el ' + esc(fecha) + ' · cierre ' + esc(e.cierre||"") + ' · ' +
+      e.apuestas + ' apuestas · ' + euros(e.importe) + ' · pleno ' + esc(e.plenoPartido||"") + ' ' + esc(e.pleno) + '</div>' +
+      '<div class="hist-marks">' + e.partidos.map(function(p){
+        var r=(e.resultados||{})[p.n];
+        return p.n + ":" + p.marcados.join("-") + (r ? " → " + r + (p.marcados.indexOf(r)!==-1 ? " ✓" : " ✗") : "");
+      }).join(" · ") + '</div>' +
+      '<b>' + esc(estado) + '</b>' +
+      '<div class="actions"><button type="button" class="btn ghost" data-hist-del="' + idx + '">Borrar esta jornada</button></div>' +
+      '</article>';
+  }).join("");
+  Array.prototype.forEach.call(list.querySelectorAll("[data-hist-del]"), function(btn){
+    btn.addEventListener("click", function(){
+      var arr2 = leerHistorial();
+      arr2.splice(+btn.getAttribute("data-hist-del"), 1);
+      escribirHistorial(arr2); renderHistorial();
+    });
+  });
+}
+function restaurarDesdeHistorial(){
+  var arr = leerHistorial();
+  var e = arr.find(function(x){ return x.jornada === JORNADA.numero && x.fechas === JORNADA.fechas; });
+  if(!e || !e.partidos || e.partidos.length !== 14) return false;
+  state.ticket = e.partidos.map(function(p){
+    return {n:p.n, signs:p.marcados.slice(), kind:kindOf(p.marcados)};
+  });
+  var parts = String(e.pleno||"1-0").split("-");
+  state.plenoLocal = parts[0]; state.plenoVisitante = parts[1];
+  state.results = e.resultados || {};
+  state.resPlenoLocal = e.resPlenoLocal || null;
+  state.resPlenoVisitante = e.resPlenoVisitante || null;
+  state.generated = computeCombo(
+    state.ticket.map(function(pk){ return {n:pk.n, signs:pk.signs.slice(), kind:pk.kind}; }),
+    e.pleno, state.profile, null, true);
+  return true;
+}
+document.getElementById("histSaveBtn").addEventListener("click", function(){
+  var ok = guardarHistorial(true);
+  document.getElementById("histMsg").innerHTML = '<div class="saved">' +
+    (ok ? '<b>Jornada ' + JORNADA.numero + ' guardada</b> en el historial de este móvil/navegador.'
+        : '<b>No se pudo guardar</b> en este navegador (almacenamiento bloqueado). Exporta el historial para conservarlo.') + '</div>';
+});
+document.getElementById("histExportBtn").addEventListener("click", function(){
+  guardarHistorial(true);
+  var blob = new Blob([JSON.stringify({app:"Quiniela con datos", exportadoEl:new Date().toISOString(), historial:leerHistorial()}, null, 2)],
+    {type:"application/json;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "historial-quiniela-con-datos.json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+document.getElementById("histImport").addEventListener("change", function(ev){
+  var f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try{
+      var d = JSON.parse(rd.result);
+      var incoming = Array.isArray(d) ? d : d.historial;
+      if(!Array.isArray(incoming)) throw 0;
+      var arr = leerHistorial();
+      incoming.forEach(function(e){
+        if(!e || !e.jornada || !e.partidos) return;
+        var i = arr.findIndex(function(x){ return x.jornada===e.jornada && x.fechas===e.fechas; });
+        if(i>=0) arr[i]=e; else arr.push(e);
+      });
+      arr.sort(function(a,b){ return b.jornada-a.jornada; });
+      escribirHistorial(arr); renderHistorial();
+      document.getElementById("histMsg").innerHTML = '<div class="saved"><b>Historial importado:</b> ' + arr.length + ' jornada(s) guardadas.</div>';
+    }catch(err){
+      document.getElementById("histMsg").innerHTML = '<div class="saved"><b>Ese archivo no es un historial válido</b> de Quiniela con datos.</div>';
+    }
+  };
+  rd.readAsText(f);
+  ev.target.value = "";
+});
+
 renderCheck();
 if(restaurarDesdeHistorial()){
   renderBoleto(); renderPleno(); renderCheck();
@@ -1344,7 +1343,7 @@ if(restaurarDesdeHistorial()){
 }
 renderGenerated(state.generated);
 renderHits();
-guardarHistorial(true);
+try{ guardarHistorial(true); }catch(e){}
 
 
 /* ---------- Premios de semanas anteriores (datos reales) ---------- */
@@ -1517,9 +1516,19 @@ function mediana(arr){
   var a = arr.slice().sort(function(x,y){return x-y;}), m = Math.floor(a.length/2);
   return a.length % 2 ? a[m] : (a[m-1]+a[m])/2;
 }
+function premiosValidos(d){
+  return !!(d && Array.isArray(d.jornadas) && d.jornadas.length &&
+    d.jornadas.every(function(j){ return j && j.jornada && j.categorias; }));
+}
 function renderPremios(){
   var box = document.getElementById("premiosBox");
-  if(!box || !PREMIOS || !PREMIOS.jornadas) return;
+  if(!box) return;
+  if(!premiosValidos(PREMIOS)){
+    if(!box.querySelector(".premio-card"))
+      box.innerHTML = '<div class="method"><p><b>Premios no disponibles ahora mismo.</b> Vuelve a abrir la aplicación con conexión para ver lo que se llevó cada premiado en las 3 últimas jornadas.</p></div>';
+    return;
+  }
+  try{
   var cats = [["pleno","Pleno al 15"],["14","14 aciertos"],["13","13 aciertos"],["12","12 aciertos"],["11","11 aciertos"],["10","10 aciertos"]];
   var ordenadas = PREMIOS.jornadas.slice().sort(function(a,b){ return b.jornada - a.jornada; });
   var ultimas = ordenadas.slice(0,3);
@@ -1561,13 +1570,14 @@ function renderPremios(){
   var nota = document.getElementById("premiosNota");
   if(nota) nota.innerHTML = "<b>Fuente:</b> " + esc(PREMIOS.fuente) + ". Comprobado el " +
     esc(PREMIOS.actualizado) + ". " + esc(PREMIOS.nota);
+  }catch(e){ /* se queda la copia incrustada en el HTML */ }
 }
 renderPremios();
 (function(){
   if(!window.fetch) return;
   fetch("https://raulmartinezdiaz81-oss.github.io/quiniela-con-datos/premios.json?t=" + Date.now(), {cache:"no-store"})
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(d){ if(d && d.jornadas && d.jornadas.length){ PREMIOS = d; renderPremios(); } })
+    .then(function(d){ if(premiosValidos(d)){ PREMIOS = d; renderPremios(); } })
     .catch(function(){});
 })();
 
