@@ -71,3 +71,9 @@ exportar e importar en JSON desde la sección «Historial guardado».
 La aplicación guarda y mide, pero no se reentrena sola: Kira usa ese
 historial en la actualización semanal para ajustar los pesos del modelo
 a mano.
+
+## Navegación directa
+
+Arriba de la aplicación hay una barra fija con botones directos a
+«🎟 Boleto», «🏆 Premios» (destacado), «📚 Historial» y
+«✅ Comprobar», para llegar a cada sección sin bajar buscando.

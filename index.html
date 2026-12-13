@@ -471,6 +471,22 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
 .responsible b{color:var(--red)}
 
 /* ---------- Bottom nav ---------- */
+
+/* ---------- Navegación superior directa ---------- */
+.top-nav{position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--pitch) 94%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(11,61,42,.18)}
+.top-nav .inner{max-width:1060px;margin:0 auto;padding:8px 12px;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:7px}
+.top-nav a{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;
+  text-decoration:none;font-weight:900;font-size:.92rem;color:#eafff1;
+  padding:11px 4px;border-radius:12px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);min-height:46px}
+.top-nav a:active{transform:scale(.98)}
+.top-nav a.premios{background:var(--yellow);color:#241a00;border-color:#e6b800;
+  box-shadow:0 4px 14px rgba(255,210,63,.35)}
+section{scroll-margin-top:74px}
+@media(max-width:430px){.top-nav a{font-size:.82rem;padding:10px 2px}}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;
   background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);
@@ -479,13 +495,14 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
 .bottom-nav a{text-align:center;text-decoration:none;font-weight:900;font-size:.86rem;
   padding:11px 4px;border-radius:11px;background:var(--chip);min-height:44px}
 .bottom-nav a.cta{background:var(--yellow);color:#241a00}
+.bottom-nav a.premios{background:var(--yellow);color:#241a00}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* ---------- Imprimir boleto (chuleta tamaño boleto) ---------- */
 @page{size:80mm 240mm;margin:3mm}
 @media print{
   html,body{background:#fff !important;color:#000 !important}
   body{padding:0 !important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .hero,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#historial,#premios,#fuentes,
+  .hero,.top-nav,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#historial,#premios,#fuentes,
   #boleto>h2,#boleto>.lead,.ticket-actions{display:none !important}
   main.wrap{max-width:none;margin:0;padding:0}
   #boleto{padding:0 !important}
@@ -556,6 +573,15 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
     </div>
   </div>
 </header>
+
+<nav class="top-nav" aria-label="Ir directamente a">
+  <div class="inner">
+    <a href="#boleto">🎟 Boleto</a>
+    <a href="#premios" class="premios">🏆 Premios</a>
+    <a href="#historial">📚 Historial</a>
+    <a href="#comprobar">✅ Comprobar</a>
+  </div>
+</nav>
 
 <main class="wrap">
 
@@ -652,12 +678,12 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
 
 <nav class="bottom-nav" aria-label="Secciones">
   <div class="inner">
-    <a href="#boleto">Boleto</a>
+    <a href="#boleto">🎟 Boleto</a>
     <a href="#partidos">Partidos</a>
     <a href="#generador" class="cta">Generar</a>
-    <a href="#comprobar">Comprobar</a>
-    <a href="#historial">Historial</a>
-    <a href="#premios">Premios</a>
+    <a href="#comprobar">✅ Comprobar</a>
+    <a href="#historial">📚 Historial</a>
+    <a href="#premios" class="premios">🏆 Premios</a>
   </div>
 </nav>
 
