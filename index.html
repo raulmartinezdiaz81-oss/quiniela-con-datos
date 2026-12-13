@@ -457,6 +457,21 @@ table.premios th{background:var(--pitch);color:var(--lime);font-size:.78rem;text
 table.premios th:first-child,table.premios td:first-child{text-align:left;font-weight:800}
 table.premios td small{display:block;color:var(--muted);font-weight:700}
 
+/* Premios: 3 últimas jornadas destacadas */
+.premios-ultimas{display:grid;gap:14px;margin:16px 0}
+@media(min-width:820px){.premios-ultimas{grid-template-columns:repeat(3,1fr)}}
+.premio-card{background:var(--surface);border:2px solid var(--yellow);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.premio-card h3{margin:0;font-size:1.35rem;line-height:1.15}
+.premio-card .fechas{color:var(--muted);font-weight:800;margin:3px 0 10px}
+.premio-card .recaudacion{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-weight:800;margin-bottom:12px}
+.premio-fila{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.premio-fila .cat{font-weight:900}
+.premio-fila .cat small{display:block;color:var(--muted);font-weight:700}
+.premio-fila .dinero{font-size:1.28rem;font-weight:950;text-align:right;white-space:nowrap;color:var(--pitch2)}
+@media(prefers-color-scheme:dark){.premio-fila .dinero{color:var(--lime)}}
+.premio-fila.desierta .dinero{color:var(--muted);font-size:1rem}
+.premios-historico-titulo{margin:22px 0 10px;font-size:1.1rem}
+
 /* ---------- Sources / footer ---------- */
 .sources{display:grid;gap:10px}
 @media(min-width:820px){.sources{grid-template-columns:1fr 1fr}}
@@ -654,8 +669,8 @@ section{scroll-margin-top:74px}
 
 
   <section id="premios">
-    <h2>Premios de semanas anteriores</h2>
-    <p class="lead">Para ver qué ganancias rondan de verdad: escrutinios reales de las últimas jornadas completadas. El premio no es fijo: depende de la <b>recaudación</b>, del <b>bote</b> acumulado y de <b>cuánta gente acierte</b> lo mismo que tú. En semanas fáciles, 10 u 11 aciertos pueden pagar muy poco o nada.</p>
+    <h2>Premios de las 3 últimas jornadas</h2>
+    <p class="lead">Esto es lo que se llevó cada acertante en las <b>3 últimas jornadas completadas</b>, en grande y por categoría. Se actualiza cada semana: verás siempre las 3 últimas jornadas completadas. El premio no es fijo: depende de la <b>recaudación</b>, del <b>bote</b> acumulado y de <b>cuánta gente acierte</b> lo mismo que tú.</p>
     <div id="premiosBox"></div>
     <p class="note" id="premiosNota" style="margin-top:12px"></p>
   </section>
@@ -1505,39 +1520,44 @@ function mediana(arr){
 function renderPremios(){
   var box = document.getElementById("premiosBox");
   if(!box || !PREMIOS || !PREMIOS.jornadas) return;
-  var cats = [["pleno","Pleno al 15"],["14","14"],["13","13"],["12","12"],["11","11"],["10","10"]];
-  var rows = PREMIOS.jornadas.map(function(j){
-    return "<tr><td>Jornada " + j.jornada + "<small>" + esc(j.fechas) + " · recaudación " + eurosLargo(j.recaudacion) + "</small></td>" +
-      cats.map(function(c){
-        var d = j.categorias[c[0]];
-        if(!d || !d.acertantes) return "<td>Desierta<small>0 acertantes</small></td>";
-        return "<td><b>" + eurosLargo(d.premio) + "</b><small>" + d.acertantes.toLocaleString("es-ES") + " acertante" + (d.acertantes===1?"":"s") + "</small></td>";
-      }).join("") + "</tr>";
-  }).join("");
-  function resumen(cat, etiqueta){
-    var vals = PREMIOS.jornadas.map(function(j){ return j.categorias[cat].premio; });
-    var pagados = vals.filter(function(v){ return v > 0; });
-    if(cat === "pleno" || cat === "14"){
-      return "<b>" + etiqueta + ":</b> desierta en " + (vals.length-pagados.length) + " de " + vals.length +
-        " semanas; cuando pagó, entre " + eurosLargo(Math.min.apply(null,pagados)) + " y " + eurosLargo(Math.max.apply(null,pagados)) + " por acertante.";
+  var cats = [["pleno","Pleno al 15"],["14","14 aciertos"],["13","13 aciertos"],["12","12 aciertos"],["11","11 aciertos"],["10","10 aciertos"]];
+  var ordenadas = PREMIOS.jornadas.slice().sort(function(a,b){ return b.jornada - a.jornada; });
+  var ultimas = ordenadas.slice(0,3);
+  var anteriores = ordenadas.slice(3);
+  function filaPremio(j,c){
+    var d = j.categorias[c[0]] || {acertantes:0,premio:0};
+    if(!d.acertantes){
+      return '<div class="premio-fila desierta"><span class="cat">' + c[1] + '<small>0 acertantes</small></span>' +
+        '<span class="dinero">Desierta</span></div>';
     }
-    return "<b>" + etiqueta + " aciertos:</b> mediana " + eurosLargo(mediana(vals)) +
-      " · rango " + eurosLargo(Math.min.apply(null,vals)) + " – " + eurosLargo(Math.max.apply(null,vals)) + ".";
+    return '<div class="premio-fila"><span class="cat">' + c[1] + '<small>' +
+      d.acertantes.toLocaleString("es-ES") + ' acertante' + (d.acertantes===1?'':'s') + '</small></span>' +
+      '<span class="dinero">' + eurosLargo(d.premio) + '</span></div>';
   }
-  box.innerHTML =
-    '<div class="cal-grid">' +
-    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["13"].premio;}))) + '</b><span>Mediana con 13 aciertos, últimas ' + PREMIOS.jornadas.length + ' jornadas</span></div>' +
-    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["12"].premio;}))) + '</b><span>Mediana con 12 aciertos</span></div>' +
-    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["11"].premio;}))) + '</b><span>Mediana con 11 aciertos</span></div>' +
-    '<div class="cal-box"><b>' + eurosLargo(mediana(PREMIOS.jornadas.map(function(j){return j.categorias["10"].premio;}))) + '</b><span>Mediana con 10 aciertos</span></div>' +
-    '</div>' +
-    '<div class="table-wrap"><table class="premios"><thead><tr><th>Jornada</th>' +
-    cats.map(function(c){ return "<th>" + c[1] + "</th>"; }).join("") +
-    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div class="method" style="margin-top:14px"><p>' +
-    [resumen("pleno","Pleno al 15"), resumen("14","14 aciertos"), resumen("13","13"),
-     resumen("12","12"), resumen("11","11"), resumen("10","10")].join("<br>") +
-    '</p><p>Traducción práctica: con 10-11 aciertos lo normal es recuperar poco más que lo jugado, y a veces ni eso; con 12 ya se nota; con 13 el salto es grande; y 14/pleno muchas semanas quedan desiertos y generan bote.</p></div>';
+  var tarjetas = ultimas.map(function(j){
+    return '<article class="premio-card"><h3>Jornada ' + j.jornada + '</h3>' +
+      '<div class="fechas">' + esc(j.fechas) + '</div>' +
+      '<div class="recaudacion">Recaudación: ' + eurosLargo(j.recaudacion) + '</div>' +
+      cats.map(function(c){ return filaPremio(j,c); }).join("") +
+      '</article>';
+  }).join("");
+  var historico = "";
+  if(anteriores.length){
+    var rows = anteriores.map(function(j){
+      return "<tr><td>Jornada " + j.jornada + "<small>" + esc(j.fechas) + " · recaudación " + eurosLargo(j.recaudacion) + "</small></td>" +
+        cats.map(function(c){
+          var d = j.categorias[c[0]];
+          if(!d || !d.acertantes) return "<td>Desierta<small>0 acertantes</small></td>";
+          return "<td><b>" + eurosLargo(d.premio) + "</b><small>" + d.acertantes.toLocaleString("es-ES") + " acertante" + (d.acertantes===1?"":"s") + "</small></td>";
+        }).join("") + "</tr>";
+    }).join("");
+    historico = '<h3 class="premios-historico-titulo">Histórico anterior</h3>' +
+      '<div class="table-wrap"><table class="premios"><thead><tr><th>Jornada</th>' +
+      cats.map(function(c){ return "<th>" + c[1] + "</th>"; }).join("") +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+  box.innerHTML = '<div class="premios-ultimas">' + tarjetas + '</div>' + historico +
+    '<div class="method" style="margin-top:14px"><p><b>Se actualiza cada semana:</b> verás siempre las 3 últimas jornadas completadas, con el dinero que se llevó cada acertante. Las jornadas anteriores quedan debajo como histórico.</p></div>';
   var nota = document.getElementById("premiosNota");
   if(nota) nota.innerHTML = "<b>Fuente:</b> " + esc(PREMIOS.fuente) + ". Comprobado el " +
     esc(PREMIOS.actualizado) + ". " + esc(PREMIOS.nota);
