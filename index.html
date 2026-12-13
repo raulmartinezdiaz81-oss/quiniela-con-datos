@@ -333,7 +333,7 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
 .menu-drawer a.premios{background:var(--yellow);color:#241a00;border-color:#e6b800}
 .menu-drawer a:active,.menu-drawer button.menu-item:active{transform:scale(.98)}
 .menu-sep{border-top:1px solid var(--line);margin:8px 0}
-section{scroll-margin-top:18px}
+section{scroll-margin-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-drawer,.menu-overlay{transition:none}}
 /* ---------- Imprimir boleto (chuleta tamaño boleto) ---------- */
 @page{size:80mm 240mm;margin:3mm}
@@ -470,8 +470,9 @@ section{scroll-margin-top:18px}
   });
   var mp=document.getElementById("menuPrint"), mi=document.getElementById("menuImg"), mg=document.getElementById("menuGen");
   if(mg) mg.addEventListener("click", function(){ cerrar();
-    var b=document.getElementById("genBtn"); if(b) b.click();
-    var t=document.getElementById("boleto"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
+    /* Solo desplaza al generador (Presupuesto/Perfil/botón amarillo);
+       no genera ni lleva al boleto: genera él pulsando el botón amarillo. */
+    var t=document.getElementById("generador"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
   if(mp) mp.addEventListener("click", function(){ cerrar();
     var b=document.getElementById("printBtn"); if(b) b.click(); });
   if(mi) mi.addEventListener("click", function(){ cerrar();
