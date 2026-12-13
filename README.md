@@ -43,3 +43,12 @@ jornadas entre semana), Kira:
 
 La aplicación es ayuda estadística: no garantiza premios. Juega con
 responsabilidad.
+
+## Imprimir el boleto (chuleta)
+
+Botón «🖨 Imprimir boleto» debajo del boleto: imprime solo el boleto,
+en tamaño boleto (80 mm, blanco y negro) con los 14 partidos marcados,
+el pleno al 15, las apuestas y el importe, con las marcas que haya en
+pantalla en ese momento. En un folio A4 sale al mismo tamaño, centrado
+arriba. En la APK (v1.2) abre el diálogo de impresión de Android
+(impresora o «Guardar como PDF»).

@@ -282,6 +282,66 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
   padding:11px 4px;border-radius:11px;background:var(--chip);min-height:44px}
 .bottom-nav a.cta{background:var(--yellow);color:#241a00}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- Imprimir boleto (chuleta tamaño boleto) ---------- */
+@page{size:80mm 240mm;margin:3mm}
+@media print{
+  html,body{background:#fff !important;color:#000 !important}
+  body{padding:0 !important;font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .hero,.bottom-nav,#partidos,#pleno,#generador,#comprobar,#fuentes,
+  #boleto>h2,#boleto>.lead,.ticket-actions{display:none !important}
+  main.wrap{max-width:none;margin:0;padding:0}
+  #boleto{padding:0 !important}
+  #ticketBox{margin:0}
+  .ticket{width:74mm;max-width:74mm;margin:0 auto;background:#fff !important;color:#000 !important;
+    filter:none !important;clip-path:none !important;border:1.5px solid #000;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ticket::before,.ticket::after{display:none !important}
+  .ticket-topbar{height:3mm;background:#000 !important}
+  .ticket-head{padding:3mm 4mm 1mm}
+  .ticket-head .brand{font-size:15pt;color:#000 !important}
+  .ticket-head .brand small{font-size:6.5pt;color:#333 !important;margin-top:1mm}
+  .ticket-jornada{border:1.5px solid #000;color:#000 !important;border-radius:2mm;padding:1.5mm 2.5mm}
+  .ticket-jornada span{font-size:6pt;color:#333 !important}
+  .ticket-jornada b{font-size:14pt}
+  .ticket-band{margin:2mm 4mm 0;background:#000 !important;color:#fff !important;border-radius:1.5mm;
+    padding:1.6mm 2mm;font-size:7pt;letter-spacing:.08em}
+  .ticket-info{padding:2mm 4mm 0;font-size:7.5pt}
+  .receipt-line{padding:.6mm 0}
+  .receipt-line .k{color:#333 !important}
+  .receipt-line .dots{border-bottom:1.5px dotted #888}
+  .ticket-tear{margin:2mm 4mm 0;border-top:1.5px dashed #666}
+  .t-cols,.t-row{grid-template-columns:7mm 1fr auto;gap:2mm;padding:1.1mm 4mm}
+  .t-cols{padding-top:2mm;padding-bottom:.5mm;font-size:6.5pt;color:#333 !important}
+  .t-cols .t-boxes span,.t-pleno-labels .t-boxes span{width:7.5mm}
+  .t-row{border-bottom:1px dashed #bbb;background:#fff !important;break-inside:avoid}
+  .t-num{width:6mm;height:6mm;font-size:8.5pt;color:#000 !important;background:#eee !important;
+    border:1px solid #999}
+  .t-teams{font-size:8pt;line-height:1.2;color:#000 !important}
+  .t-meta{font-size:6.5pt;color:#444 !important;margin-top:.4mm}
+  .t-meta .kind-doble,.t-meta .kind-triple{color:#000 !important;text-decoration:underline}
+  .t-boxes{gap:1.2mm}
+  .t-box{width:7.5mm;height:7.5mm;min-height:7.5mm;border:1.5px solid #777;background:#fff !important;
+    border-radius:1.5mm;font-size:9pt;color:#666 !important;box-shadow:none !important}
+  .t-box[aria-pressed="true"]{background:#000 !important;border-color:#000 !important;color:#fff !important;
+    box-shadow:inset 0 0 0 1.2mm #fff !important}
+  .t-pleno{background:#fff !important;border-top:1.5px dashed #666;padding:2.5mm 4mm 3mm;break-inside:avoid}
+  .t-pleno h3{font-size:10pt;color:#000 !important;gap:2mm}
+  .t-pleno .t-meta{margin:0 0 2mm}
+  .t-pleno-row{gap:2mm;padding:.8mm 0}
+  .t-pleno-row .t-teams{font-size:8.5pt}
+  .t-pleno-labels{gap:2mm;font-size:6.5pt;color:#333 !important}
+  .ticket-foot{padding:2.5mm 4mm 4mm;border-top:1.5px dashed #666;font-size:7.5pt}
+  .ticket-foot h3{margin:0 0 1.5mm;font-size:7pt;color:#333 !important}
+  .ticket-summary{margin:2mm 0 0;background:#fff !important;border:1px dashed #888;border-radius:1.5mm;
+    padding:1.8mm 2.5mm;font-size:7pt;line-height:1.5}
+  .ticket-summary b{color:#000 !important}
+  .ticket-total{margin-top:2.5mm;padding-top:2.5mm;border-top:2.5px solid #000}
+  .ticket-total .k{font-size:7.5pt;color:#000 !important}
+  .ticket-total .dots{border-bottom:1.5px dotted #666}
+  .ticket-total .v{font-size:16pt;color:#000 !important}
+  .ticket-note{margin:2mm 0 0;font-size:6.5pt;line-height:1.4;color:#444 !important}
+}
+
 </style>
 </head>
 <body>
@@ -306,9 +366,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
     <p class="lead">Tipo recibo de apuestas: cabecera con la jornada y el cierre, los 14 partidos con sus casillas <b>1 · X · 2</b> marcadas, el pleno al 15 con <b>0 · 1 · 2 · M</b> y el resumen con apuestas e importe abajo. Viene marcada con la combinación recomendada (8 apuestas, equilibrada). Toca cualquier casilla para cambiarla: un doble marca dos signos, un triple los tres, y el resumen se actualiza al momento.</p>
     <div id="ticketBox"></div>
     <div class="ticket-actions">
-      <button type="button" class="btn" id="recBtn">Volver a la recomendada</button>
+      <button type="button" class="btn" id="printBtn">🖨 Imprimir boleto</button>
+      <button type="button" class="btn ghost" id="recBtn">Volver a la recomendada</button>
       <button type="button" class="btn ghost" id="favBtn">Solo favoritos (1 columna)</button>
     </div>
+    <p class="note" style="max-width:700px;margin:10px auto 0">Imprime solo el boleto, en tamaño boleto (80&nbsp;mm) y en blanco y negro, como chuleta para llevar cuando vayas a jugarla. En un folio A4 sale al mismo tamaño, centrado arriba. Las marcas impresas son las que tengas marcadas en ese momento, cambios a mano incluidos.</p>
   </section>
 
   <section id="partidos">
@@ -873,6 +935,35 @@ function renderBoleto(){
       renderPleno(); refreshFromTicket();
     });
   });
+  publicarWidget();
+}
+
+/* ---------- Widget Android (solo en la APK) ---------- */
+function publicarWidget(){
+  try{
+    if(!window.AndroidWidget || !state.ticket) return;
+    var apuestas = state.ticket.reduce(function(a,pk){ return a*pk.signs.length; },1);
+    var importe = Math.max(apuestas,2)*JORNADA.precioColumna;
+    var linea = function(desde,hasta){
+      return state.ticket.slice(desde,hasta).map(function(pk){
+        return pk.n+":"+pk.signs.join("");
+      }).join("  ");
+    };
+    var dobles = state.ticket.filter(function(pk){ return pk.signs.length===2; })
+      .map(function(pk){ return pk.n; });
+    var triples = state.ticket.filter(function(pk){ return pk.signs.length>=3; })
+      .map(function(pk){ return pk.n; });
+    var detalle = (dobles.length ? "Dobles en "+dobles.join(", ")+". " : "") +
+      (triples.length ? "Triples en "+triples.join(", ")+". " : "") +
+      "Toca para abrir tu quiniela marcada.";
+    AndroidWidget.guardarResumen(
+      "Jornada "+JORNADA.numero+" · "+JORNADA.fechas,
+      "Cierre: "+JORNADA.cierre,
+      linea(0,7)+"\n"+linea(7,14),
+      "Pleno al 15: "+JORNADA.pleno.local+" "+state.plenoLocal+"-"+state.plenoVisitante+" "+JORNADA.pleno.visitante,
+      "Tu quiniela: "+apuestas+(apuestas===1?" apuesta":" apuestas")+" · "+euros(importe),
+      detalle);
+  }catch(e){}
 }
 document.getElementById("recBtn").addEventListener("click", function(){
   state.budget = 8; state.profile = "equilibrado"; renderControls();
@@ -887,6 +978,22 @@ document.getElementById("favBtn").addEventListener("click", function(){
   });
   refreshFromTicket();
 });
+
+/* ---------- Imprimir boleto (chuleta) ---------- */
+document.getElementById("printBtn").addEventListener("click", function(){
+  // En la APK, el puente Android abre el diálogo de impresión del sistema
+  // (impresora o «Guardar como PDF»). En la web, impresión normal del navegador.
+  // El CSS @media print deja solo el boleto, tamaño boleto y en blanco y negro,
+  // con las marcas que haya en pantalla en ese momento.
+  try{
+    if (window.AndroidPrint && typeof AndroidPrint.imprimir === "function"){
+      AndroidPrint.imprimir();
+      return;
+    }
+  }catch(e){}
+  window.print();
+});
+
 
 /* ---------- Results check ---------- */
 function renderCheck(){
