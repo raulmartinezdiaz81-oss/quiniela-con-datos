@@ -419,6 +419,27 @@ section{scroll-margin-top:18px}
   .ticket-note{margin:2mm 0 0;font-size:6.5pt;line-height:1.4;color:#444 !important}
 }
 
+
+/* ---------- Pulido pro v1.8 ---------- */
+@media screen{
+  .hero{padding-top:64px;border-bottom:4px solid var(--lime)}
+  .hero .kicker{backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  .stat{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 22px rgba(0,0,0,.18)}
+  .update-note{border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+  section h2{letter-spacing:-.02em}
+  section h2::after{content:"";display:block;width:54px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--pitch2),var(--lime));margin-top:8px}
+  .btn,.menu-drawer a,.menu-drawer button.menu-item{border-radius:14px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn{box-shadow:0 8px 20px rgba(11,61,42,.18);font-weight:800}
+  .btn:active{transform:scale(.97)}
+  .menu-btn{width:52px;height:52px;border-radius:16px;background:linear-gradient(160deg,#0f5a3c,#072a1d);color:#eafff1;border:1px solid rgba(200,241,105,.55);box-shadow:0 12px 26px rgba(7,42,29,.38);font-size:1.35rem}
+  .menu-drawer{border-radius:0 24px 24px 0;box-shadow:24px 0 50px rgba(0,0,0,.32)}
+  .menu-drawer a,.menu-drawer button.menu-item{font-weight:800;padding:14px 16px}
+  .premio-card,.match,.card,.method,.table-wrap{border-radius:18px;box-shadow:var(--shadow)}
+  .premio-card{border-top:5px solid var(--yellow)}
+  .premio-fila .dinero{font-size:1.12em}
+  .ticket{border-radius:6px}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+}
 </style>
 </head>
 <body>
