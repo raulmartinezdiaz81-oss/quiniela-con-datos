@@ -4,7 +4,7 @@
   "cierre": "mar 15 dic · 21:00",
   "cierreLargo": "martes 15 dic · 21:00",
   "cierreISO": "2026-12-15T21:00:00+01:00",
-  "actualizado": "14 de diciembre de 2026",
+  "actualizado": "14 de diciembre de 2026 · 19:10",
   "bote": 0,
   "boteNota": "Sin bote: el de la jornada 29 se repartió entre 15 acertantes del pleno",
   "precioColumna": 0.75,
@@ -16,14 +16,14 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mar 15 dic · 21:00",
       "market": [
-        7,
-        16,
-        77
+        14,
+        20,
+        66
       ],
       "model": [
-        7,
-        13,
-        80
+        12,
+        16,
+        72
       ],
       "forma": "Villarreal, 7º en Primera · forma reciente V V V V D (Pizarra15).",
       "expl": "Brecha de categoría enorme y el Villarreal llega en racha. El único riesgo es el formato: partido único en casa del modesto, donde una noche mala te deja fuera. Aun así, 2 claro.",
@@ -33,7 +33,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        18,
+        11,
+        71
+      ]
     },
     {
       "n": 2,
@@ -43,13 +47,13 @@
       "cuando": "mar 15 dic · 21:00",
       "market": [
         6,
-        12,
-        82
+        11,
+        83
       ],
       "model": [
         6,
-        11,
-        83
+        10,
+        84
       ],
       "forma": "Barcelona, 1º en Primera · forma reciente V V V V V (Pizarra15).",
       "expl": "El líder, con cinco victorias seguidas, visita a un Segunda. La Romareda aprieta y la Copa es traicionera, pero es de los fijos más sólidos del boleto.",
@@ -59,7 +63,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        16,
+        12,
+        72
+      ]
     },
     {
       "n": 3,
@@ -68,14 +76,14 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mar 15 dic · 21:00",
       "market": [
-        7,
-        16,
-        77
+        15,
+        20,
+        65
       ],
       "model": [
-        8,
-        15,
-        77
+        14,
+        18,
+        68
       ],
       "forma": "Sevilla, 5º en Primera · tres partidos sin perder (Pizarra15).",
       "expl": "El Sevilla está en zona europea y sin perder en tres jornadas. El Cartagena en casa puede aguantar un rato, pero la diferencia de plantilla manda: 2.",
@@ -85,7 +93,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        18,
+        17,
+        65
+      ]
     },
     {
       "n": 4,
@@ -111,7 +123,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        60,
+        20,
+        20
+      ]
     },
     {
       "n": 5,
@@ -137,7 +153,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        15,
+        11,
+        74
+      ]
     },
     {
       "n": 6,
@@ -163,7 +183,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        21,
+        18,
+        61
+      ]
     },
     {
       "n": 7,
@@ -189,7 +213,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        22,
+        17,
+        61
+      ]
     },
     {
       "n": 8,
@@ -215,7 +243,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        29,
+        23,
+        48
+      ]
     },
     {
       "n": 9,
@@ -241,7 +273,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        42,
+        26,
+        32
+      ]
     },
     {
       "n": 10,
@@ -267,7 +303,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        23,
+        19,
+        58
+      ]
     },
     {
       "n": 11,
@@ -293,7 +333,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        14,
+        11,
+        75
+      ]
     },
     {
       "n": 12,
@@ -302,14 +346,14 @@
       "comp": "UEFA Conference League",
       "cuando": "jue 17 dic · 21:00",
       "market": [
-        27,
-        27,
-        46
+        23,
+        26,
+        51
       ],
       "model": [
-        27,
-        31,
-        42
+        24,
+        30,
+        46
       ],
       "forma": "",
       "expl": "El partido más igualado de los europeos: el Brighton es favorito visitante, pero el Panathinaikos en Atenas y el empate pesan mucho. Si hay triple en algún sitio, es aquí.",
@@ -319,7 +363,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        32,
+        28,
+        40
+      ]
     },
     {
       "n": 13,
@@ -328,14 +376,14 @@
       "comp": "UEFA Conference League",
       "cuando": "jue 17 dic · 21:00",
       "market": [
-        80,
+        79,
         14,
-        6
+        7
       ],
       "model": [
-        81,
+        80,
         12,
-        7
+        8
       ],
       "forma": "",
       "expl": "El favorito local más claro de la jornada. La Atalanta en Bérgamo contra un rival muy inferior: 1 fijo, sin gastar un doble aquí.",
@@ -345,7 +393,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        73,
+        15,
+        12
+      ]
     },
     {
       "n": 14,
@@ -354,13 +406,13 @@
       "comp": "UEFA Conference League",
       "cuando": "jue 17 dic · 21:00",
       "market": [
-        53,
-        26,
+        57,
+        22,
         21
       ],
       "model": [
-        58,
-        23,
+        61,
+        20,
         19
       ],
       "forma": "",
@@ -371,7 +423,11 @@
         "signo": "",
         "minuto": ""
       },
-      "publico": null
+      "publico": [
+        47,
+        28,
+        25
+      ]
     }
   ],
   "pleno": {
@@ -380,16 +436,16 @@
     "comp": "UEFA Conference League",
     "cuando": "jue 17 dic · 21:00",
     "golesLocal": [
-      17,
-      30,
+      15,
+      29,
       27,
-      26
+      29
     ],
     "golesVisitante": [
-      38,
+      40,
       37,
-      18,
-      7
+      17,
+      6
     ],
     "q15": "El modelo Q15 de Quiniela15 ve más gol local: M-0 (28 %), M-1 (20 %) y 2-0 (14 %) son sus marcadores favoritos.",
     "resultado": {
@@ -406,7 +462,7 @@
     },
     {
       "titulo": "Porcentajes de casas · La Rana / QuiniWin",
-      "desc": "Mercado 1-X-2 y goles del pleno, actualizados el 12/12/2026 a las 18:04. El porcentaje del público (LAE) aún no estaba disponible.",
+      "desc": "Mercado 1-X-2, porcentajes de apostantes LAE por signo y goles del pleno, actualizados el 14/12/2026 a las 09:42 (archivo QuiniWin de las 09:38).",
       "url": "https://www.laranadetrespatas.com/la-quiniela"
     },
     {
@@ -418,9 +474,14 @@
       "titulo": "Forma y clasificación · Pizarra15",
       "desc": "Posición y racha reciente de los equipos citados en cada tarjeta, jornada 30.",
       "url": "https://www.pizarra15.es/jornada-30/"
+    },
+    {
+      "titulo": "Recaudación estimada · Eduardo Losilla",
+      "desc": "Recaudación estimada de la jornada 30: 1.100.000 € (consultado el 14/12/2026). Es una estimación para el Panel, no la recaudación real.",
+      "url": "https://www.eduardolosilla.es/quiniela/ayudas/escrutinio/jornada_30"
     }
   ],
   "resultadosActualizado": "",
-  "recaudacionEstimada": null,
-  "publicoActualizado": ""
+  "recaudacionEstimada": 1100000,
+  "publicoActualizado": "14/12/2026 09:42 (archivo QuiniWin 09:38, vía La Rana)"
 }

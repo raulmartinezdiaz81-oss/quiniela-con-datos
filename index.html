@@ -790,8 +790,8 @@ table.panel-tabla th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05
     <p class="lead">Todo real y comprobable. Lo que no se pudo verificar se marca como no disponible, no se rellena.</p>
     <div class="sources" id="sources"></div>
     <div class="method" style="margin-top:14px">
-      <p><b>Cómo se calcula nuestro porcentaje.</b> Para cada partido mezclamos el mercado (casas de apuestas vía QuiniWin, publicado por La Rana el 12/12/2026 a las 18:04) con el modelo de fuerza Elo Q15 de Quiniela15, con pesos 70/30. El mercado suele ser lo más fino que hay; el modelo corrige cuando el mercado se pasa de listo con un favorito. Los tres porcentajes de cada partido suman 100.</p>
-      <p><b>Lo que falta, dicho claro.</b> El porcentaje del público (LAE) de la jornada 30 aún no estaba publicado el 13 de diciembre, así que no podemos comparar contra lo que pone la gente: cuando salga, ahí es donde se caza el valor. Lesiones, sancionados y goles esperados (xG) tampoco tienen fuente verificada en esta foto de datos, y por eso no se usan.</p>
+      <p><b>Cómo se calcula nuestro porcentaje.</b> Para cada partido mezclamos el mercado (casas de apuestas vía QuiniWin, publicado por La Rana el 14/12/2026 a las 09:42) con el modelo de fuerza Elo Q15 de Quiniela15, con pesos 70/30. El mercado suele ser lo más fino que hay; el modelo corrige cuando el mercado se pasa de listo con un favorito. Los tres porcentajes de cada partido suman 100.</p>
+      <p><b>Lo que falta, dicho claro.</b> Ya tenemos el porcentaje del público (LAE) de la jornada 30 (corte del 14/12 a las 09:42), así que el Panel de apuesta estima con lo que pone la gente en cada signo. Lesiones, sancionados y goles esperados (xG) no tienen fuente verificada en esta foto de datos, y por eso no se usan.</p>
       <p><b>Ojo con la Copa.</b> Dieciseisavos a partido único en casa del equipo de menor categoría: es el formato que más sorpresas da. Un 80&nbsp;% en Copa vale menos que un 80&nbsp;% en Liga.</p>
     </div>
     <div class="responsible">
@@ -817,7 +817,9 @@ var JORNADA = {
   cierre: "mar 15 dic · 21:00",
   cierreLargo: "martes 15 dic · 21:00",
   cierreISO: "2026-12-15T21:00:00+01:00",
-  actualizado: "14 de diciembre de 2026",
+  actualizado: "14 de diciembre de 2026 · 19:10",
+  publicoActualizado: "14/12/2026 09:42 (archivo QuiniWin 09:38, vía La Rana)",
+  recaudacionEstimada: 1100000,
   bote: 0,
   boteNota: "Sin bote: el de la jornada 29 se repartió entre 15 acertantes del pleno",
   resultadosActualizado: "",
@@ -826,58 +828,58 @@ var JORNADA = {
   // model  = 70% mercado + 30% modelo de fuerza Q15 (Quiniela15), suma 100
   partidos: [
     {n:1, local:"Antequera CF", visitante:"Villarreal CF", comp:"Copa del Rey · dieciseisavos", cuando:"mar 15 dic · 21:00",
-     market:[7,16,77], model:[7,13,80], forma:"Villarreal, 7º en Primera · forma reciente V V V V D (Pizarra15).",
+     market:[14, 20, 66], model:[12, 16, 72], publico:[18, 11, 71], forma:"Villarreal, 7º en Primera · forma reciente V V V V D (Pizarra15).",
      expl:"Brecha de categoría enorme y el Villarreal llega en racha. El único riesgo es el formato: partido único en casa del modesto, donde una noche mala te deja fuera. Aun así, 2 claro."},
     {n:2, local:"Real Zaragoza", visitante:"FC Barcelona", comp:"Copa del Rey · dieciseisavos", cuando:"mar 15 dic · 21:00",
-     market:[6,12,82], model:[6,11,83], forma:"Barcelona, 1º en Primera · forma reciente V V V V V (Pizarra15).",
+     market:[6, 11, 83], model:[6, 10, 84], publico:[16, 12, 72], forma:"Barcelona, 1º en Primera · forma reciente V V V V V (Pizarra15).",
      expl:"El líder, con cinco victorias seguidas, visita a un Segunda. La Romareda aprieta y la Copa es traicionera, pero es de los fijos más sólidos del boleto."},
     {n:3, local:"FC Cartagena", visitante:"Sevilla FC", comp:"Copa del Rey · dieciseisavos", cuando:"mar 15 dic · 21:00",
-     market:[7,16,77], model:[8,15,77], forma:"Sevilla, 5º en Primera · tres partidos sin perder (Pizarra15).",
+     market:[15, 20, 65], model:[14, 18, 68], publico:[18, 17, 65], forma:"Sevilla, 5º en Primera · tres partidos sin perder (Pizarra15).",
      expl:"El Sevilla está en zona europea y sin perder en tres jornadas. El Cartagena en casa puede aguantar un rato, pero la diferencia de plantilla manda: 2."},
     {n:4, local:"CD Castellón", visitante:"Albacete Balompié", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 19:00",
-     market:[62,22,16], model:[67,19,14], forma:"Castellón, 1º en Segunda · 11 de 15 puntos recientes. Albacete, 17º · 7 de 15 (Pizarra15).",
+     market:[62, 22, 16], model:[67, 19, 14], publico:[60, 20, 20], forma:"Castellón, 1º en Segunda · 11 de 15 puntos recientes. Albacete, 17º · 7 de 15 (Pizarra15).",
      expl:"El único favorito local claro de la Copa: líder de Segunda contra un Albacete de la zona baja, y en Castalia. Fijo al 1, con la X como única sombra."},
     {n:5, local:"Arosa SC", visitante:"Atlético de Madrid", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[9,16,75], model:[9,13,78], forma:"Atlético, 3º en Primera · forma reciente D D V V D (Pizarra15).",
+     market:[9, 16, 75], model:[9, 13, 78], publico:[15, 11, 74], forma:"Atlético, 3º en Primera · forma reciente D D V V D (Pizarra15).",
      expl:"El Atlético no viene fino, y eso baja un poco su porcentaje, pero la distancia con un equipo de categoría inferior es demasiado grande. 2 fijo."},
     {n:6, local:"CF Rayo Majadahonda", visitante:"CA Osasuna", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[15,21,64], model:[13,19,68], forma:"Osasuna, 11º en Primera (Pizarra15).",
+     market:[15, 21, 64], model:[13, 19, 68], publico:[21, 18, 61], forma:"Osasuna, 11º en Primera (Pizarra15).",
      expl:"Osasuna es el favorito de Primera con menos margen de la jornada: equipo de media tabla, fuera de casa y a partido único. Fijo justo; si sobra un doble, la X aquí tiene sentido."},
     {n:7, local:"UE Sant Andreu", visitante:"Valencia CF", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[22,25,53], model:[19,22,59], forma:"Valencia, 15º en Primera · temporada irregular (Pizarra15).",
+     market:[22, 25, 53], model:[19, 22, 59], publico:[22, 17, 61], forma:"Valencia, 15º en Primera · temporada irregular (Pizarra15).",
      expl:"El Valencia es favorito pero no convence a nadie: 15º e irregular, en un campo pequeño y con ambiente. Partido de doble X2 si el presupuesto lo permite."},
     {n:8, local:"CD Mirandés", visitante:"RC Deportivo", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[28,30,42], model:[24,25,51], forma:"Deportivo: venía de cuatro derrotas seguidas antes de volver a ganar (Pizarra15).",
+     market:[28, 30, 42], model:[24, 25, 51], publico:[29, 23, 48], forma:"Deportivo: venía de cuatro derrotas seguidas antes de volver a ganar (Pizarra15).",
      expl:"Duelo entre equipos de Segunda con el Deportivo favorito solo a medias: su racha reciente genera dudas y Anduva es un campo incómodo. Doble X2 recomendado."},
     {n:9, local:"Cádiz CF", visitante:"Real Sporting de Gijón", comp:"Copa del Rey · dieciseisavos", cuando:"jue 17 dic · 19:00",
-     market:[45,30,25], model:[44,28,28], forma:"Cádiz, 21º en Segunda · 4 de 15 puntos. Sporting, 10º · 2 de 15 (Pizarra15).",
+     market:[45, 30, 25], model:[44, 28, 28], publico:[42, 26, 32], forma:"Cádiz, 21º en Segunda · 4 de 15 puntos. Sporting, 10º · 2 de 15 (Pizarra15).",
      expl:"El partido más abierto de la Copa: los dos llegan mal, el Cádiz en descenso y el Sporting sin ganar. El 1 manda por jugar en casa, pero aquí cabe cualquier signo."},
     {n:10, local:"Granada CF", visitante:"Athletic Club", comp:"Copa del Rey · dieciseisavos", cuando:"jue 17 dic · 21:00",
-     market:[30,26,44], model:[25,22,53], forma:"Granada, 3º en Segunda. Athletic, 6º en Primera (Pizarra15).",
+     market:[30, 26, 44], model:[25, 22, 53], publico:[23, 19, 58], forma:"Granada, 3º en Segunda. Athletic, 6º en Primera (Pizarra15).",
      expl:"El Athletic es favorito por categoría, pero el Granada es tercero en Segunda y en Los Cármenes se hace fuerte. Doble 1-2: cubrimos al local y dejamos fuera la X, el signo menos probable."},
     {n:11, local:"Real Ávila CF", visitante:"Real Madrid CF", comp:"Copa del Rey · dieciseisavos", cuando:"jue 17 dic · 21:00",
-     market:[5,16,79], model:[5,13,82], forma:"",
+     market:[5, 16, 79], model:[5, 13, 82], publico:[14, 11, 75], forma:"",
      expl:"La mayor brecha del boleto junto al Barça. El Ávila tendrá su noche de fiesta y puede aguantar el primer tramo, pero el 2 es el fijo más claro de la jornada."},
     {n:12, local:"Panathinaikos", visitante:"Brighton", comp:"UEFA Conference League", cuando:"jue 17 dic · 21:00",
-     market:[27,27,46], model:[27,31,42], forma:"",
+     market:[23, 26, 51], model:[24, 30, 46], publico:[32, 28, 40], forma:"",
      expl:"El partido más igualado de los europeos: el Brighton es favorito visitante, pero el Panathinaikos en Atenas y el empate pesan mucho. Si hay triple en algún sitio, es aquí."},
     {n:13, local:"Atalanta", visitante:"Mjällby", comp:"UEFA Conference League", cuando:"jue 17 dic · 21:00",
-     market:[80,14,6], model:[81,12,7], forma:"",
+     market:[79, 14, 7], model:[80, 12, 8], publico:[73, 15, 12], forma:"",
      expl:"El favorito local más claro de la jornada. La Atalanta en Bérgamo contra un rival muy inferior: 1 fijo, sin gastar un doble aquí."},
     {n:14, local:"KAA Gent", visitante:"SK Brann", comp:"UEFA Conference League", cuando:"jue 17 dic · 21:00",
-     market:[53,26,21], model:[58,23,19], forma:"",
+     market:[57, 22, 21], model:[61, 20, 19], publico:[47, 28, 25], forma:"",
      expl:"El Gent manda en casa, pero el Brann es un equipo ordenado y el empate tiene peso real. Doble 1X si el presupuesto llega; si no, 1 a secas."}
   ],
   pleno: {
     local:"Ajax", visitante:"Getafe CF", comp:"UEFA Conference League", cuando:"jue 17 dic · 21:00",
     // % de goles por equipo según mercado (QuiniWin vía La Rana): 0 / 1 / 2 / M
-    golesLocal:[17,30,27,26], golesVisitante:[38,37,18,7],
+    golesLocal:[15, 29, 27, 29], golesVisitante:[40, 37, 17, 6],
     q15:"El modelo Q15 de Quiniela15 ve más gol local: M-0 (28 %), M-1 (20 %) y 2-0 (14 %) son sus marcadores favoritos."
   },
   fuentes: [
     {titulo:"Horarios de Copa · RFEF", desc:"Fechas, horarios y televisiones de los dieciseisavos de Copa del Rey.",
      url:"https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa"},
-    {titulo:"Porcentajes de casas · La Rana / QuiniWin", desc:"Mercado 1-X-2 y goles del pleno, actualizados el 12/12/2026 a las 18:04. El porcentaje del público (LAE) aún no estaba disponible.",
+    {titulo:"Porcentajes de casas · La Rana / QuiniWin", desc:"Mercado 1-X-2, porcentajes de apostantes LAE por signo y goles del pleno, actualizados el 14/12/2026 a las 09:42 (archivo QuiniWin de las 09:38).",
      url:"https://www.laranadetrespatas.com/la-quiniela"},
     {titulo:"Modelo de fuerza Q15 · Quiniela15", desc:"Probabilidades por fuerza de equipo (Elo) y marcadores del pleno, jornada 30.",
      url:"https://www.quiniela15.com/pronostico-quiniela/30"},
