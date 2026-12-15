@@ -283,7 +283,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44p
 .cal-box span{font-size:.8rem;color:var(--muted);font-weight:700;line-height:1.35;display:block}
 .file-btn{display:inline-flex;align-items:center;min-height:44px}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
-table.premios{border-collapse:collapse;width:100%;min-width:720px;font-size:.9rem}
+table.premios{border-collapse:collapse;width:100%;font-size:.9rem}
 table.premios th,table.premios td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 table.premios th{background:var(--pitch);color:var(--lime);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 table.premios th:first-child,table.premios td:first-child{text-align:left;font-weight:800}
@@ -302,10 +302,26 @@ table.premios td small{display:block;color:var(--muted);font-weight:700}
 .premio-fila .dinero{font-size:1.28rem;font-weight:950;text-align:right;white-space:nowrap;color:var(--pitch2)}
 @media(prefers-color-scheme:dark){.premio-fila .dinero{color:var(--lime)}}
 .premio-fila.desierta .dinero{color:var(--muted);font-size:1rem}
+.premio-fila .dinero small.neto{display:block;font-size:.82rem;font-weight:800;color:var(--muted);margin-top:2px}
+table.premios td small.neto{font-weight:800}
+.panel-tabla td small.neto{display:block;color:var(--muted);font-weight:800;font-size:.8rem}
 .premio-card.elige8{border-color:#38bdf8}
 .premio-card.elige8 .dinero{font-size:1.7rem;color:#0284c7}
 @media(prefers-color-scheme:dark){.premio-card.elige8 .dinero{color:#7dd3fc}}
 .premios-historico-titulo{margin:22px 0 10px;font-size:1.1rem}
+@media(max-width:640px){
+table.premios thead{display:none}
+table.premios,table.premios tbody,table.premios tr,table.premios td{display:block;width:100%}
+table.premios tr{padding:8px 0;border-bottom:2px solid var(--line)}
+table.premios tr:last-child{border-bottom:0}
+table.premios td{white-space:normal;border-bottom:1px solid var(--line);padding:8px 12px;
+display:grid;grid-template-columns:38% 62%;column-gap:10px;text-align:right}
+table.premios td::before{content:attr(data-label);grid-column:1;grid-row:1/span 3;
+text-align:left;font-weight:900;color:var(--muted);font-size:.82rem;line-height:1.3}
+table.premios td>*{grid-column:2}
+table.premios td:first-child{display:block;text-align:left;font-size:1rem;background:var(--surface2)}
+table.premios td:first-child::before{content:none}
+table.premios td:last-child{border-bottom:0}}
 
 /* ---------- Sources / footer ---------- */
 .sources{display:grid;gap:10px}
@@ -454,6 +470,7 @@ section{scroll-margin-top:84px}
   body[data-view="dinero"] #dinero{display:block}
   body[data-view="ajustes"] #ajustes{display:block}
   .menu-drawer a[aria-current="page"],.menu-drawer button.menu-item[aria-current="page"]{outline:3px solid var(--yellow);outline-offset:-3px}
+  main.wrap>section{padding-top:78px}
 }
 /* ---------- Elige 8 ---------- */
 .e8-badge{width:42px;height:42px;display:grid;place-items:center;border:2px solid #c3d2c2;border-radius:9px;
@@ -524,10 +541,32 @@ section{scroll-margin-top:84px}
 .panel-grid b{display:block;font-size:1.45rem;line-height:1.15}
 .panel-grid span{font-size:.82rem;color:var(--muted);font-weight:700;line-height:1.35;display:block;margin-top:4px}
 .tabla-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-table.panel-tabla{width:100%;border-collapse:collapse;min-width:560px}
-table.panel-tabla th,table.panel-tabla td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+table.panel-tabla{width:100%;border-collapse:collapse;table-layout:fixed}
+table.panel-tabla th:nth-child(1),table.panel-tabla td:nth-child(1){width:24%}
+table.panel-tabla th:nth-child(2),table.panel-tabla td:nth-child(2){width:19%}
+table.panel-tabla th:nth-child(3),table.panel-tabla td:nth-child(3){width:23%}
+table.panel-tabla th:nth-child(4),table.panel-tabla td:nth-child(4){width:34%}
+/* Panel de apuesta: premio mas ancho para que bruto y limpio no se partan */
+table.panel-apuesta th:nth-child(1),table.panel-apuesta td:nth-child(1){width:23%}
+table.panel-apuesta th:nth-child(2),table.panel-apuesta td:nth-child(2){width:18%}
+table.panel-apuesta th:nth-child(3),table.panel-apuesta td:nth-child(3){width:20%}
+table.panel-apuesta th:nth-child(4),table.panel-apuesta td:nth-child(4){width:39%}
+table.panel-tabla th,table.panel-tabla td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);overflow-wrap:normal;word-break:normal;hyphens:none;vertical-align:top;line-height:1.3}
 table.panel-tabla th:first-child,table.panel-tabla td:first-child{text-align:left}
-table.panel-tabla th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.panel-tabla th{font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);line-height:1.25}
+table.panel-apuesta th{white-space:nowrap}
+table.panel-tabla td:nth-child(2),table.panel-tabla td:nth-child(3){white-space:nowrap}
+table.panel-tabla td:nth-child(4)>b{white-space:nowrap;font-size:1.05em}
+.panel-tabla td small.neto{margin-top:2px;line-height:1.3;white-space:nowrap}
+.panel-tabla td small.neto .sin-ret{display:block}
+/* Cabecera del Panel pegajosa por debajo del boton ☰ flotante: nunca queda tapada */
+.tabla-wrap.panel-wrap{overflow:visible}
+table.panel-apuesta thead th{position:sticky;top:calc(70px + env(safe-area-inset-top,0px));z-index:5;background:var(--surface);box-shadow:inset 0 -1px 0 var(--line)}
+@media(max-width:640px){table.panel-tabla{font-size:.8rem}
+table.panel-tabla th,table.panel-tabla td{padding:6px 4px;line-height:1.25}
+table.panel-tabla th{font-size:.58rem;letter-spacing:.01em}
+table.panel-tabla td:nth-child(4)>b{font-size:.92rem}
+.panel-tabla td small.neto{font-size:.66rem;line-height:1.25}}
 .riesgo{display:grid;gap:9px;margin-top:12px}
 .riesgo-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
 .riesgo-row .who{font-weight:800;line-height:1.35}
@@ -580,7 +619,7 @@ table.panel-tabla th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05
     <div class="bote-banner" id="boteBox" aria-live="polite"></div>
     <div class="medidor" id="medidorBox" aria-live="polite"></div>
     <div class="update-note">
-      <b>Datos actualizados el 14 de diciembre de 2026.</b>
+      <b>Datos actualizados el 15 de diciembre de 2026.</b>
       Esta vista previa no se actualiza sola: Kira actualizará los datos cada semana antes del cierre de la jornada.
     </div>
   </div>
@@ -781,8 +820,8 @@ table.panel-tabla th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05
   <section id="premios">
     <h2>Premios de las 3 últimas jornadas</h2>
     <p class="lead">Esto es lo que se llevó cada acertante en las <b>3 últimas jornadas completadas</b>, en grande y por categoría. Se actualiza cada semana: verás siempre las 3 últimas jornadas completadas. El premio no es fijo: depende de la <b>recaudación</b>, del <b>bote</b> acumulado y de <b>cuánta gente acierte</b> lo mismo que tú.</p>
-    <div id="premiosBox"><div class="premios-ultimas"><article class="premio-card"><h3>Jornada 29</h3><div class="fechas">12–13 dic 2026</div><div class="recaudacion">Recaudación: 3.595.319,25 €</div><div class="premio-fila"><span class="cat">Pleno al 15<small>15 acertantes</small></span><span class="dinero">139.622,00 €</span></div><div class="premio-fila"><span class="cat">14 aciertos<small>53 acertantes</small></span><span class="dinero">10.853,79 €</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>1.294 acertantes</small></span><span class="dinero">208,38 €</span></div><div class="premio-fila"><span class="cat">12 aciertos<small>14.926 acertantes</small></span><span class="dinero">18,07 €</span></div><div class="premio-fila"><span class="cat">11 aciertos<small>86.815 acertantes</small></span><span class="dinero">3,11 €</span></div><div class="premio-fila"><span class="cat">10 aciertos<small>303.875 acertantes</small></span><span class="dinero">0,00 €</span></div></article><article class="premio-card"><h3>Jornada 28</h3><div class="fechas">8–10 dic 2026</div><div class="recaudacion">Recaudación: 842.426,25 €</div><div class="premio-fila desierta"><span class="cat">Pleno al 15<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila desierta"><span class="cat">14 aciertos<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>7 acertantes</small></span><span class="dinero">9.026,00 €</span></div><div class="premio-fila"><span class="cat">12 aciertos<small>99 acertantes</small></span><span class="dinero">638,20 €</span></div><div class="premio-fila"><span class="cat">11 aciertos<small>951 acertantes</small></span><span class="dinero">66,44 €</span></div><div class="premio-fila"><span class="cat">10 aciertos<small>6.260 acertantes</small></span><span class="dinero">12,11 €</span></div></article><article class="premio-card"><h3>Jornada 27</h3><div class="fechas">5–7 dic 2026</div><div class="recaudacion">Recaudación: 3.162.557,25 €</div><div class="premio-fila desierta"><span class="cat">Pleno al 15<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila desierta"><span class="cat">14 aciertos<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>77 acertantes</small></span><span class="dinero">3.080,41 €</span></div><div class="premio-fila"><span class="cat">12 aciertos<small>1.280 acertantes</small></span><span class="dinero">185,31 €</span></div><div class="premio-fila"><span class="cat">11 aciertos<small>11.639 acertantes</small></span><span class="dinero">20,38 €</span></div><div class="premio-fila"><span class="cat">10 aciertos<small>64.580 acertantes</small></span><span class="dinero">4,41 €</span></div></article></div><h3 class="premios-historico-titulo">Premios Elige 8</h3><p class="lead">Lo que se llevó cada acertante del <b>Elige 8</b> (8 aciertos) en las mismas 3 jornadas. La recaudación propia del Elige 8 no consta en el escrutinio consultado.</p><div class="premios-ultimas"><article class="premio-card elige8"><h3>Jornada 29 · Elige 8</h3><div class="fechas">12–13 dic 2026 · 8 aciertos</div><div class="premio-fila"><span class="cat">Elige 8<small>566 acertantes</small></span><span class="dinero">94,59 €</span></div><div class="recaudacion">Recaudación Elige 8: no publicada</div></article><article class="premio-card elige8"><h3>Jornada 28 · Elige 8</h3><div class="fechas">8–10 dic 2026 · 8 aciertos</div><div class="premio-fila"><span class="cat">Elige 8<small>10 acertantes</small></span><span class="dinero">2.045,15 €</span></div><div class="recaudacion">Recaudación Elige 8: no publicada</div></article><article class="premio-card elige8"><h3>Jornada 27 · Elige 8</h3><div class="fechas">5–7 dic 2026 · 8 aciertos</div><div class="premio-fila"><span class="cat">Elige 8<small>88 acertantes</small></span><span class="dinero">607,37 €</span></div><div class="recaudacion">Recaudación Elige 8: no publicada</div></article></div><h3 class="premios-historico-titulo">Histórico anterior</h3><div class="table-wrap"><table class="premios"><thead><tr><th>Jornada</th><th>Pleno al 15</th><th>14 aciertos</th><th>13 aciertos</th><th>12 aciertos</th><th>11 aciertos</th><th>10 aciertos</th></tr></thead><tbody><tr><td>Jornada 26<small>1–3 dic 2026 · recaudación 708.608,25 €</small></td><td><b>13.286,41 €</b><small>4 acertantes</small></td><td><b>3.657,33 €</b><small>31 acertantes</small></td><td><b>45,54 €</b><small>1.167 acertantes</small></td><td><b>8,75 €</b><small>12.143 acertantes</small></td><td><b>0,00 €</b><small>55.696 acertantes</small></td><td><b>0,00 €</b><small>145.706 acertantes</small></td></tr><tr><td>Jornada 25<small>28–30 nov 2026 · recaudación 3.237.793,50 €</small></td><td>Desierta<small>0 acertantes</small></td><td>Desierta<small>0 acertantes</small></td><td><b>2.791,20 €</b><small>87 acertantes</small></td><td><b>94,12 €</b><small>2.580 acertantes</small></td><td><b>8,42 €</b><small>28.845 acertantes</small></td><td><b>1,85 €</b><small>157.850 acertantes</small></td></tr></tbody></table></div><div class="method" style="margin-top:14px"><p><b>Se actualiza cada semana:</b> verás siempre las 3 últimas jornadas completadas, con el dinero que se llevó cada acertante. Las jornadas anteriores quedan debajo como histórico.</p></div></div>
-    <p class="note" id="premiosNota" style="margin-top:12px"><b>Fuente:</b> Loterías y Apuestas del Estado (escrutinios oficiales) y Eduardo Losilla (recaudación). Comprobado el 14 de diciembre de 2026. Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. El Elige 8 reparte el 55 % de su recaudación propia entre los máximos acertantes; esa recaudación propia no consta en el escrutinio consultado.</p>
+    <div id="premiosBox"><div class="premios-ultimas"><article class="premio-card"><h3>Jornada 29</h3><div class="fechas">12–13 dic 2026</div><div class="recaudacion">Recaudación: 3.595.319,25 €</div><div class="premio-fila"><span class="cat">Pleno al 15<small>15 acertantes</small></span><span class="dinero">139.622,00 €<small class="neto">limpio (+14): 128.380,63 €</small></span></div><div class="premio-fila"><span class="cat">14 aciertos<small>53 acertantes</small></span><span class="dinero">10.853,79 €<small class="neto">limpio: 10.853,79 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">13 aciertos<small>1.294 acertantes</small></span><span class="dinero">208,38 €<small class="neto">limpio: 208,38 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">12 aciertos<small>14.926 acertantes</small></span><span class="dinero">18,07 €<small class="neto">limpio: 18,07 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">11 aciertos<small>86.815 acertantes</small></span><span class="dinero">3,11 €<small class="neto">limpio: 3,11 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">10 aciertos<small>303.875 acertantes</small></span><span class="dinero">0,00 €</span></div></article><article class="premio-card"><h3>Jornada 28</h3><div class="fechas">8–10 dic 2026</div><div class="recaudacion">Recaudación: 842.426,25 €</div><div class="premio-fila desierta"><span class="cat">Pleno al 15<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila desierta"><span class="cat">14 aciertos<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>7 acertantes</small></span><span class="dinero">9.026,00 €<small class="neto">limpio: 9.026,00 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">12 aciertos<small>99 acertantes</small></span><span class="dinero">638,20 €<small class="neto">limpio: 638,20 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">11 aciertos<small>951 acertantes</small></span><span class="dinero">66,44 €<small class="neto">limpio: 66,44 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">10 aciertos<small>6.260 acertantes</small></span><span class="dinero">12,11 €<small class="neto">limpio: 12,11 € · sin retención</small></span></div></article><article class="premio-card"><h3>Jornada 27</h3><div class="fechas">5–7 dic 2026</div><div class="recaudacion">Recaudación: 3.162.557,25 €</div><div class="premio-fila desierta"><span class="cat">Pleno al 15<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila desierta"><span class="cat">14 aciertos<small>0 acertantes</small></span><span class="dinero">Desierta</span></div><div class="premio-fila"><span class="cat">13 aciertos<small>77 acertantes</small></span><span class="dinero">3.080,41 €<small class="neto">limpio: 3.080,41 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">12 aciertos<small>1.280 acertantes</small></span><span class="dinero">185,31 €<small class="neto">limpio: 185,31 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">11 aciertos<small>11.639 acertantes</small></span><span class="dinero">20,38 €<small class="neto">limpio: 20,38 € · sin retención</small></span></div><div class="premio-fila"><span class="cat">10 aciertos<small>64.580 acertantes</small></span><span class="dinero">4,41 €<small class="neto">limpio: 4,41 € · sin retención</small></span></div></article></div><h3 class="premios-historico-titulo">Premios Elige 8</h3><p class="lead">Lo que se llevó cada acertante del <b>Elige 8</b> (8 aciertos) en las mismas 3 jornadas. La recaudación propia del Elige 8 no consta en el escrutinio consultado.</p><div class="premios-ultimas"><article class="premio-card elige8"><h3>Jornada 29 · Elige 8</h3><div class="fechas">12–13 dic 2026 · 8 aciertos</div><div class="premio-fila"><span class="cat">Elige 8<small>566 acertantes</small></span><span class="dinero">94,59 €<small class="neto">limpio: 94,59 € · sin retención</small></span></div><div class="recaudacion">Recaudación Elige 8: no publicada</div></article><article class="premio-card elige8"><h3>Jornada 28 · Elige 8</h3><div class="fechas">8–10 dic 2026 · 8 aciertos</div><div class="premio-fila"><span class="cat">Elige 8<small>10 acertantes</small></span><span class="dinero">2.045,15 €<small class="neto">limpio: 2.045,15 € · sin retención</small></span></div><div class="recaudacion">Recaudación Elige 8: no publicada</div></article><article class="premio-card elige8"><h3>Jornada 27 · Elige 8</h3><div class="fechas">5–7 dic 2026 · 8 aciertos</div><div class="premio-fila"><span class="cat">Elige 8<small>88 acertantes</small></span><span class="dinero">607,37 €<small class="neto">limpio: 607,37 € · sin retención</small></span></div><div class="recaudacion">Recaudación Elige 8: no publicada</div></article></div><h3 class="premios-historico-titulo">Histórico anterior</h3><div class="table-wrap"><table class="premios"><thead><tr><th>Jornada</th><th>Pleno al 15</th><th>14 aciertos</th><th>13 aciertos</th><th>12 aciertos</th><th>11 aciertos</th><th>10 aciertos</th></tr></thead><tbody><tr><td>Jornada 26<small>1–3 dic 2026 · recaudación 708.608,25 €</small></td><td data-label="Pleno al 15"><b>13.286,41 €</b><small class="neto">limpio (+14): 16.943,74 € · sin retención</small><small>4 acertantes</small></td><td data-label="14 aciertos"><b>3.657,33 €</b><small class="neto">limpio: 3.657,33 € · sin retención</small><small>31 acertantes</small></td><td data-label="13 aciertos"><b>45,54 €</b><small class="neto">limpio: 45,54 € · sin retención</small><small>1.167 acertantes</small></td><td data-label="12 aciertos"><b>8,75 €</b><small class="neto">limpio: 8,75 € · sin retención</small><small>12.143 acertantes</small></td><td data-label="11 aciertos"><b>0,00 €</b><small>55.696 acertantes</small></td><td data-label="10 aciertos"><b>0,00 €</b><small>145.706 acertantes</small></td></tr><tr><td>Jornada 25<small>28–30 nov 2026 · recaudación 3.237.793,50 €</small></td><td data-label="Pleno al 15">Desierta<small>0 acertantes</small></td><td data-label="14 aciertos">Desierta<small>0 acertantes</small></td><td data-label="13 aciertos"><b>2.791,20 €</b><small class="neto">limpio: 2.791,20 € · sin retención</small><small>87 acertantes</small></td><td data-label="12 aciertos"><b>94,12 €</b><small class="neto">limpio: 94,12 € · sin retención</small><small>2.580 acertantes</small></td><td data-label="11 aciertos"><b>8,42 €</b><small class="neto">limpio: 8,42 € · sin retención</small><small>28.845 acertantes</small></td><td data-label="10 aciertos"><b>1,85 €</b><small class="neto">limpio: 1,85 € · sin retención</small><small>157.850 acertantes</small></td></tr></tbody></table></div><div class="method" style="margin-top:14px"><p><b>Se actualiza cada semana:</b> verás siempre las 3 últimas jornadas completadas, con el dinero que se llevó cada acertante. Las jornadas anteriores quedan debajo como histórico.</p></div></div>
+    <p class="note" id="premiosNota" style="margin-top:12px"><b>Fuente:</b> Loterías y Apuestas del Estado (escrutinios oficiales) y Eduardo Losilla (recaudación). Comprobado el 14 de diciembre de 2026. Importes por acertante antes de impuestos; debajo, en pequeño, lo que se gana limpio tras la retención del 20 % aplicada solo a la parte que supera 40.000 € (hasta 40.000 €, sin retención). El premio del Pleno al 15 se suma al de 14 aciertos. El Elige 8 reparte el 55 % de su recaudación propia entre los máximos acertantes; esa recaudación propia no consta en el escrutinio consultado.</p>
   </section>
 
   <section id="fuentes">
@@ -790,8 +829,8 @@ table.panel-tabla th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05
     <p class="lead">Todo real y comprobable. Lo que no se pudo verificar se marca como no disponible, no se rellena.</p>
     <div class="sources" id="sources"></div>
     <div class="method" style="margin-top:14px">
-      <p><b>Cómo se calcula nuestro porcentaje.</b> Para cada partido mezclamos el mercado (casas de apuestas vía QuiniWin, publicado por La Rana el 14/12/2026 a las 09:42) con el modelo de fuerza Elo Q15 de Quiniela15, con pesos 70/30. El mercado suele ser lo más fino que hay; el modelo corrige cuando el mercado se pasa de listo con un favorito. Los tres porcentajes de cada partido suman 100.</p>
-      <p><b>Lo que falta, dicho claro.</b> Ya tenemos el porcentaje del público (LAE) de la jornada 30 (corte del 14/12 a las 09:42), así que el Panel de apuesta estima con lo que pone la gente en cada signo. Lesiones, sancionados y goles esperados (xG) no tienen fuente verificada en esta foto de datos, y por eso no se usan.</p>
+      <p><b>Cómo se calcula nuestro porcentaje.</b> Para cada partido mezclamos el mercado (casas de apuestas vía QuiniWin, publicado por La Rana el 15/12/2026 a las 09:36) con el modelo de fuerza Elo Q15 de Quiniela15, con pesos 70/30. El mercado suele ser lo más fino que hay; el modelo corrige cuando el mercado se pasa de listo con un favorito. Los tres porcentajes de cada partido suman 100.</p>
+      <p><b>Lo que falta, dicho claro.</b> Ya tenemos el porcentaje del público (LAE) de la jornada 30 (corte del 15/12 a las 09:36), así que el Panel de apuesta estima con lo que pone la gente en cada signo. Lesiones, sancionados y goles esperados (xG) no tienen fuente verificada en esta foto de datos, y por eso no se usan.</p>
       <p><b>Ojo con la Copa.</b> Dieciseisavos a partido único en casa del equipo de menor categoría: es el formato que más sorpresas da. Un 80&nbsp;% en Copa vale menos que un 80&nbsp;% en Liga.</p>
     </div>
     <div class="responsible">
@@ -817,8 +856,8 @@ var JORNADA = {
   cierre: "mar 15 dic · 21:00",
   cierreLargo: "martes 15 dic · 21:00",
   cierreISO: "2026-12-15T21:00:00+01:00",
-  actualizado: "14 de diciembre de 2026 · 19:10",
-  publicoActualizado: "14/12/2026 09:42 (archivo QuiniWin 09:38, vía La Rana)",
+  actualizado: "15 de diciembre de 2026 · 17:36",
+  publicoActualizado: "15/12/2026 09:36 (archivo QuiniWin 09:34, vía La Rana)",
   recaudacionEstimada: 1100000,
   bote: 0,
   boteNota: "Sin bote: el de la jornada 29 se repartió entre 15 acertantes del pleno",
@@ -828,46 +867,46 @@ var JORNADA = {
   // model  = 70% mercado + 30% modelo de fuerza Q15 (Quiniela15), suma 100
   partidos: [
     {n:1, local:"Antequera CF", visitante:"Villarreal CF", comp:"Copa del Rey · dieciseisavos", cuando:"mar 15 dic · 21:00",
-     market:[14, 20, 66], model:[12, 16, 72], publico:[18, 11, 71], forma:"Villarreal, 7º en Primera · forma reciente V V V V D (Pizarra15).",
+     market:[13, 19, 68], model:[12, 16, 72], publico:[14, 10, 76], forma:"Villarreal, 7º en Primera · forma reciente V V V V D (Pizarra15).",
      expl:"Brecha de categoría enorme y el Villarreal llega en racha. El único riesgo es el formato: partido único en casa del modesto, donde una noche mala te deja fuera. Aun así, 2 claro."},
     {n:2, local:"Real Zaragoza", visitante:"FC Barcelona", comp:"Copa del Rey · dieciseisavos", cuando:"mar 15 dic · 21:00",
-     market:[6, 11, 83], model:[6, 10, 84], publico:[16, 12, 72], forma:"Barcelona, 1º en Primera · forma reciente V V V V V (Pizarra15).",
+     market:[5, 9, 86], model:[6, 10, 84], publico:[13, 10, 77], forma:"Barcelona, 1º en Primera · forma reciente V V V V V (Pizarra15).",
      expl:"El líder, con cinco victorias seguidas, visita a un Segunda. La Romareda aprieta y la Copa es traicionera, pero es de los fijos más sólidos del boleto."},
     {n:3, local:"FC Cartagena", visitante:"Sevilla FC", comp:"Copa del Rey · dieciseisavos", cuando:"mar 15 dic · 21:00",
-     market:[15, 20, 65], model:[14, 18, 68], publico:[18, 17, 65], forma:"Sevilla, 5º en Primera · tres partidos sin perder (Pizarra15).",
+     market:[18, 22, 60], model:[14, 18, 68], publico:[14, 15, 71], forma:"Sevilla, 5º en Primera · tres partidos sin perder (Pizarra15).",
      expl:"El Sevilla está en zona europea y sin perder en tres jornadas. El Cartagena en casa puede aguantar un rato, pero la diferencia de plantilla manda: 2."},
     {n:4, local:"CD Castellón", visitante:"Albacete Balompié", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 19:00",
-     market:[62, 22, 16], model:[67, 19, 14], publico:[60, 20, 20], forma:"Castellón, 1º en Segunda · 11 de 15 puntos recientes. Albacete, 17º · 7 de 15 (Pizarra15).",
+     market:[61, 22, 17], model:[67, 19, 14], publico:[65, 19, 16], forma:"Castellón, 1º en Segunda · 11 de 15 puntos recientes. Albacete, 17º · 7 de 15 (Pizarra15).",
      expl:"El único favorito local claro de la Copa: líder de Segunda contra un Albacete de la zona baja, y en Castalia. Fijo al 1, con la X como única sombra."},
     {n:5, local:"Arosa SC", visitante:"Atlético de Madrid", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[9, 16, 75], model:[9, 13, 78], publico:[15, 11, 74], forma:"Atlético, 3º en Primera · forma reciente D D V V D (Pizarra15).",
+     market:[6, 11, 83], model:[9, 13, 78], publico:[13, 9, 78], forma:"Atlético, 3º en Primera · forma reciente D D V V D (Pizarra15).",
      expl:"El Atlético no viene fino, y eso baja un poco su porcentaje, pero la distancia con un equipo de categoría inferior es demasiado grande. 2 fijo."},
     {n:6, local:"CF Rayo Majadahonda", visitante:"CA Osasuna", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[15, 21, 64], model:[13, 19, 68], publico:[21, 18, 61], forma:"Osasuna, 11º en Primera (Pizarra15).",
+     market:[23, 25, 52], model:[13, 19, 68], publico:[17, 18, 65], forma:"Osasuna, 11º en Primera (Pizarra15).",
      expl:"Osasuna es el favorito de Primera con menos margen de la jornada: equipo de media tabla, fuera de casa y a partido único. Fijo justo; si sobra un doble, la X aquí tiene sentido."},
     {n:7, local:"UE Sant Andreu", visitante:"Valencia CF", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[22, 25, 53], model:[19, 22, 59], publico:[22, 17, 61], forma:"Valencia, 15º en Primera · temporada irregular (Pizarra15).",
+     market:[24, 27, 49], model:[19, 22, 59], publico:[17, 17, 66], forma:"Valencia, 15º en Primera · temporada irregular (Pizarra15).",
      expl:"El Valencia es favorito pero no convence a nadie: 15º e irregular, en un campo pequeño y con ambiente. Partido de doble X2 si el presupuesto lo permite."},
     {n:8, local:"CD Mirandés", visitante:"RC Deportivo", comp:"Copa del Rey · dieciseisavos", cuando:"mié 16 dic · 21:00",
-     market:[28, 30, 42], model:[24, 25, 51], publico:[29, 23, 48], forma:"Deportivo: venía de cuatro derrotas seguidas antes de volver a ganar (Pizarra15).",
+     market:[27, 26, 47], model:[24, 25, 51], publico:[24, 23, 53], forma:"Deportivo: venía de cuatro derrotas seguidas antes de volver a ganar (Pizarra15).",
      expl:"Duelo entre equipos de Segunda con el Deportivo favorito solo a medias: su racha reciente genera dudas y Anduva es un campo incómodo. Doble X2 recomendado."},
     {n:9, local:"Cádiz CF", visitante:"Real Sporting de Gijón", comp:"Copa del Rey · dieciseisavos", cuando:"jue 17 dic · 19:00",
-     market:[45, 30, 25], model:[44, 28, 28], publico:[42, 26, 32], forma:"Cádiz, 21º en Segunda · 4 de 15 puntos. Sporting, 10º · 2 de 15 (Pizarra15).",
+     market:[45, 30, 25], model:[44, 28, 28], publico:[39, 28, 33], forma:"Cádiz, 21º en Segunda · 4 de 15 puntos. Sporting, 10º · 2 de 15 (Pizarra15).",
      expl:"El partido más abierto de la Copa: los dos llegan mal, el Cádiz en descenso y el Sporting sin ganar. El 1 manda por jugar en casa, pero aquí cabe cualquier signo."},
     {n:10, local:"Granada CF", visitante:"Athletic Club", comp:"Copa del Rey · dieciseisavos", cuando:"jue 17 dic · 21:00",
-     market:[30, 26, 44], model:[25, 22, 53], publico:[23, 19, 58], forma:"Granada, 3º en Segunda. Athletic, 6º en Primera (Pizarra15).",
+     market:[30, 26, 44], model:[25, 22, 53], publico:[20, 19, 61], forma:"Granada, 3º en Segunda. Athletic, 6º en Primera (Pizarra15).",
      expl:"El Athletic es favorito por categoría, pero el Granada es tercero en Segunda y en Los Cármenes se hace fuerte. Doble 1-2: cubrimos al local y dejamos fuera la X, el signo menos probable."},
     {n:11, local:"Real Ávila CF", visitante:"Real Madrid CF", comp:"Copa del Rey · dieciseisavos", cuando:"jue 17 dic · 21:00",
-     market:[5, 16, 79], model:[5, 13, 82], publico:[14, 11, 75], forma:"",
+     market:[5, 16, 79], model:[5, 13, 82], publico:[10, 9, 81], forma:"",
      expl:"La mayor brecha del boleto junto al Barça. El Ávila tendrá su noche de fiesta y puede aguantar el primer tramo, pero el 2 es el fijo más claro de la jornada."},
     {n:12, local:"Panathinaikos", visitante:"Brighton", comp:"UEFA Conference League", cuando:"jue 17 dic · 21:00",
-     market:[23, 26, 51], model:[24, 30, 46], publico:[32, 28, 40], forma:"",
+     market:[23, 26, 51], model:[24, 30, 46], publico:[29, 30, 41], forma:"",
      expl:"El partido más igualado de los europeos: el Brighton es favorito visitante, pero el Panathinaikos en Atenas y el empate pesan mucho. Si hay triple en algún sitio, es aquí."},
     {n:13, local:"Atalanta", visitante:"Mjällby", comp:"UEFA Conference League", cuando:"jue 17 dic · 21:00",
-     market:[79, 14, 7], model:[80, 12, 8], publico:[73, 15, 12], forma:"",
+     market:[79, 13, 8], model:[80, 12, 8], publico:[77, 14, 9], forma:"",
      expl:"El favorito local más claro de la jornada. La Atalanta en Bérgamo contra un rival muy inferior: 1 fijo, sin gastar un doble aquí."},
     {n:14, local:"KAA Gent", visitante:"SK Brann", comp:"UEFA Conference League", cuando:"jue 17 dic · 21:00",
-     market:[57, 22, 21], model:[61, 20, 19], publico:[47, 28, 25], forma:"",
+     market:[57, 22, 21], model:[61, 20, 19], publico:[52, 27, 21], forma:"",
      expl:"El Gent manda en casa, pero el Brann es un equipo ordenado y el empate tiene peso real. Doble 1X si el presupuesto llega; si no, 1 a secas."}
   ],
   pleno: {
@@ -879,7 +918,7 @@ var JORNADA = {
   fuentes: [
     {titulo:"Horarios de Copa · RFEF", desc:"Fechas, horarios y televisiones de los dieciseisavos de Copa del Rey.",
      url:"https://rfef.es/es/noticias/fechas-horarios-y-televisiones-de-los-dieciseisavos-de-copa"},
-    {titulo:"Porcentajes de casas · La Rana / QuiniWin", desc:"Mercado 1-X-2, porcentajes de apostantes LAE por signo y goles del pleno, actualizados el 14/12/2026 a las 09:42 (archivo QuiniWin de las 09:38).",
+    {titulo:"Porcentajes de casas · La Rana / QuiniWin", desc:"Mercado 1-X-2, porcentajes de apostantes LAE por signo y goles del pleno, actualizados el 15/12/2026 a las 09:36 (archivo QuiniWin de las 09:34).",
      url:"https://www.laranadetrespatas.com/la-quiniela"},
     {titulo:"Modelo de fuerza Q15 · Quiniela15", desc:"Probabilidades por fuerza de equipo (Elo) y marcadores del pleno, jornada 30.",
      url:"https://www.quiniela15.com/pronostico-quiniela/30"},
@@ -913,9 +952,26 @@ function traffic(model){
   return {cls:"triple", label:"Triple / sorpresa"};
 }
 function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-function euros(v){ return v.toFixed(2).replace(".",",") + " €"; }
-function eurosGrande(v){
-  return Number(v||0).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
+/* Miles con punto siempre, tambien en 4 cifras: el es-ES de Intl deja
+   4987 y 4292,68 sin separador y se veia inconsistente en la tabla. */
+function fmtMiles(v,dec){
+  var n = Number(v) || 0, neg = n < 0;
+  var partes = Math.abs(n).toFixed(dec || 0).split(".");
+  partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "-" : "") + partes.join(",");
+}
+function euros(v){ return fmtMiles(v,2) + " €"; }
+function eurosGrande(v){ return fmtMiles(v,2) + " €"; }
+/* Neto tras impuestos: retención del 20 % solo sobre la parte del premio
+   que supera 40.000 €; hasta 40.000 € no hay retención. */
+function premioNeto(v){
+  v = Number(v) || 0;
+  return v > 40000 ? v - (v - 40000) * 0.20 : v;
+}
+function netoHTML(v, etiqueta){
+  if(!(Number(v) > 0)) return "";
+  return '<small class="neto">' + (etiqueta || "limpio") + ': ' + eurosGrande(premioNeto(v)) +
+    (Number(v) > 40000 ? "" : ' <span class="sin-ret">· sin retención</span>') + '</small>';
 }
 /* Bote: jornada.json -> bote (número en €, 0 = sin bote, null = por confirmar).
    El bote se suma SOLO a la categoría especial Pleno al 15, nunca a 10-14. */
@@ -1213,7 +1269,7 @@ function renderGenerated(g){
   '<div class="cell pleno-cell"><small>PLENO</small><b>' + g.pleno + '</b></div>';
   var doblesTxt = g.picks.filter(function(pk){ return pk.kind === "doble"; })
     .map(function(pk){ return "partido " + pk.n + " (" + pk.signs.join("-") + ")"; }).join(", ");
-  var oneIn = g.prob14 > 0 ? Math.round(1 / g.prob14).toLocaleString("es-ES") : "—";
+  var oneIn = g.prob14 > 0 ? fmtMiles(Math.round(1 / g.prob14)) : "—";
   document.getElementById("genResult").innerHTML =
     '<p class="ctrl-label" style="margin-top:4px">Tu combinación · ' +
       (g.manual ? 'editada a mano en el boleto' : profileLabel) + ' · ' +
@@ -2305,7 +2361,7 @@ function estimacionPanel(){
     premioEsperado:premioEsperado, elige8:elige8, riesgos:riesgos,
     conPublico: !!pub, recaudacion: recaudacion, bote: bote};
 }
-function pctTxt(v){ return (v*100).toFixed(v < 0.01 ? 2 : 1).replace(".",",") + " %"; }
+function pctTxt(v){ return (v*100).toFixed(v < 0.01 ? 2 : 1).replace(".",",") + "\u00A0%"; }
 function renderPanel(){
   var box = document.getElementById("panelBox");
   if(!box) return;
@@ -2334,12 +2390,13 @@ function renderPanel(){
   var filasHTML = orden.map(function(o){
     var f = e.filas[o[0]] || {prob:0, apostantes:null, premio:0};
     return '<tr><td><b>' + o[1] + '</b></td><td>' + pctTxt(f.prob) + '</td><td>' +
-      (f.apostantes ? f.apostantes.toLocaleString("es-ES") : "—") + '</td><td><b>' +
-      (f.premio ? eurosLargo(f.premio) : "—") + '</b></td></tr>';
+      (f.apostantes ? fmtMiles(f.apostantes) : "—") + '</td><td><b>' +
+      (f.premio ? eurosLargo(f.premio) : "—") + '</b>' + (f.premio ? netoHTML(f.premio) : "") + '</td></tr>';
   }).join("");
   if(e.elige8){
     filasHTML += '<tr><td><b>Elige 8 (8 de 8)</b></td><td>' + pctTxt(e.elige8.prob) +
-      '</td><td>—</td><td><b>' + (e.elige8.premio ? eurosLargo(e.elige8.premio) : "—") + '</b></td></tr>';
+      '</td><td>—</td><td><b>' + (e.elige8.premio ? eurosLargo(e.elige8.premio) : "—") + '</b>' +
+      (e.elige8.premio ? netoHTML(e.elige8.premio) : "") + '</td></tr>';
   }
   box.innerHTML = botePanelHTML() +
     '<div class="panel-grid">' +
@@ -2352,8 +2409,8 @@ function renderPanel(){
       ? '<b>Con porcentajes de apostantes (LAE)</b> de esta jornada: los apostantes y premios por categoría se estiman con lo que ha puesto la gente en cada signo y una recaudación estimada de ' + eurosLargo(e.recaudacion) + '.'
       : '<b>Porcentajes de apostantes aún no publicados</b> para esta jornada: apostantes y premios se estiman con la mediana de las 3 últimas jornadas completadas. Cuando Loterías los publique y se actualicen los datos, esta tabla se afina sola.') +
     ' No sabemos el boleto entero de cada persona, solo el porcentaje por signo en cada partido.</p>' +
-    '<div class="tabla-wrap"><table class="panel-tabla"><thead><tr><th>Categoría</th><th>Tu probabilidad</th>' +
-    '<th>Apostantes estimados</th><th>Premio estimado</th></tr></thead><tbody>' + filasHTML + '</tbody></table></div>' +
+    '<div class="tabla-wrap panel-wrap"><table class="panel-tabla panel-apuesta"><thead><tr><th>Categoría</th><th>Prob.</th>' +
+    '<th>Apost.</th><th>Premio estimado</th></tr></thead><tbody>' + filasHTML + '</tbody></table></div>' +
     '<h3 style="margin:22px 0 4px">Partidos que te pueden tumbar el boleto</h3>' +
     '<p class="note" style="margin:0">Los que menos probabilidad cubierta tienen con tus marcas. Si falla uno de arriba, el boleto se resiente.</p>' +
     '<div class="riesgo">' + e.riesgos.map(function(r){
@@ -2977,7 +3034,7 @@ renderAvisos(); sincronizarAvisos();
 var PREMIOS = {
   "actualizado": "14 de diciembre de 2026",
   "fuente": "Loterías y Apuestas del Estado (escrutinios oficiales) y Eduardo Losilla (recaudación)",
-  "nota": "Importes por acertante antes de impuestos. El premio del Pleno al 15 se suma al de 14 aciertos. El Elige 8 reparte el 55 % de su recaudación propia entre los máximos acertantes; esa recaudación propia no consta en el escrutinio consultado.",
+  "nota": "Importes por acertante antes de impuestos; debajo, en pequeño, lo que se gana limpio tras la retención del 20 % aplicada solo a la parte que supera 40.000 € (hasta 40.000 €, sin retención). El premio del Pleno al 15 se suma al de 14 aciertos. El Elige 8 reparte el 55 % de su recaudación propia entre los máximos acertantes; esa recaudación propia no consta en el escrutinio consultado.",
   "jornadas": [
     {
       "jornada": 29,
@@ -3160,9 +3217,7 @@ var PREMIOS = {
     }
   ]
 };
-function eurosLargo(v){
-  return Number(v).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
-}
+function eurosLargo(v){ return fmtMiles(v,2) + " €"; }
 function mediana(arr){
   var a = arr.slice().sort(function(x,y){return x-y;}), m = Math.floor(a.length/2);
   return a.length % 2 ? a[m] : (a[m-1]+a[m])/2;
@@ -3190,9 +3245,12 @@ function renderPremios(){
       return '<div class="premio-fila desierta"><span class="cat">' + c[1] + '<small>0 acertantes</small></span>' +
         '<span class="dinero">Desierta</span></div>';
     }
+    var brutoNeto = c[0] === "pleno"
+      ? d.premio + ((j.categorias["14"] || {}).premio || 0) : d.premio;
     return '<div class="premio-fila"><span class="cat">' + c[1] + '<small>' +
-      d.acertantes.toLocaleString("es-ES") + ' acertante' + (d.acertantes===1?'':'s') + '</small></span>' +
-      '<span class="dinero">' + eurosLargo(d.premio) + '</span></div>';
+      fmtMiles(d.acertantes) + ' acertante' + (d.acertantes===1?'':'s') + '</small></span>' +
+      '<span class="dinero">' + eurosLargo(d.premio) +
+      netoHTML(brutoNeto, c[0] === "pleno" ? "limpio (+14)" : null) + '</span></div>';
   }
   var tarjetas = ultimas.map(function(j){
     return '<article class="premio-card"><h3>Jornada ' + j.jornada + '</h3>' +
@@ -3209,8 +3267,8 @@ function renderPremios(){
         '<div class="fechas">' + esc(j.fechas) + '</div><div class="recaudacion">Elige 8: no publicado</div></article>';
       return '<article class="premio-card elige8"><h3>Jornada ' + j.jornada + ' · Elige 8</h3>' +
         '<div class="fechas">' + esc(j.fechas) + ' · ' + e.aciertos + ' aciertos</div>' +
-        '<div class="premio-fila"><span class="cat">Elige 8<small>' + e.acertantes.toLocaleString("es-ES") +
-        ' acertante' + (e.acertantes===1?'':'s') + '</small></span><span class="dinero">' + eurosLargo(e.premio) + '</span></div>' +
+        '<div class="premio-fila"><span class="cat">Elige 8<small>' + fmtMiles(e.acertantes) +
+        ' acertante' + (e.acertantes===1?'':'s') + '</small></span><span class="dinero">' + eurosLargo(e.premio) + netoHTML(e.premio) + '</span></div>' +
         '<div class="recaudacion">Recaudación Elige 8: ' + (e.recaudacion ? eurosLargo(e.recaudacion) : 'no publicada') + '</div></article>';
     }).join("") + '</div>';
   var historico = "";
@@ -3219,8 +3277,9 @@ function renderPremios(){
       return "<tr><td>Jornada " + j.jornada + "<small>" + esc(j.fechas) + " · recaudación " + eurosLargo(j.recaudacion) + "</small></td>" +
         cats.map(function(c){
           var d = j.categorias[c[0]];
-          if(!d || !d.acertantes) return "<td>Desierta<small>0 acertantes</small></td>";
-          return "<td><b>" + eurosLargo(d.premio) + "</b><small>" + d.acertantes.toLocaleString("es-ES") + " acertante" + (d.acertantes===1?"":"s") + "</small></td>";
+          if(!d || !d.acertantes) return '<td data-label="' + c[1] + '">Desierta<small>0 acertantes</small></td>';
+          var brutoHist = c[0] === "pleno" ? d.premio + ((j.categorias["14"] || {}).premio || 0) : d.premio;
+          return '<td data-label="' + c[1] + '"><b>' + eurosLargo(d.premio) + "</b>" + netoHTML(brutoHist, c[0] === "pleno" ? "limpio (+14)" : null) + "<small>" + fmtMiles(d.acertantes) + " acertante" + (d.acertantes===1?"":"s") + "</small></td>";
         }).join("") + "</tr>";
     }).join("");
     historico = '<h3 class="premios-historico-titulo">Histórico anterior</h3>' +

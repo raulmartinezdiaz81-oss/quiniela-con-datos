@@ -4,7 +4,7 @@
   "cierre": "mar 15 dic · 21:00",
   "cierreLargo": "martes 15 dic · 21:00",
   "cierreISO": "2026-12-15T21:00:00+01:00",
-  "actualizado": "14 de diciembre de 2026 · 19:10",
+  "actualizado": "15 de diciembre de 2026 · 17:36",
   "bote": 0,
   "boteNota": "Sin bote: el de la jornada 29 se repartió entre 15 acertantes del pleno",
   "precioColumna": 0.75,
@@ -16,9 +16,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mar 15 dic · 21:00",
       "market": [
-        14,
-        20,
-        66
+        13,
+        19,
+        68
       ],
       "model": [
         12,
@@ -34,9 +34,9 @@
         "minuto": ""
       },
       "publico": [
-        18,
-        11,
-        71
+        14,
+        10,
+        76
       ]
     },
     {
@@ -46,9 +46,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mar 15 dic · 21:00",
       "market": [
-        6,
-        11,
-        83
+        5,
+        9,
+        86
       ],
       "model": [
         6,
@@ -64,9 +64,9 @@
         "minuto": ""
       },
       "publico": [
-        16,
-        12,
-        72
+        13,
+        10,
+        77
       ]
     },
     {
@@ -76,9 +76,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mar 15 dic · 21:00",
       "market": [
-        15,
-        20,
-        65
+        18,
+        22,
+        60
       ],
       "model": [
         14,
@@ -94,9 +94,9 @@
         "minuto": ""
       },
       "publico": [
-        18,
-        17,
-        65
+        14,
+        15,
+        71
       ]
     },
     {
@@ -106,9 +106,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mié 16 dic · 19:00",
       "market": [
-        62,
+        61,
         22,
-        16
+        17
       ],
       "model": [
         67,
@@ -124,9 +124,9 @@
         "minuto": ""
       },
       "publico": [
-        60,
-        20,
-        20
+        65,
+        19,
+        16
       ]
     },
     {
@@ -136,9 +136,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mié 16 dic · 21:00",
       "market": [
-        9,
-        16,
-        75
+        6,
+        11,
+        83
       ],
       "model": [
         9,
@@ -154,9 +154,9 @@
         "minuto": ""
       },
       "publico": [
-        15,
-        11,
-        74
+        13,
+        9,
+        78
       ]
     },
     {
@@ -166,9 +166,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mié 16 dic · 21:00",
       "market": [
-        15,
-        21,
-        64
+        23,
+        25,
+        52
       ],
       "model": [
         13,
@@ -184,9 +184,9 @@
         "minuto": ""
       },
       "publico": [
-        21,
+        17,
         18,
-        61
+        65
       ]
     },
     {
@@ -196,9 +196,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mié 16 dic · 21:00",
       "market": [
-        22,
-        25,
-        53
+        24,
+        27,
+        49
       ],
       "model": [
         19,
@@ -214,9 +214,9 @@
         "minuto": ""
       },
       "publico": [
-        22,
         17,
-        61
+        17,
+        66
       ]
     },
     {
@@ -226,9 +226,9 @@
       "comp": "Copa del Rey · dieciseisavos",
       "cuando": "mié 16 dic · 21:00",
       "market": [
-        28,
-        30,
-        42
+        27,
+        26,
+        47
       ],
       "model": [
         24,
@@ -244,9 +244,9 @@
         "minuto": ""
       },
       "publico": [
-        29,
+        24,
         23,
-        48
+        53
       ]
     },
     {
@@ -274,9 +274,9 @@
         "minuto": ""
       },
       "publico": [
-        42,
-        26,
-        32
+        39,
+        28,
+        33
       ]
     },
     {
@@ -304,9 +304,9 @@
         "minuto": ""
       },
       "publico": [
-        23,
+        20,
         19,
-        58
+        61
       ]
     },
     {
@@ -334,9 +334,9 @@
         "minuto": ""
       },
       "publico": [
-        14,
-        11,
-        75
+        10,
+        9,
+        81
       ]
     },
     {
@@ -364,9 +364,9 @@
         "minuto": ""
       },
       "publico": [
-        32,
-        28,
-        40
+        29,
+        30,
+        41
       ]
     },
     {
@@ -377,8 +377,8 @@
       "cuando": "jue 17 dic · 21:00",
       "market": [
         79,
-        14,
-        7
+        13,
+        8
       ],
       "model": [
         80,
@@ -394,9 +394,9 @@
         "minuto": ""
       },
       "publico": [
-        73,
-        15,
-        12
+        77,
+        14,
+        9
       ]
     },
     {
@@ -424,9 +424,9 @@
         "minuto": ""
       },
       "publico": [
-        47,
-        28,
-        25
+        52,
+        27,
+        21
       ]
     }
   ],
@@ -462,7 +462,7 @@
     },
     {
       "titulo": "Porcentajes de casas · La Rana / QuiniWin",
-      "desc": "Mercado 1-X-2, porcentajes de apostantes LAE por signo y goles del pleno, actualizados el 14/12/2026 a las 09:42 (archivo QuiniWin de las 09:38).",
+      "desc": "Mercado 1-X-2, porcentajes de apostantes LAE por signo y goles del pleno, actualizados el 15/12/2026 a las 09:36 (archivo QuiniWin de las 09:34).",
       "url": "https://www.laranadetrespatas.com/la-quiniela"
     },
     {
@@ -477,11 +477,11 @@
     },
     {
       "titulo": "Recaudación estimada · Eduardo Losilla",
-      "desc": "Recaudación estimada de la jornada 30: 1.100.000 € (consultado el 14/12/2026). Es una estimación para el Panel, no la recaudación real.",
+      "desc": "Recaudación estimada de la jornada 30: 1.100.000 € (consultado el 15/12/2026). Es una estimación para el Panel, no la recaudación real.",
       "url": "https://www.eduardolosilla.es/quiniela/ayudas/escrutinio/jornada_30"
     }
   ],
   "resultadosActualizado": "",
   "recaudacionEstimada": 1100000,
-  "publicoActualizado": "14/12/2026 09:42 (archivo QuiniWin 09:38, vía La Rana)"
+  "publicoActualizado": "15/12/2026 09:36 (archivo QuiniWin 09:34, vía La Rana)"
 }
